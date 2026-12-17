@@ -11,7 +11,7 @@ import PlaceSheet from './PlaceSheet';
 import type { Place } from './PlaceSheet';
 import { ideaById, stopIdeas } from './data/ideas';
 import { days, trip } from './data/trip';
-import { countdown, dayLabel, directionsLink, formatTime, stopTime, hkDate, liveStops, mapLink, openingDay, resolveDay, stopKey, tripDates } from './lib/trip';
+import { countdown, dayLabel, directionsLink, stopTime, hkDate, liveStops, mapLink, openingDay, resolveDay, stopKey, tripDates } from './lib/trip';
 
 function useSaved<T>(key: string, initial: T, validate: (value: unknown) => boolean) {
   const [value, setValue] = useState<T>(() => {
