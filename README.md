@@ -8,15 +8,15 @@ Choices require an online connection. Existing local-only choices are not automa
 
 Run npm run test:backend for simulated two-device backend checks. These do not verify your live Supabase credentials, policies, or Realtime configuration.
 
-## Yelp reviews and photos
+## Google Maps reviews and photos
 
-Restaurant results show Yelp photos, rating and review excerpts from the serverless function in api/yelp.ts. Add YELP_API_KEY (server-only, never prefixed with VITE_) in Vercel and redeploy. Without it the results look as before. The function answers only signed-in users, looks up only restaurants in the catalog, and keeps Yelp content for at most 24 hours, as Yelp's terms require. The service worker never caches /api/ responses.
+Restaurant pop-ups show Google Maps photos, rating and reviews from the serverless function in api/places.ts, which uses the Places API (New). Add GOOGLE_MAPS_API_KEY (server-only, never prefixed with VITE_) in Vercel and redeploy. Without it the pop-ups show only the catalog details. The function answers only signed-in users and looks up only restaurants in the catalog. It remembers Google place IDs, which Google allows, and stores no other Google content. Photos and reviews show their authors and link back to Google Maps, as Google's policies require. The service worker never caches /api/ responses.
 
-Yelp's Base plan returns no photos or review excerpts; the Enhanced plan returns up to 3 of each. Each restaurant costs up to 3 Yelp calls per 24 hours per server instance.
+In the restaurant picker, Google data loads only when someone taps Reviews and photos. Place info loads it straight away. Each load is one Place Details call (Enterprise + Atmosphere) and up to 3 photo calls. Google gives 1,000 free calls a month for each of those, so set daily limits on the Places API (New) quotas page to stay inside them.
 
 ## Switching activities and place info
 
-Activity stops never default to rest. Switch offers nearby ideas from src/data/ideas.ts, then rest. Choices are saved in trip_choices under kind activity as planned, rest or idea:<id>. Place info opens a sheet: restaurants show catalog details and Yelp data, other stops show a Wikipedia description and photos found by searching the stop's Maps query.
+Activity stops never default to rest. Switch offers nearby ideas from src/data/ideas.ts, then rest. Choices are saved in trip_choices under kind activity as planned, rest or idea:<id>. Place info opens a sheet: restaurants show catalog details and Google Maps data, other stops show a Wikipedia description and photos found by searching the stop's Maps query.
 
 ## Run
 
