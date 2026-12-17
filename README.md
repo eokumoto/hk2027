@@ -54,4 +54,17 @@ The search bar at the top searches every day's stops and notes, the switch ideas
 
 ## Fixed meals
 
-Meal stops with a `meal` field get the restaurant picker. Meals without one are fixed, like The Grand Buffet, the Po Lin lunch, and the lunch and dinner inside Disneyland and Ocean Park.
+Meal stops with a `meal` field get the restaurant picker. Meals without one are fixed, like The Grand Buffet, the Ngong Ping Village lunch, and the lunch and dinner inside Disneyland and Ocean Park.
+
+Every meal with a picker offers at least 4 restaurants, and the list has no vegetarian-only places.
+
+## Tied stops
+
+Getting to and from an activity follows that activity's Switch. In `src/data/trip.ts`, a stop with `forStop` (the time of the activity it serves, on the same day) is dropped when the activity is switched to rest, or to an idea somewhere else. If the day still needs it, like getting to dinner, `ifSkipped` replaces it instead. Ideas in the same place have `keepsTied: true` in `src/data/ideas.ts`, so the tied stops stay, with any `ifIdea` changes. Bookings can take `forStop` too, and `onlyIfPlanned` hides one for any switch. Later stops keep their times, since dinners and bookings set them. The logic is in `src/lib/links.ts`.
+
+- Sky Terrace 428 (Jan 9): Rest drops the Peak Tram up and its ticket, and To Wan Chai goes by MTR from Central. Lions Pavilion or Peak Galleria keep the tram but hide the Sky Terrace ticket.
+- Stanley (Jan 10): Rest swaps the bus out for an MTR ride back to the hotel and drops bus 973. Repulse Bay keeps the bus, with the stops renamed.
+
+## Boba
+
+One boba stop a day, Jan 8 to 14. Each is a stop with `placeId` pointing at a shop in `src/data/restaurants.ts` with `kind: 'boba'`, so it shows its saved review in Place info but stays out of the meal picker. The stop's notes say what to order.

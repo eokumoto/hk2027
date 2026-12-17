@@ -217,11 +217,7 @@ export const reviews: Record<string, Review> = {
     dishes: ['Crispy chicken', 'Roast suckling pig', 'Honey char siu', 'Fried egg custard'],
     michelin: '1 star', menu: 'https://seventhson.hk/delicacy.html',
   },
-  chilinveg: {
-    rating: 4.6, count: 17, source: 'Trip.com', url: 'https://www.trip.com/moments/poi-chi-lin-vegetarian-13271159/',
-    summary: 'A calm, elegant room facing a waterfall, with light, careful vegetarian food. Pricey for vegetarian, and packed on holidays, so book.',
-    dishes: ['Fried rice with pine nuts, ginger and mushroom', 'Fu yung rolls', 'Curry puffs', 'Turnip cake'],
-  },
+
   timhowan: {
     rating: 4.8, count: 426, source: 'Trip.com', url: 'https://www.trip.com/moments/poi-tim-ho-wan-the-dim-sum-specialists-13588817/',
     summary: 'Cheap, well-made dim sum, above all the crackly baked char siu buns, with quick turnover. Queues and tight seats, and a few call it overhyped.',
@@ -258,5 +254,99 @@ export const reviews: Record<string, Review> = {
     summary: 'Famous for crisp pineapple buns with a slab of butter, egg tarts and milk tea in a nostalgic cafe. Queues, cramped seats, cash only, and some buns come out dense.',
     dishes: ['Pineapple bun with butter', 'Egg tart', 'Hong Kong milk tea', 'French toast'],
     photo: { file: 'File:旺角弼街 43-49 號 43-49 Bute Street 金華冰廳 Kam Wah Cafe 通菜街 Tung Choi Street, 2018.jpg' },
+  },
+  // Diamond Hill lunch picks, near Chi Lin Nunnery and Nan Lian Garden.
+  xiamianguan: {
+    rating: 4.4, count: 37, source: 'Tripadvisor', url: 'https://www.tripadvisor.com/Restaurant_Review-g294217-d15179917-Reviews-Xia_Mian_Guan-Hong_Kong.html',
+    summary: 'Reviewers like the soup dumplings and the rich noodle bowls at fair prices. The main complaint is slow service when it gets busy.',
+    dishes: ['Xiao long bao', 'Crab roe noodles', 'Drunken chicken', 'Spare rib dan dan noodles'],
+  },
+  heichinrou: {
+    rating: 4.0, count: 3, source: 'Tripadvisor', url: 'https://www.tripadvisor.com/Restaurant_Review-g294217-d17432308-Reviews-Heichinrou-Hong_Kong.html',
+    summary: 'A dependable sit-down dim sum lunch in the mall, with few reviews online. Dim sum runs from 9 am to 3:30 pm.',
+    dishes: ['Crispy turnip cake', 'Rice noodle rolls', 'Siu mai'],
+    warning: 'Only a handful of reviews. Book for Sunday lunch, when the mall is busy.',
+  },
+  putien: {
+    rating: 4.5, count: 15, source: 'Trip.com', url: 'https://www.trip.com/moments/theme/poi-putien-20587577-food-993052/',
+    summary: 'Light, clean-tasting Fujian dishes that reviewers call good value for a chain, with the noodles and oyster pancake picked out most.',
+    dishes: ['Xinghua fried vermicelli', 'Oyster pancake', 'Stewed pear dessert'],
+    warning: 'Check Sunday lunch hours before going.',
+  },
+  hoyuen: {
+    rating: 4.3, count: 33, source: 'Tripadvisor', url: 'https://www.tripadvisor.com/Restaurant_Review-g294217-d11745462-Reviews-House_of_Ho_Yuen_Noodle_Cuisine-Hong_Kong.html',
+    summary: 'A cheap, busy local noodle shop with quick service and set lunches. Plain room, about a 10-minute walk from the garden.',
+    dishes: ['Set lunch with noodles'],
+    price: 'Set lunches from about HK$46', menu: 'https://ho-yuen.com/restaurant-menu/',
+  },
+  lochiu: {
+    rating: 3.5, count: 26, source: 'Tripadvisor', url: 'https://www.tripadvisor.com/Restaurant_Review-g294217-d12033036-Reviews-Lo_Chiu_Vietnamese_Restaurant_Plaza_Hollywood-Hong_Kong.html',
+    summary: 'A fast, casual Vietnamese noodle lunch. Reviews are mixed, and tables come with a time limit at busy hours.',
+    dishes: ['Beef rice noodle soup'],
+  },
+  // Dinner near the airport hotel on Jan 14.
+  thejade: {
+    source: 'Trip.com', url: 'https://www.trip.com/moments/theme/poi-asiaworld-expo-18687212-restaurant-993134/',
+    summary: 'The hotel’s Chinese restaurant, with Shanghainese dishes and set dinners for two. Few rated reviews online.',
+    dishes: ['Set dinner for two'],
+    price: 'Set dinners for two from about HK$488',
+    warning: 'Dinner is 5:30 to 10 pm. Book with the hotel.',
+  },
+  vivace: {
+    rating: 4.7, count: 3, source: 'Tripadvisor', url: 'https://www.tripadvisor.co.nz/Restaurant_Review-g294217-d26589569-Reviews-Vivace_Grill_Bar-Hong_Kong.html',
+    summary: 'A grill restaurant inside the hotel, with good notes from the few reviewers.',
+    dishes: ['Grills'],
+    warning: 'A September 2026 review said it was closed. Ask the hotel before planning on it.',
+  },
+  nuva: {
+    rating: 4.0, count: 5, source: 'Tripadvisor', url: 'https://www.tripadvisor.co.uk/Restaurant_Review-g294217-d20110282-Reviews-Nuva-Hong_Kong.html',
+    summary: 'Cantonese restaurant at AsiaWorld-Expo, a short walk from the hotel, with few reviews.',
+    dishes: ['Cantonese dinner dishes'],
+    warning: 'Tripadvisor lists it as temporarily closed, but a November 2026 notice gives opening hours. Call before going.',
+  },
+  crystaljade: {
+    rating: 3.9, count: 483, source: 'Tripadvisor', url: 'https://www.tripadvisor.co.nz/Restaurant_Review-g294217-d1917369-Reviews-Crystal_Jade_La_Mian_Xiao_Long_Bao_AP-Hong_Kong.html',
+    summary: 'A reliable chain for hand-pulled noodles and soup dumplings, open from early morning to midnight. Reviewers find it fine rather than special.',
+    dishes: ['Xiao long bao', 'La mian with pork', 'Dan dan noodles'],
+  },
+  // Boba stops, one a day. Ratings are Google reviews as shown on Wanderlog.
+  chunshuitangwk: {
+    source: 'Time Out Hong Kong', url: 'https://www.timeout.com/hong-kong/restaurants/chun-shui-tang',
+    summary: 'The Taiwan tea house that says it invented pearl milk tea. Classic, not too sweet, with tea-house snacks too.',
+    dishes: ['Classic pearl milk tea, half sugar'],
+    warning: 'Listed opening hours differ between sites. Check Maps that day.',
+  },
+  heyteacentral: {
+    rating: 4.3, count: 84, source: 'Google reviews via Wanderlog', url: 'https://wanderlog.com/place/details/9520505/heytea-central',
+    summary: 'Fruit teas and cheese-foam drinks with fresh fruit. Lines can form, but drinks come out quickly.',
+    dishes: ['Grape Boom', 'Brown sugar boba milk tea'],
+    warning: 'Cash or Octopus only. Open 11 am to 9:30 pm.',
+  },
+  tenrenhollywood: {
+    source: 'HSBC offer listing', url: 'https://www.redhotoffers.hsbc.com.hk/media/74867066/contact_YRO2025_Batch5_0513_TenRens-Tea_EN.pdf',
+    summary: 'A long-running Taiwan tea brand. A handy stop after lunch rather than a famous one.',
+    dishes: ['Bubble green milk tea'],
+    warning: 'No online rating found for this branch.',
+  },
+  silkmongkok: {
+    rating: 4.5, count: 422, source: 'Google reviews via Wanderlog', url: 'https://wanderlog.com/place/details/6381168/silk-mong-kok',
+    summary: 'Silky, strong milk tea that reviewers rate among the best in the city. Open until midnight.',
+    dishes: ['Smooth King, 50% sugar'],
+  },
+  thealleytst: {
+    rating: 4.0, count: 638, source: 'Google reviews via Wanderlog', url: 'https://wanderlog.com/place/details/429080/the-alley',
+    summary: 'Known for chewy brown sugar pearls in fresh milk. Pick a low sugar level, since the syrup is sweet.',
+    dishes: ['Brown Sugar Deerioca fresh milk, 30% sugar'],
+  },
+  koitheemongkok: {
+    rating: 4.0, count: 206, source: 'Google reviews via Wanderlog', url: 'https://wanderlog.com/place/details/1081877/koi-th%C3%A9-dundas-store',
+    summary: 'Small, soft golden bubbles in milk tea, made quickly. A good stop between Mong Kok snacks.',
+    dishes: ['Golden bubble milk tea, 1/4 sugar'],
+    warning: 'Sites disagree on the exact address. Check the pin on Maps.',
+  },
+  silkcitygate: {
+    rating: 4.5, count: 422, source: 'Google reviews via Wanderlog', url: 'https://wanderlog.com/place/details/6381168/silk-mong-kok', ratingBranch: 'Mong Kok',
+    summary: 'The same milk tea as the Mong Kok shop, at the outlet mall by the cable car. Open 11 am to 10 pm.',
+    dishes: ['Smooth King'],
   },
 };

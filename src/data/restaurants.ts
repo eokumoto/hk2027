@@ -2,6 +2,7 @@ export type AreaId = 'tst' | 'wk' | 'central' | 'wanchai' | 'dh' | 'ssp' | 'disn
 export interface Restaurant {
   id: string; name: string; area: AreaId; cuisine: string; type: string;
   price: '$' | '$$' | '$$$' | '$$$$'; note: string; mapsQuery: string;
+  kind?: 'boba'; // boba shops are set stops, not meal picks
 }
 export const areaNames: Record<AreaId, string> = {
   tst: 'Tsim Sha Tsui', wk: 'West Kowloon / Elements', central: 'Central & Sheung Wan',
@@ -327,16 +328,6 @@ export const restaurants: Restaurant[] = [
     "mapsQuery": "Seventh Son Wan Chai"
   },
   {
-    "id": "chilinveg",
-    "name": "Chi Lin Vegetarian (Long Men Lou)",
-    "area": "dh",
-    "cuisine": "Cantonese",
-    "type": "Vegetarian",
-    "price": "$$",
-    "note": "Inside Nan Lian Garden",
-    "mapsQuery": "Chi Lin Vegetarian Nan Lian Garden"
-  },
-  {
     "id": "timhowan",
     "name": "Tim Ho Wan (original)",
     "area": "ssp",
@@ -397,13 +388,170 @@ export const restaurants: Restaurant[] = [
     "mapsQuery": "Kam Wah Cafe Mong Kok"
   },
   {
-    "id": "airport-food",
-    "name": "SkyCity and terminal restaurants",
-    "area": "airport",
-    "cuisine": "Airport dining",
-    "type": "Restaurants",
+    "id": "xiamianguan",
+    "name": "Xia Mian Guan",
+    "area": "dh",
+    "cuisine": "Other Chinese",
+    "type": "Shanghai noodles and dumplings",
     "price": "$$",
-    "note": "Pick somewhere convenient for the hotel and terminal",
-    "mapsQuery": "SkyCity Hong Kong Airport restaurants"
+    "note": "Shanghai-style noodles and soup dumplings in Plaza Hollywood, right above Diamond Hill MTR.",
+    "mapsQuery": "Xia Mian Guan Plaza Hollywood Diamond Hill"
+  },
+  {
+    "id": "heichinrou",
+    "name": "Heichinrou",
+    "area": "dh",
+    "cuisine": "Cantonese",
+    "type": "Dim sum",
+    "price": "$$",
+    "note": "Long-running dim sum restaurant in Plaza Hollywood. Book for a Sunday lunch.",
+    "mapsQuery": "Heichinrou Plaza Hollywood Diamond Hill"
+  },
+  {
+    "id": "putien",
+    "name": "PUTIEN",
+    "area": "dh",
+    "cuisine": "Other Chinese",
+    "type": "Fujian home-style",
+    "price": "$$",
+    "note": "Fujian chain in Plaza Hollywood, known for Xinghua noodles and oyster pancakes.",
+    "mapsQuery": "PUTIEN Plaza Hollywood Diamond Hill"
+  },
+  {
+    "id": "hoyuen",
+    "name": "House of Ho Yuen",
+    "area": "dh",
+    "cuisine": "Cantonese",
+    "type": "Noodles",
+    "price": "$",
+    "note": "Cheap Cantonese noodle shop in Lions Rise Mall, about a 10-minute walk.",
+    "mapsQuery": "House of Ho Yuen Noodle Cuisine Lions Rise Mall"
+  },
+  {
+    "id": "lochiu",
+    "name": "Lo Chiu Vietnamese",
+    "area": "dh",
+    "cuisine": "Indian & SE Asian",
+    "type": "Vietnamese noodles",
+    "price": "$$",
+    "note": "Vietnamese rice noodle chain in Plaza Hollywood. Tables have a time limit.",
+    "mapsQuery": "Lo Chiu Vietnamese Restaurant Plaza Hollywood"
+  },
+  {
+    "id": "thejade",
+    "name": "The Jade",
+    "area": "airport",
+    "cuisine": "Other Chinese",
+    "type": "Shanghainese",
+    "price": "$$$",
+    "note": "Chinese restaurant on the 12th floor of the Regala Skycity hotel. Book ahead.",
+    "mapsQuery": "The Jade Regala Skycity Hotel"
+  },
+  {
+    "id": "vivace",
+    "name": "Vivace Grill & Bar",
+    "area": "airport",
+    "cuisine": "Western",
+    "type": "Grill",
+    "price": "$$$",
+    "note": "Grill and bar on the hotel’s 3rd floor. Call first to check it’s open.",
+    "mapsQuery": "Vivace Grill Bar Regala Skycity Hotel"
+  },
+  {
+    "id": "nuva",
+    "name": "NUVA",
+    "area": "airport",
+    "cuisine": "Cantonese",
+    "type": "Cantonese",
+    "price": "$$$",
+    "note": "Chinese restaurant at AsiaWorld-Expo, next to the hotel. Call first to check it’s open.",
+    "mapsQuery": "NUVA AsiaWorld-Expo"
+  },
+  {
+    "id": "crystaljade",
+    "name": "Crystal Jade La Mian Xiao Long Bao",
+    "area": "airport",
+    "cuisine": "Other Chinese",
+    "type": "Noodles and dumplings",
+    "price": "$$",
+    "note": "In Terminal 1 Arrivals and open late, one stop away on the hotel shuttle.",
+    "mapsQuery": "Crystal Jade La Mian Xiao Long Bao Hong Kong International Airport Terminal 1"
+  },
+  {
+    "id": "chunshuitangwk",
+    "name": "Chun Shui Tang",
+    "area": "wk",
+    "cuisine": "Boba",
+    "type": "Bubble tea",
+    "price": "$",
+    "note": "Taiwan tea house that says it invented pearl milk tea, in West Kowloon Station.",
+    "mapsQuery": "Chun Shui Tang West Kowloon Station",
+    "kind": "boba"
+  },
+  {
+    "id": "heyteacentral",
+    "name": "HEYTEA Central",
+    "area": "central",
+    "cuisine": "Boba",
+    "type": "Bubble tea",
+    "price": "$",
+    "note": "Popular Chinese tea chain on Wellington Street.",
+    "mapsQuery": "HEYTEA 18 Wellington Street Central",
+    "kind": "boba"
+  },
+  {
+    "id": "tenrenhollywood",
+    "name": "TenRen’s Tea",
+    "area": "dh",
+    "cuisine": "Boba",
+    "type": "Bubble tea",
+    "price": "$",
+    "note": "Long-running Taiwan tea brand, on the ground floor of Plaza Hollywood.",
+    "mapsQuery": "TenRen's Tea Plaza Hollywood Diamond Hill",
+    "kind": "boba"
+  },
+  {
+    "id": "silkmongkok",
+    "name": "Silk.",
+    "area": "ssp",
+    "cuisine": "Boba",
+    "type": "Bubble tea",
+    "price": "$",
+    "note": "Local milk tea shop in Mong Kok, open until midnight.",
+    "mapsQuery": "Silk Sai Yeung Choi Street South Mong Kok",
+    "kind": "boba"
+  },
+  {
+    "id": "thealleytst",
+    "name": "The Alley",
+    "area": "tst",
+    "cuisine": "Boba",
+    "type": "Bubble tea",
+    "price": "$",
+    "note": "Taiwan chain known for brown sugar “deerioca” pearls, on Nathan Road.",
+    "mapsQuery": "The Alley Alpha House Nathan Road Tsim Sha Tsui",
+    "kind": "boba"
+  },
+  {
+    "id": "koitheemongkok",
+    "name": "KOI Thé",
+    "area": "ssp",
+    "cuisine": "Boba",
+    "type": "Bubble tea",
+    "price": "$",
+    "note": "Taiwan chain known for golden bubbles, on Dundas Street.",
+    "mapsQuery": "KOI Thé Dundas Street Mong Kok",
+    "kind": "boba"
+  },
+  {
+    "id": "silkcitygate",
+    "name": "Silk. Citygate",
+    "area": "airport",
+    "cuisine": "Boba",
+    "type": "Bubble tea",
+    "price": "$",
+    "note": "The Mong Kok shop’s branch in Citygate Outlets, next to the cable car.",
+    "mapsQuery": "Silk Citygate Outlets Tung Chung",
+    "kind": "boba"
   }
 ];

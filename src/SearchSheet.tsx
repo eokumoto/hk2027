@@ -7,7 +7,7 @@ import { dayLabel, stopKey, stopTime } from './lib/trip';
 
 const MAX = 40;
 
-export default function SearchSheet({ choices, onJump, onClose }: { choices: Record<string, string>; onJump: (hit: SearchHit) => void; onClose: () => void }) {
+export default function SearchSheet({ choices, hidden = {}, onJump, onClose }: { choices: Record<string, string>; hidden?: Record<string, boolean>; onJump: (hit: SearchHit) => void; onClose: () => void }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const [query, setQuery] = useState('');
@@ -18,9 +18,10 @@ export default function SearchSheet({ choices, onJump, onClose }: { choices: Rec
     inputRef.current?.focus();
     return () => { dialog.close(); document.body.style.overflow = previousOverflow; };
   }, []);
-  const hits = useMemo(() => searchTrip(query, choices), [query, choices]);
+  // Stops dropped by a switch (hidden) stay out of the results.
+  const hits = useMemo(() => searchTrip(query, choices).filter(h => !hidden[stopKey(h.dayId, h.stop.time)]), [query, choices, hidden]);
   const titleOf = (hit: SearchHit) => {
-    const picked = hit.stop.meal ? restaurants.find(r => r.id === (choices[stopKey(hit.dayId, hit.stop.time)] ?? hit.stop.meal?.presetId)) : undefined;
+    const picked = hit.stop.meal ? restaurants.find(r => r.id === (choices[stopKey(hit.dayId, hit.stop.time)] ?? hit.stop.meal?.presetId)) : restaurants.find(r => r.id === hit.stop.placeId);
     return picked ? `${hit.stop.title}: ${picked.name}` : hit.stop.title;
   };
   return <dialog ref={dialogRef} className="restaurant-sheet" aria-labelledby="search-title" onCancel={onClose} onClick={e => { if (e.target === e.currentTarget) onClose(); }}>

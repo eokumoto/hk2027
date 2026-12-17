@@ -7,7 +7,7 @@ import { RatingLine } from './ReviewDetails';
 import { reviews } from './data/reviews';
 
 export function restaurantsForArea(area: AreaId) {
-  return nearbyAreas[area].flatMap(a => restaurants.filter(r => r.area === a));
+  return nearbyAreas[area].flatMap(a => restaurants.filter(r => r.area === a && r.kind !== 'boba'));
 }
 const unique = (items: string[]) => [...new Set(items)];
 
