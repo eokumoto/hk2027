@@ -46,7 +46,7 @@ function StopCard({ stop, index, choice, restaurant, current, onPick, onSwitch, 
   const query = idea?.mapsQuery ?? restaurant?.mapsQuery ?? stop.mapsQuery;
   const ModeIcon = { mtr: TrainFront, bus: Bus, ferry: Ship, walk: Footprints, taxi: Car }[stop.transitMode];
   const [taxiOpen, setTaxiOpen] = useState(false);
-  const place: Place | undefined = restaurant ? { kind: 'restaurant', restaurant } : stop.meal ? undefined
+  const place: Place | undefined = restaurant ? { kind: 'restaurant', restaurant } : stop.meal || stop.flight ? undefined
     : idea ? { kind: 'place', title: idea.title, query: idea.mapsQuery, note: idea.note }
     : { kind: 'place', title: stop.title, query: stop.mapsQuery, note: stop.notes || undefined };
   const title = idea ? idea.title : restaurant ? `${stop.title}: ${restaurant.name}` : stop.title;
