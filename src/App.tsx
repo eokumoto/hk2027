@@ -45,6 +45,7 @@ function StopCard({ stop, index, choice, restaurant, current, onPick, onSwitch, 
   const skip = canSwitch && choice === 'rest';
   const idea = canSwitch && choice.startsWith('idea:') ? ideaById(choice.slice(5)) : undefined;
   const query = idea?.mapsQuery ?? restaurant?.mapsQuery ?? stop.mapsQuery;
+  const unpicked = !!stop.meal && !restaurant; // meal with no restaurant yet: no route to show
   const ModeIcon = { mtr: TrainFront, bus: Bus, ferry: Ship, walk: Footprints, taxi: Car }[stop.transitMode];
   const [taxiOpen, setTaxiOpen] = useState(false);
   const place: Place | undefined = restaurant ? { kind: 'restaurant', restaurant } : stop.meal || stop.flight ? undefined
@@ -56,12 +57,12 @@ function StopCard({ stop, index, choice, restaurant, current, onPick, onSwitch, 
     <article className="stop-card">
       <div className="flex flex-wrap items-center gap-2"><span className="stop-time">{stopTime(stop)}</span>{stop.optional && <span className="tag">Optional</span>}{current && <span className="tag live-tag">Now</span>}{idea && <span className="tag">Switched</span>}</div>
       <h3>{skip ? "Rest" : title}</h3>
-      {!skip && <div className="transit"><ModeIcon size={18} aria-label={stop.transitMode} /><p>{stop.transit.split(/(East Tsim Sha Tsui|Austin|The Salisbury YMCA|Central|Wan Chai|Tuen Ma line|Taxi Station|Arrivals Hall)/g).map((part, i) => i % 2 ? <strong key={i}>{part}</strong> : part)}</p></div>}
+      {!skip && !unpicked && <div className="transit"><ModeIcon size={18} aria-label={stop.transitMode} /><p>{stop.transit.split(/(East Tsim Sha Tsui|Austin|The Salisbury YMCA|Central|Wan Chai|Tuen Ma line|Taxi Station|Arrivals Hall)/g).map((part, i) => i % 2 ? <strong key={i}>{part}</strong> : part)}</p></div>}
       {idea && <p className="stop-note">{idea.note} Check the route on Maps.</p>}
-      {!skip && stop.taxiBackup && <details className="taxi-backup" open={taxiOpen} onToggle={e => setTaxiOpen(e.currentTarget.open)}><summary><Car size={16} />Taxi instead?<span>{taxiOpen ? '−' : '+'}</span></summary><p>{stop.taxiBackup}</p></details>}
+      {!skip && !unpicked && stop.taxiBackup && <details className="taxi-backup" open={taxiOpen} onToggle={e => setTaxiOpen(e.currentTarget.open)}><summary><Car size={16} />Taxi instead?<span>{taxiOpen ? '−' : '+'}</span></summary><p>{stop.taxiBackup}</p></details>}
       
       {!skip && stop.meal && <div className="meal-choice">{restaurant && <><a className="restaurant-chip" href={mapLink(restaurant.mapsQuery)} target="_blank" rel="noreferrer"><Utensils size={16} />{restaurant.name}<ArrowUpRight size={15} /></a><p className="restaurant-note">{restaurant.note} <span className="meal-price">{restaurant.price}</span></p></>}<button type="button" onClick={() => onPick(index)}><Utensils size={16} />{restaurant ? 'Change restaurant' : 'Pick restaurant'}<ArrowRight size={16} /></button></div>}
-      <div className="stop-actions">{!skip && <><a className="direction-button" href={directionsLink(query, stop.transitMode)} target="_blank" rel="noreferrer" aria-label={`Directions to ${idea?.title ?? restaurant?.name ?? stop.title}`}><Navigation size={16} />Directions</a>{place && <button type="button" className="map-button" onClick={() => onInfo(place)} aria-label={`About ${idea?.title ?? restaurant?.name ?? stop.title}`}><Info size={16} />Place info</button>}{stop.flightBooking && <button type="button" className="map-button" onClick={() => onFlight(stop)} aria-label={`Flight info for ${stop.title}`}><Info size={16} />Flight info</button>}</>}{canSwitch && <button type="button" className="skip-button" aria-label={`Switch ${stop.title}`} onClick={() => onSwitch(index)}><Shuffle size={15} />Switch</button>}</div>
+      {!unpicked && <div className="stop-actions">{!skip && <><a className="direction-button" href={directionsLink(query, stop.transitMode)} target="_blank" rel="noreferrer" aria-label={`Directions to ${idea?.title ?? restaurant?.name ?? stop.title}`}><Navigation size={16} />Directions</a>{place && <button type="button" className="map-button" onClick={() => onInfo(place)} aria-label={`About ${idea?.title ?? restaurant?.name ?? stop.title}`}><Info size={16} />Place info</button>}{stop.flightBooking && <button type="button" className="map-button" onClick={() => onFlight(stop)} aria-label={`Flight info for ${stop.title}`}><Info size={16} />Flight info</button>}</>}{canSwitch && <button type="button" className="skip-button" aria-label={`Switch ${stop.title}`} onClick={() => onSwitch(index)}><Shuffle size={15} />Switch</button>}</div>}
     </article>
   </li>;
 }
