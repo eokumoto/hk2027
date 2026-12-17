@@ -1,4 +1,6 @@
 import { useShared } from './useShared';
+import { formatTemp, loadTemps } from './lib/weather';
+import type { DayTemp } from './lib/weather';
 import Weather from './Weather';
 import { useEffect, useRef, useState } from 'react';
 import { ArrowDown, ArrowRight, ArrowUpRight, Check, CheckCheck, Clock3, CloudSun, Heart, Moon, Navigation, Plane, Shirt, Shuffle, Smartphone, Sparkles, Sun, TrainFront, Bus, Car, Footprints, Info, Ship, Users, Utensils } from 'lucide-react';
@@ -65,6 +67,8 @@ function StopCard({ stop, index, choice, restaurant, current, onPick, onSwitch, 
 
 export default function App() {
   const [now, setNow] = useState(new Date());
+  const [temps, setTemps] = useState<Record<string, DayTemp>>({});
+  useEffect(() => { let alive = true; loadTemps().then(t => { if (alive) setTemps(t); }); return () => { alive = false; }; }, []);
   const [pickerIndex, setPickerIndex] = useState<number | null>(null);
   const [selected, setSelected] = useState(() => openingDay(location.hash));
   const [activity, setActivity, skipFailed] = useShared<string>('activity');
@@ -143,7 +147,7 @@ export default function App() {
       </section>
       {(skipFailed || checkFailed || choiceFailed) && <p role="status" className="storage-warning">Could not load or save shared choices. Check your connection and try again.</p>}
       <div className="content-grid"><section className="itinerary" aria-labelledby="day-title">
-        <div className="day-heading"><div><p className="eyebrow">DAY {String(dayNumber).padStart(2, '0')} <span className="heading-slash">/</span> {dayLabel(date.date, { weekday: 'long', month: 'long', day: 'numeric' })}</p><h2 id="day-title">{day?.title ?? 'Itinerary'}</h2></div><span className="stop-count">{active.length} stops <ArrowDown size={14} /></span></div>
+        <div className="day-heading"><div><p className="eyebrow">DAY {String(dayNumber).padStart(2, '0')} <span className="heading-slash">/</span> {dayLabel(date.date, { weekday: 'long', month: 'long', day: 'numeric' })}</p><h2 id="day-title">{day?.title ?? 'Itinerary'}</h2>{temps[date.date] && <p className="day-temp" aria-label={`High ${temps[date.date].high} degrees, low ${temps[date.date].low} degrees Fahrenheit`}>{formatTemp(temps[date.date])}</p>}</div><span className="stop-count">{active.length} stops <ArrowDown size={14} /></span></div>
         
         {day?.stops.length ? <ol className="timeline">{day.stops.map((stop, index) => <StopCard key={`${selected}/${stop.time}`} stop={stop} index={index} choice={choiceOf(stopKey(selected, stop.time))} restaurant={chosenRestaurant(stop, index)} current={live.dayId === day.id && live.current === stop && !skipped[stopKey(selected, stop.time)]} onPick={setPickerIndex} onSwitch={setSwitchIndex} onInfo={setInfoPlace} />)}</ol> : <div className="empty-state"><Sparkles size={30} /><h3>No plans.</h3><p>This day is waiting for your plans. Add its stops in <code>src/data/trip.ts</code> when you’re ready.</p><button onClick={() => selectDay('jan-8')}>Explore a sample day <ArrowRight size={16} /></button></div>}
       </section>
