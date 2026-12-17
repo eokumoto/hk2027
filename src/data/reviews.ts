@@ -310,43 +310,75 @@ export const reviews: Record<string, Review> = {
     dishes: ['Xiao long bao', 'La mian with pork', 'Dan dan noodles'],
   },
   // Boba stops, one a day. Ratings are Google reviews as shown on Wanderlog.
-  chunshuitangwk: {
-    source: 'Time Out Hong Kong', url: 'https://www.timeout.com/hong-kong/restaurants/chun-shui-tang',
-    summary: 'The Taiwan tea house that says it invented pearl milk tea. Classic, not too sweet, with tea-house snacks too.',
-    dishes: ['Classic pearl milk tea, half sugar'],
-    warning: 'Listed opening hours differ between sites. Check Maps that day.',
-  },
+
   heyteacentral: {
     rating: 4.3, count: 84, source: 'Google reviews via Wanderlog', url: 'https://wanderlog.com/place/details/9520505/heytea-central',
     summary: 'Fruit teas and cheese-foam drinks with fresh fruit. Lines can form, but drinks come out quickly.',
     dishes: ['Grape Boom', 'Brown sugar boba milk tea'],
     warning: 'Cash or Octopus only. Open 11 am to 9:30 pm.',
   },
-  tenrenhollywood: {
-    source: 'HSBC offer listing', url: 'https://www.redhotoffers.hsbc.com.hk/media/74867066/contact_YRO2025_Batch5_0513_TenRens-Tea_EN.pdf',
-    summary: 'A long-running Taiwan tea brand. A handy stop after lunch rather than a famous one.',
-    dishes: ['Bubble green milk tea'],
-    warning: 'No online rating found for this branch.',
-  },
+
   silkmongkok: {
     rating: 4.5, count: 422, source: 'Google reviews via Wanderlog', url: 'https://wanderlog.com/place/details/6381168/silk-mong-kok',
     summary: 'Silky, strong milk tea that reviewers rate among the best in the city. Open until midnight.',
-    dishes: ['Smooth King, 50% sugar'],
+    dishes: ['Smooth King', 'Starburst (fruity)'],
   },
   thealleytst: {
     rating: 4.0, count: 638, source: 'Google reviews via Wanderlog', url: 'https://wanderlog.com/place/details/429080/the-alley',
     summary: 'Known for chewy brown sugar pearls in fresh milk. Pick a low sugar level, since the syrup is sweet.',
-    dishes: ['Brown Sugar Deerioca fresh milk, 30% sugar'],
+    dishes: ['Brown Sugar Deerioca fresh milk', 'Passion fruit green tea'],
   },
   koitheemongkok: {
     rating: 4.0, count: 206, source: 'Google reviews via Wanderlog', url: 'https://wanderlog.com/place/details/1081877/koi-th%C3%A9-dundas-store',
     summary: 'Small, soft golden bubbles in milk tea, made quickly. A good stop between Mong Kok snacks.',
-    dishes: ['Golden bubble milk tea, 1/4 sugar'],
+    dishes: ['Golden bubble milk tea', 'Peach tea'],
     warning: 'Sites disagree on the exact address. Check the pin on Maps.',
   },
   silkcitygate: {
     rating: 4.5, count: 422, source: 'Google reviews via Wanderlog', url: 'https://wanderlog.com/place/details/6381168/silk-mong-kok', ratingBranch: 'Mong Kok',
     summary: 'The same milk tea as the Mong Kok shop, at the outlet mall by the cable car. Open 11 am to 10 pm.',
-    dishes: ['Smooth King'],
+    dishes: ['Smooth King', 'Starburst (fruity)'],
+  },
+  // Fruit and lemon tea picks for the boba stops.
+  heyteak11: {
+    rating: 4.6, count: 1164, source: 'Google reviews via Wanderlog', url: 'https://wanderlog.com/list/geoCategory/707',
+    summary: 'One of the best-rated tea shops in the city, with fruit teas made from fresh fruit. Expect a short queue in the afternoon.',
+    dishes: ['Guava grape tea', 'Grape Boom', 'Mango sago'],
+  },
+  heyteamongkok: {
+    rating: 4.6, count: 269, source: 'Google reviews via Wanderlog', url: 'https://wanderlog.com/place/details/11839847/heytea%E5%96%9C%E8%8C%B6%E6%97%BA%E8%A7%92%E8%B1%89%E6%B2%B9%E8%A1%97%E5%BA%97',
+    summary: 'Reviewers praise the fresh fruit and cheese-foam teas, and say they taste the same as HEYTEA abroad for much less. Takeaway only.',
+    dishes: ['Grape Boom with cheese foam', 'Mango Boom', 'Coconut Mango Boom'],
+    warning: 'Takeaway only, no seats. Open 10:30 am to 11 pm.',
+  },
+  theonetst: {
+    source: 'Time Out Hong Kong', url: 'https://www.timeout.com/hong-kong/restaurants/the-one-lemon-tea',
+    summary: 'A hand-crushed lemon tea shop: lemons pounded into the tea for a sharp, fresh, not-too-sweet drink. Time Out lists it among the city’s best.',
+    dishes: ['Duck shit lemon tea (a fragrant oolong)', 'Lemon milk tea with coconut milk'],
+    warning: 'No online rating found for this branch.',
+  },
+  theonecentral: {
+    source: 'Time Out Hong Kong', url: 'https://www.timeout.com/hong-kong/restaurants/the-one-lemon-tea', ratingBranch: 'Tsim Sha Tsui',
+    summary: 'The same hand-crushed lemon teas as the Tsim Sha Tsui shop, on Pottinger Street in Central.',
+    dishes: ['Duck shit lemon tea (a fragrant oolong)'],
+    warning: 'No online rating found for this branch.',
+  },
+  lamheunglingcentral: {
+    source: 'Time Out Hong Kong', url: 'https://www.timeout.com/hong-kong/restaurants/lam-heung-ling',
+    summary: 'One of the shops that started the hand-crushed lemon tea craze, with strong, fresh lemon teas. Time Out lists it among the city’s best.',
+    dishes: ['Thai lemon green tea', 'Handmade lemon tea, stronger brew'],
+    warning: 'No online rating found for this branch.',
+  },
+  lamheunglingmongkok: {
+    source: 'Time Out Hong Kong', url: 'https://www.timeout.com/hong-kong/restaurants/lam-heung-ling',
+    summary: 'The Mong Kok branch of the hand-crushed lemon tea shop, on Dundas Street.',
+    dishes: ['Thai lemon green tea'],
+    warning: 'No online rating found for this branch.',
+  },
+  lmmmongkok: {
+    source: 'Time Out Hong Kong', url: 'https://www.timeout.com/hong-kong/restaurants/lmm-hand-crashed-lemon-tea',
+    summary: 'Hand-crushed lemon teas with unusual citrus, like wampi, a small fragrant fruit. Time Out lists it among the city’s best.',
+    dishes: ['Wampi golden egg lemon tea', 'Signature perfume lemon tea', 'Jasmine lemon tea'],
+    warning: 'No online rating found for this branch.',
   },
 };

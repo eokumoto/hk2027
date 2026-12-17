@@ -2,7 +2,8 @@ export type AreaId = 'tst' | 'wk' | 'central' | 'wanchai' | 'dh' | 'ssp' | 'disn
 export interface Restaurant {
   id: string; name: string; area: AreaId; cuisine: string; type: string;
   price: '$' | '$$' | '$$$' | '$$$$'; note: string; mapsQuery: string;
-  kind?: 'boba'; // boba shops are set stops, not meal picks
+  kind?: 'boba'; // boba shops: picked at boba stops, never at meals
+  order?: string; // boba: what to get
 }
 export const areaNames: Record<AreaId, string> = {
   tst: 'Tsim Sha Tsui', wk: 'West Kowloon / Elements', central: 'Central & Sheung Wan',
@@ -477,81 +478,149 @@ export const restaurants: Restaurant[] = [
     "note": "In Terminal 1 Arrivals and open late, one stop away on the hotel shuttle.",
     "mapsQuery": "Crystal Jade La Mian Xiao Long Bao Hong Kong International Airport Terminal 1"
   },
-  {
-    "id": "chunshuitangwk",
-    "name": "Chun Shui Tang",
-    "area": "wk",
-    "cuisine": "Boba",
-    "type": "Bubble tea",
-    "price": "$",
-    "note": "Taiwan tea house that says it invented pearl milk tea, in West Kowloon Station.",
-    "mapsQuery": "Chun Shui Tang West Kowloon Station",
-    "kind": "boba"
-  },
+
   {
     "id": "heyteacentral",
     "name": "HEYTEA Central",
     "area": "central",
     "cuisine": "Boba",
-    "type": "Bubble tea",
+    "type": "Fruit tea",
     "price": "$",
-    "note": "Popular Chinese tea chain on Wellington Street.",
+    "note": "Popular Chinese tea chain on Wellington Street, known for fresh fruit teas. Cash or Octopus only.",
     "mapsQuery": "HEYTEA 18 Wellington Street Central",
-    "kind": "boba"
-  },
-  {
-    "id": "tenrenhollywood",
-    "name": "TenRen’s Tea",
-    "area": "dh",
-    "cuisine": "Boba",
-    "type": "Bubble tea",
-    "price": "$",
-    "note": "Long-running Taiwan tea brand, on the ground floor of Plaza Hollywood.",
-    "mapsQuery": "TenRen's Tea Plaza Hollywood Diamond Hill",
-    "kind": "boba"
+    "kind": "boba",
+    "order": "Grape Boom"
   },
   {
     "id": "silkmongkok",
     "name": "Silk.",
     "area": "ssp",
     "cuisine": "Boba",
-    "type": "Bubble tea",
+    "type": "Milk tea and fruit tea",
     "price": "$",
     "note": "Local milk tea shop in Mong Kok, open until midnight.",
     "mapsQuery": "Silk Sai Yeung Choi Street South Mong Kok",
-    "kind": "boba"
+    "kind": "boba",
+    "order": "Starburst, their fruity tea, or Smooth King at 50% sugar"
   },
   {
     "id": "thealleytst",
     "name": "The Alley",
     "area": "tst",
     "cuisine": "Boba",
-    "type": "Bubble tea",
+    "type": "Milk tea and fruit tea",
     "price": "$",
     "note": "Taiwan chain known for brown sugar “deerioca” pearls, on Nathan Road.",
     "mapsQuery": "The Alley Alpha House Nathan Road Tsim Sha Tsui",
-    "kind": "boba"
+    "kind": "boba",
+    "order": "Passion fruit green tea, or Brown Sugar Deerioca with 30% sugar"
   },
   {
     "id": "koitheemongkok",
     "name": "KOI Thé",
     "area": "ssp",
     "cuisine": "Boba",
-    "type": "Bubble tea",
+    "type": "Milk tea",
     "price": "$",
     "note": "Taiwan chain known for golden bubbles, on Dundas Street.",
     "mapsQuery": "KOI Thé Dundas Street Mong Kok",
-    "kind": "boba"
+    "kind": "boba",
+    "order": "Golden bubble milk tea, 1/4 sugar"
   },
   {
     "id": "silkcitygate",
     "name": "Silk. Citygate",
     "area": "airport",
     "cuisine": "Boba",
-    "type": "Bubble tea",
+    "type": "Milk tea and fruit tea",
     "price": "$",
     "note": "The Mong Kok shop’s branch in Citygate Outlets, next to the cable car.",
     "mapsQuery": "Silk Citygate Outlets Tung Chung",
-    "kind": "boba"
+    "kind": "boba",
+    "order": "Starburst, their fruity tea, or Smooth King for milk tea"
+  },
+  {
+    "id": "heyteak11",
+    "name": "HEYTEA K11 Art Mall",
+    "area": "tst",
+    "cuisine": "Boba",
+    "type": "Fruit tea",
+    "price": "$",
+    "note": "Chinese tea chain known for fresh fruit teas, on the ground floor of K11 Art Mall near the waterfront.",
+    "mapsQuery": "HEYTEA K11 Art Mall 18 Hanoi Road Tsim Sha Tsui",
+    "kind": "boba",
+    "order": "Guava grape tea, or Grape Boom"
+  },
+  {
+    "id": "theonetst",
+    "name": "The One Lemon Tea",
+    "area": "tst",
+    "cuisine": "Boba",
+    "type": "Lemon tea",
+    "price": "$",
+    "note": "Hand-crushed lemon tea shop on Carnarvon Road. Open noon to 11 pm.",
+    "mapsQuery": "The One Lemon Tea 45-47 Carnarvon Road Tsim Sha Tsui",
+    "kind": "boba",
+    "order": "Duck shit lemon tea, the best seller. The name is a fragrant oolong, nothing to do with ducks"
+  },
+  {
+    "id": "theonecentral",
+    "name": "The One Lemon Tea Central",
+    "area": "central",
+    "cuisine": "Boba",
+    "type": "Lemon tea",
+    "price": "$",
+    "note": "The Tsim Sha Tsui lemon tea shop’s branch on Pottinger Street.",
+    "mapsQuery": "The One Lemon Tea 28 Pottinger Street Central",
+    "kind": "boba",
+    "order": "Duck shit lemon tea, the best seller. The name is a fragrant oolong, nothing to do with ducks"
+  },
+  {
+    "id": "lamheunglingcentral",
+    "name": "Lam Heung Ling",
+    "area": "central",
+    "cuisine": "Boba",
+    "type": "Lemon tea",
+    "price": "$",
+    "note": "Hand-crushed lemon tea shop on Stanley Street, a few minutes from Central MTR.",
+    "mapsQuery": "Lam Heung Ling Lemon Tea 42-44 Stanley Street Central",
+    "kind": "boba",
+    "order": "Thai lemon green tea"
+  },
+  {
+    "id": "lamheunglingmongkok",
+    "name": "Lam Heung Ling Mong Kok",
+    "area": "ssp",
+    "cuisine": "Boba",
+    "type": "Lemon tea",
+    "price": "$",
+    "note": "Hand-crushed lemon tea shop on Dundas Street.",
+    "mapsQuery": "Lam Heung Ling Lemon Tea 55 Dundas Street Mong Kok",
+    "kind": "boba",
+    "order": "Thai lemon green tea"
+  },
+  {
+    "id": "lmmmongkok",
+    "name": "LMM Hand Crashed Lemon Tea",
+    "area": "ssp",
+    "cuisine": "Boba",
+    "type": "Lemon tea",
+    "price": "$",
+    "note": "Lemon tea shop on Dundas Street with unusual citrus mixes. Open noon to 11 pm.",
+    "mapsQuery": "LMM Hand Crashed Lemon Tea 44-46 Dundas Street Mong Kok",
+    "kind": "boba",
+    "order": "Wampi golden egg lemon tea, or the signature perfume lemon tea"
+  },
+  {
+    "id": "heyteamongkok",
+    "name": "HEYTEA Mong Kok",
+    "area": "ssp",
+    "cuisine": "Boba",
+    "type": "Fruit tea",
+    "price": "$",
+    "note": "Takeaway HEYTEA on Soy Street, open until 11 pm.",
+    "mapsQuery": "HEYTEA 28-34 Soy Street Mong Kok",
+    "kind": "boba",
+    "order": "Grape Boom or Coconut Mango Boom"
   }
 ];
