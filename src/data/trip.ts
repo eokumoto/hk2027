@@ -94,11 +94,12 @@ export const days: Day[] = [
       },
       {
         "time": "15:00",
-        "title": "Back to the hotel to rest",
-        "transit": "Tuen Ma line: Austin → East Tsim Sha Tsui, then walk to The Salisbury YMCA.",
-        "transitMode": "mtr",
-        "notes": "If you are up for more, M+ is next to the Palace Museum and open until 10pm on Fridays.",
-        "mapsQuery": "The Salisbury YMCA of Hong Kong",
+        "title": "M+ museum",
+        "kind": "activity",
+        "transit": "Walk across West Kowloon from Elements, about 10 minutes and flat.",
+        "transitMode": "walk",
+        "notes": "Modern art and design next to the Palace Museum, with lifts and seating. Afterwards, Tuen Ma line Austin → East Tsim Sha Tsui for the waterfront.",
+        "mapsQuery": "M+ West Kowloon",
         "optional": false
       },
       {
@@ -316,7 +317,7 @@ export const days: Day[] = [
       },
       {
         "time": "17:00",
-        "title": "Bus 973 back, then rest",
+        "title": "Bus 973 back to Tsim Sha Tsui",
         "transit": "Bus 973 runs straight from Stanley to Tsim Sha Tsui.",
         "transitMode": "bus",
         "notes": "",
@@ -462,7 +463,7 @@ export const days: Day[] = [
       },
       {
         "time": "16:30",
-        "title": "MTR back and rest",
+        "title": "MTR back to Tsim Sha Tsui",
         "transit": "South Island line: Ocean Park → Admiralty, then Tsuen Wan line → Tsim Sha Tsui.",
         "transitMode": "mtr",
         "notes": "",
@@ -529,11 +530,12 @@ export const days: Day[] = [
       },
       {
         "time": "15:00",
-        "title": "Rest at the hotel",
-        "transit": "Island line: Sheung Wan → Admiralty, then Tsuen Wan line → Tsim Sha Tsui. Walk to The Salisbury YMCA.",
-        "transitMode": "mtr",
-        "notes": "",
-        "mapsQuery": "The Salisbury YMCA of Hong Kong",
+        "title": "Western Market and Sheung Wan",
+        "kind": "activity",
+        "transit": "Short, flat walk from lunch to Western Market near Sheung Wan MTR.",
+        "transitMode": "walk",
+        "notes": "Restored market hall with fabric and craft shops, next to the dried seafood streets.",
+        "mapsQuery": "Western Market Sheung Wan",
         "optional": false
       },
       {
@@ -628,7 +630,7 @@ export const days: Day[] = [
       },
       {
         "time": "16:30",
-        "title": "Check in, laundry, shower, rest",
+        "title": "Check in, laundry and shower",
         "transit": "Walk to the mapped location in this area; check the route before setting off.",
         "transitMode": "walk",
         "notes": "Self-service washers and dryers at the hotel.",
