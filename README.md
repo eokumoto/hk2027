@@ -8,6 +8,12 @@ Choices require an online connection. Existing local-only choices are not automa
 
 Run npm run test:backend for simulated two-device backend checks. These do not verify your live Supabase credentials, policies, or Realtime configuration.
 
+## Yelp reviews and photos
+
+Restaurant results show Yelp photos, rating and review excerpts from the serverless function in api/yelp.ts. Add YELP_API_KEY (server-only, never prefixed with VITE_) in Vercel and redeploy. Without it the results look as before. The function answers only signed-in users, looks up only restaurants in the catalog, and keeps Yelp content for at most 24 hours, as Yelp's terms require. The service worker never caches /api/ responses.
+
+Yelp's Base plan returns no photos or review excerpts; the Enhanced plan returns up to 3 of each. Each restaurant costs up to 3 Yelp calls per 24 hours per server instance.
+
 ## Run
 
 Use Node.js 22.12+ or 24 LTS.
