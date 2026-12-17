@@ -11,7 +11,6 @@ const starFerry = idea('starferry', 'Star Ferry across the harbour and back', 'A
 const ladies = idea('ladiesmarket', 'Ladies’ Market, Mong Kok', 'Street stalls for souvenirs. Busy, so go only if Mom feels up to it.', 'Ladies Market Mong Kok');
 const manMo = idea('manmo', 'Man Mo Temple', 'Small incense-filled temple on Hollywood Road.', 'Man Mo Temple Hong Kong');
 const pmq = idea('pmq', 'PMQ design shops', 'Local design studios in a former police quarters, with lifts.', 'PMQ Hong Kong');
-const westernMarket = idea('westernmarket', 'Western Market', 'Restored market hall with fabric and craft shops near Sheung Wan MTR.', 'Western Market Sheung Wan');
 const lionsPavilion = idea('lionspavilion', 'Lions Pavilion lookout', 'Free harbour view a short walk from the Peak Tower.', 'Lions Pavilion The Peak');
 const peakGalleria = idea('peakgalleria', 'The Peak Galleria', 'Indoor shops and cafés at the Peak if it’s cold or windy.', 'The Peak Galleria');
 const wongTaiSin = idea('wongtaisin', 'Wong Tai Sin Temple', 'One MTR stop from Diamond Hill. Some steps, and busy on Sundays.', 'Wong Tai Sin Temple');
