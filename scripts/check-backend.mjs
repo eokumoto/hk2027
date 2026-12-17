@@ -62,7 +62,8 @@ try {
   assert.equal(logins,count,'Reload reuses the saved session');
   await expect(b.page.getByRole('checkbox').first()).toBeChecked();
   const activity = a.page.locator('.stop-card').filter({has:a.page.getByRole('heading',{name:'Hong Kong Palace Museum',exact:true})});
-  await activity.getByRole('button',{name:'Skip Hong Kong Palace Museum',exact:true}).click();
+  await activity.getByRole('button',{name:'Switch Hong Kong Palace Museum',exact:true}).click();
+  await a.page.getByRole('button',{name:'Rest instead'}).click();
   await expect.poll(()=>rows.get('activity/jan-8/11:00')?.value).toBe('rest');
   await expect(activity).toHaveCount(0);
   failWrites=true;

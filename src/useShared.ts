@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { SetStateAction } from 'react';
 import { supabase, tripId } from './backend';
+import { isActivityChoice } from './data/ideas';
 
 export function useShared<T extends boolean | string>(kind: 'activity' | 'booking' | 'restaurant') {
   const [value, setValue] = useState<Record<string, T>>({});
@@ -20,7 +21,7 @@ export function useShared<T extends boolean | string>(kind: 'activity' | 'bookin
       if (error) { setFailed(true); return; }
       const next: Record<string, T> = {};
       for (const row of data ?? []) {
-        if (kind === 'activity' && ['rest', 'planned'].includes(row.value)) next[row.item_id] = (row.value === 'rest') as T;
+        if (kind === 'activity' && isActivityChoice(row.value)) next[row.item_id] = row.value as T;
         else if (kind === 'booking' && typeof row.value === 'boolean') next[row.item_id] = row.value as T;
         else if (kind === 'restaurant' && typeof row.value === 'string') next[row.item_id] = row.value as T;
       }
@@ -41,7 +42,7 @@ export function useShared<T extends boolean | string>(kind: 'activity' | 'bookin
       const previous = current.current;
       const next = typeof action === 'function' ? action(previous) : action;
       const rows = Object.entries(next).filter(([id, v]) => previous[id] !== v).map(([id, v]) => ({
-        trip_id: tripId, kind, item_id: id, value: kind === 'activity' ? (v ? 'rest' : 'planned') : v,
+        trip_id: tripId, kind, item_id: id, value: v,
       }));
       if (!rows.length) return;
       ++sequence.current;
