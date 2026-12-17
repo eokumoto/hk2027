@@ -173,7 +173,7 @@ export const restaurants: Restaurant[] = [
     "cuisine": "Cantonese",
     "type": "Roast meats & claypot",
     "price": "$$",
-    "note": "Claypot rice",
+    "note": "Dim sum and claypot dishes",
     "mapsQuery": "Prince Restaurant Elements"
   },
   {
@@ -223,8 +223,8 @@ export const restaurants: Restaurant[] = [
     "cuisine": "Cantonese",
     "type": "Dim sum",
     "price": "$",
-    "note": "Old-school pushcarts",
-    "mapsQuery": "Lin Heung Lau 160 Wellington Street"
+    "note": "Old-school pushcarts, now in Sheung Wan",
+    "mapsQuery": "Lin Heung Lau Tung Ning Building 249 Des Voeux Road Central Sheung Wan"
   },
   {
     "id": "dimsumsq",
@@ -395,26 +395,6 @@ export const restaurants: Restaurant[] = [
     "price": "$",
     "note": "Pineapple buns",
     "mapsQuery": "Kam Wah Cafe Mong Kok"
-  },
-  {
-    "id": "disney-food",
-    "name": "Park restaurants: check the park app",
-    "area": "disney",
-    "cuisine": "Park dining",
-    "type": "Park restaurants",
-    "price": "$$",
-    "note": "Check the park app for menus and opening times",
-    "mapsQuery": "Hong Kong Disneyland restaurants"
-  },
-  {
-    "id": "ocean-food",
-    "name": "Park restaurants: check the park app",
-    "area": "ocean",
-    "cuisine": "Park dining",
-    "type": "Park restaurants",
-    "price": "$$",
-    "note": "Check the park app for menus and opening times",
-    "mapsQuery": "Ocean Park Hong Kong restaurants"
   },
   {
     "id": "airport-food",

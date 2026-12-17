@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, X } from 'lucide-react';
 import { areaNames } from './data/restaurants';
 import type { Restaurant } from './data/restaurants';
-import GoogleDetails from './GoogleDetails';
+import ReviewDetails from './ReviewDetails';
 import { placeInfo } from './lib/wiki';
 import type { PlaceInfo } from './lib/wiki';
 
@@ -37,7 +37,7 @@ export default function PlaceSheet({ place, onClose }: { place: Place; onClose: 
     <div className="sheet-content"><div className="sheet-handle" /><div className="sheet-top"><span /><span>Place info</span><button type="button" className="sheet-close" onClick={onClose} aria-label="Close place info"><X size={22} /></button></div>
     <div className="sheet-heading"><p className="eyebrow">{place.kind === 'restaurant' ? `${place.restaurant.cuisine} · ${place.restaurant.type}` : 'About this place'}</p><h2 id="place-title">{title}</h2>
       {place.kind === 'restaurant' && <p>{areaNames[place.restaurant.area]} · <span aria-label={`Price level ${place.restaurant.price.length} of 4`}>{place.restaurant.price}</span> · {place.restaurant.note}</p>}</div>
-    <div className="place-body">{place.kind === 'restaurant' ? <GoogleDetails id={place.restaurant.id} auto /> : <WikiDetails query={place.query} note={place.note} />}</div>
+    <div className="place-body">{place.kind === 'restaurant' ? <ReviewDetails id={place.restaurant.id} name={place.restaurant.name} /> : <WikiDetails query={place.query} note={place.note} />}</div>
     </div>
   </dialog>;
 }
