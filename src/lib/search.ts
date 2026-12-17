@@ -25,8 +25,8 @@ export function searchTrip(query: string, choices: Record<string, string> = {}):
     const key = stopKey(day.id, stop.time);
     const reasons: string[] = [];
     const own = matches(stop.title, stop.notes);
-    const picked = restaurants.find(r => r.id === (choices[key] ?? stop.meal?.presetId));
-    if (stop.meal && picked && matches(picked.name, picked.type, picked.cuisine)) reasons.push(`Picked: ${picked.name}`);
+    const picked = stop.meal ? restaurants.find(r => r.id === (choices[key] ?? stop.meal?.presetId)) : restaurants.find(r => r.id === stop.placeId);
+    if (picked && matches(picked.name, picked.type, picked.cuisine)) reasons.push(`Picked: ${picked.name}`);
     if (stop.meal) {
       const options = restaurantsForArea(stop.meal.area).filter(r => r.id !== picked?.id && matches(r.name, r.type, r.cuisine));
       if (options.length) reasons.push(`${options.length === 1 ? 'Restaurant option' : `${options.length} restaurant options`}: ${options.slice(0, 3).map(r => r.name).join(', ')}${options.length > 3 ? '…' : ''}`);

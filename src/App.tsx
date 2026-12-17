@@ -17,6 +17,7 @@ import type { SearchHit } from './lib/search';
 import type { SummaryRow } from './SummarySheet';
 import type { Place } from './PlaceSheet';
 import { ideaById, stopIdeas } from './data/ideas';
+import { resolveTied } from './lib/links';
 import { days, trip } from './data/trip';
 import { countdown, dayLabel, directionsLink, stopTime, hkDate, liveStops, mapLink, openingDay, resolveDay, stopKey, tripDates } from './lib/trip';
 
@@ -41,8 +42,8 @@ function Skyline() {
   </svg>;
 }
 
-function StopCard({ stop, index, anchor, choice, restaurant, current, past, onPick, onSwitch, onInfo, onFlight }: {
-  stop: Stop; index: number; anchor: string; choice: string; restaurant?: Restaurant;
+function StopCard({ stop, index, anchor, choice, restaurant, tiedNote, current, past, onPick, onSwitch, onInfo, onFlight }: {
+  stop: Stop; index: number; anchor: string; choice: string; restaurant?: Restaurant; tiedNote?: string;
   current: boolean; past: boolean; onPick: (index: number) => void; onSwitch: (index: number) => void; onInfo: (place: Place) => void; onFlight: (stop: Stop) => void;
 }) {
   const canSwitch = stop.kind === "activity";
@@ -63,6 +64,8 @@ function StopCard({ stop, index, anchor, choice, restaurant, current, past, onPi
       <h3>{skip ? "Rest" : title}</h3>
       {!skip && !unpicked && <div className="transit"><ModeIcon size={18} aria-label={stop.transitMode} /><p>{stop.transit.split(/(East Tsim Sha Tsui|Austin|The Salisbury YMCA|Central|Wan Chai|Tuen Ma line|Taxi Station|Arrivals Hall)/g).map((part, i) => i % 2 ? <strong key={i}>{part}</strong> : part)}</p></div>}
       {idea && <p className="stop-note">{idea.note} Check the route on Maps.</p>}
+      {!skip && stop.placeId && stop.notes && <p className="stop-note">{stop.notes}</p>}
+      {tiedNote && <p className="stop-note tied-note">{tiedNote}</p>}
       {!skip && !unpicked && stop.taxiBackup && <details className="taxi-backup" open={taxiOpen} onToggle={e => setTaxiOpen(e.currentTarget.open)}><summary><Car size={16} />Taxi instead?<span>{taxiOpen ? '−' : '+'}</span></summary><p>{stop.taxiBackup}</p></details>}
       
       {!skip && stop.meal && <div className="meal-choice">{restaurant && <><a className="restaurant-chip" href={mapLink(restaurant.mapsQuery)} target="_blank" rel="noreferrer"><Utensils size={16} />{restaurant.name}<ArrowUpRight size={15} /></a><p className="restaurant-note">{restaurant.type} <span className="meal-price">{restaurant.price}</span></p></>}<button type="button" onClick={() => onPick(index)}><Utensils size={16} />{restaurant ? 'Change restaurant' : 'Pick restaurant'}<ArrowRight size={16} /></button></div>}
@@ -109,12 +112,18 @@ export default function App() {
   const day = days.find(d => d.id === selected);
   const hk = hkDate(now);
   const before = hk.date < trip.startDate;
-  const live = liveStops(now, skipped);
+  // Stops tied to a switched activity (like the Peak Tram for Sky Terrace) drop out on every day.
+  const tiedDropped: Record<string, boolean> = Object.fromEntries(days.flatMap(d => resolveTied(d, choiceOf).dropped).map(k => [k, true]));
+  const live = liveStops(now, { ...skipped, ...tiedDropped });
+  const resolved = day ? resolveTied(day, choiceOf) : undefined;
+  const shownStops = resolved?.stops ?? [];
+  const bookings = resolved?.bookings ?? [];
   const after = hk.date > trip.endDate && !live.isCarryOver;
-  const active = day?.stops.filter(s => !skipped[stopKey(selected, s.time)]) ?? [];
+  const active = shownStops.filter((s): s is Stop => !!s && !skipped[stopKey(selected, s.time)]);
   const first = active[0];
   function chosenRestaurant(stop: Stop, _index: number) {
     const saved = choices[`${selected}/${stop.time}`];
+    if (!stop.meal) return restaurants.find(r => r.id === stop.placeId);
     return restaurants.find(r => r.id === saved) ?? restaurants.find(r => r.id === stop.meal?.presetId);
   }
   // Switched ideas are saved with the restaurant picks, since the activity rows only take rest or planned.
@@ -131,11 +140,17 @@ export default function App() {
   }
   const pickerStop = pickerIndex !== null ? day?.stops[pickerIndex] : undefined;
   const dayNumber = tripDates().findIndex(d => d.id === selected) + 1;
-  const done = day?.bookings.filter(b => checked[`${selected}/${b.id}`]).length ?? 0;
+  const done = bookings.filter(b => checked[`${selected}/${b.id}`]).length;
   const clock = new Intl.DateTimeFormat('en-GB', { timeZone: trip.timeZone, hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(now);
   const selectDay = (id: string) => { setPickerIndex(null); setSwitchIndex(null); setInfoPlace(null); setSummaryOpen(false); setSelected(id); location.hash = id; };
   const switchStop = switchIndex !== null ? day?.stops[switchIndex] : undefined;
-  const liveTitle = (stop?: Stop) => { if (!stop || !live.dayId) return stop?.title; const v = choiceOf(stopKey(live.dayId, stop.time)); return v?.startsWith('idea:') ? ideaById(v.slice(5))?.title ?? stop.title : stop.title; };
+  const liveTitle = (stop?: Stop) => {
+    if (!stop || !live.dayId) return stop?.title;
+    const v = choiceOf(stopKey(live.dayId, stop.time));
+    if (v?.startsWith('idea:')) return ideaById(v.slice(5))?.title ?? stop.title;
+    const liveDayData = days.find(d => d.id === live.dayId);
+    return (liveDayData && resolveTied(liveDayData, choiceOf).stops[liveDayData.stops.indexOf(stop)]?.title) ?? stop.title;
+  };
   const [installOpen, setInstallOpen] = useState(false);
   const [summaryOpen, setSummaryOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
@@ -166,13 +181,14 @@ export default function App() {
     const choice = choiceOf(stopKey(selected, stop.time));
     if (stop.kind === 'activity' && choice === 'rest') return 'Rest';
     if (stop.kind === 'activity' && choice.startsWith('idea:')) return ideaById(choice.slice(5))?.title ?? stop.title;
-    const restaurant = stop.meal ? chosenRestaurant(stop, 0) : undefined;
+    const restaurant = stop.meal || stop.placeId ? chosenRestaurant(stop, 0) : undefined;
     return restaurant ? `${stop.title} at ${restaurant.name}` : stop.title;
   }
-  const summaryRows: SummaryRow[] = day?.stops.map((stop, i) => {
+  const summaryRows: SummaryRow[] = shownStops.flatMap((stop, i) => {
+    if (!stop) return [];
     const skip = stop.kind === 'activity' && choiceOf(stopKey(selected, stop.time)) === 'rest';
-    return { key: anchorOf(stop), time: stopTime(stop), title: summaryTitle(stop), state: skip ? 'skipped' : i === currentIndex ? 'now' : liveDay && i < doneBefore ? 'past' : undefined };
-  }) ?? [];
+    return [{ key: anchorOf(stop), time: stopTime(stop), title: summaryTitle(stop), state: skip ? 'skipped' : i === currentIndex ? 'now' : liveDay && i < doneBefore ? 'past' : undefined }];
+  });
 
 
   return <>
@@ -193,10 +209,10 @@ export default function App() {
         <div className="day-heading"><div><p className="eyebrow">DAY {String(dayNumber).padStart(2, '0')} <span className="heading-slash">/</span> {dayLabel(date.date, { weekday: 'long', month: 'long', day: 'numeric' })}</p><h2 id="day-title">{day?.title ?? 'Itinerary'}</h2>{temps[date.date] && <p className="day-temp" aria-label={`High ${temps[date.date].high} degrees, low ${temps[date.date].low} degrees Fahrenheit`}>{formatTemp(temps[date.date])}</p>}</div><span className="stop-count">{active.length} stops <ArrowDown size={14} /></span></div>
         {day?.stops.length ? <div className="day-tools"><button type="button" onClick={() => setSummaryOpen(true)}><ListOrdered size={16} />Summary</button>{nowIndex >= 0 && <button type="button" onClick={() => jumpTo(anchorOf(day.stops[nowIndex]))}><LocateFixed size={16} />Jump to now</button>}</div> : null}
         
-        {day?.stops.length ? <ol className="timeline">{day.stops.map((stop, index) => <StopCard key={`${selected}/${stop.time}`} stop={stop} index={index} anchor={anchorOf(stop)} past={liveDay && index < doneBefore} choice={choiceOf(stopKey(selected, stop.time))} restaurant={chosenRestaurant(stop, index)} current={live.dayId === day.id && live.current === stop && !skipped[stopKey(selected, stop.time)]} onPick={setPickerIndex} onSwitch={setSwitchIndex} onInfo={setInfoPlace} onFlight={setFlightStop} />)}</ol> : <div className="empty-state"><Sparkles size={30} /><h3>No plans.</h3><p>This day is waiting for your plans. Add its stops in <code>src/data/trip.ts</code> when you’re ready.</p><button onClick={() => selectDay('jan-8')}>Explore a sample day <ArrowRight size={16} /></button></div>}
+        {day?.stops.length ? <ol className="timeline">{shownStops.map((stop, index) => stop && <StopCard key={`${selected}/${stop.time}`} stop={stop} index={index} anchor={anchorOf(stop)} past={liveDay && index < doneBefore} choice={choiceOf(stopKey(selected, stop.time))} restaurant={chosenRestaurant(stop, index)} tiedNote={stop.kind === 'activity' ? resolved?.tiedNotes[stop.time] : undefined} current={live.dayId === day.id && live.current === day.stops[index] && !skipped[stopKey(selected, stop.time)]} onPick={setPickerIndex} onSwitch={setSwitchIndex} onInfo={setInfoPlace} onFlight={setFlightStop} />)}</ol> : <div className="empty-state"><Sparkles size={30} /><h3>No plans.</h3><p>This day is waiting for your plans. Add its stops in <code>src/data/trip.ts</code> when you’re ready.</p><button onClick={() => selectDay('jan-8')}>Explore a sample day <ArrowRight size={16} /></button></div>}
       </section>
       <aside className="day-sidebar"><section className="essentials"><div className="section-kicker"><Sun size={18} /><h2>Essentials</h2></div><div className="essential-row"><Shirt size={20} /><div><h3>What to wear</h3><p>{day?.whatToWear ?? 'Add your packing notes for this day.'}</p></div></div><div className="essential-row"><CloudSun size={21} /><div><h3>Temperature</h3><Weather date={date.date} /></div></div></section>
-      <section className="bookings"><div className="section-kicker"><CheckCheck size={19} /><h2>Bookings</h2><span className="booking-count">{done}/{day?.bookings.length ?? 0}</span></div>{day?.bookings.length ? <ul>{day.bookings.map(booking => { const key = `${selected}/${booking.id}`; return <li key={booking.id} className={checked[key] ? 'completed' : ''}><label><input type="checkbox" checked={!!checked[key]} onChange={e => { const checked = e.currentTarget.checked; setChecked(prev => ({ ...prev, [key]: checked })); }} /><span>{booking.label}</span></label>{booking.link && <a href={booking.link} target="_blank" rel="noreferrer" aria-label={`Open ${booking.label}`}><ArrowUpRight size={19} /></a>}</li>; })}</ul> : <p className="muted">Nothing to book here yet.</p>}<div className="saved-note"><Smartphone size={16} /><p>Shared between your devices. Changes require a connection.</p></div></section>
+      <section className="bookings"><div className="section-kicker"><CheckCheck size={19} /><h2>Bookings</h2><span className="booking-count">{done}/{bookings.length}</span></div>{bookings.length ? <ul>{bookings.map(booking => { const key = `${selected}/${booking.id}`; return <li key={booking.id} className={checked[key] ? 'completed' : ''}><label><input type="checkbox" checked={!!checked[key]} onChange={e => { const checked = e.currentTarget.checked; setChecked(prev => ({ ...prev, [key]: checked })); }} /><span>{booking.label}</span></label>{booking.link && <a href={booking.link} target="_blank" rel="noreferrer" aria-label={`Open ${booking.label}`}><ArrowUpRight size={19} /></a>}</li>; })}</ul> : <p className="muted">Nothing to book here yet.</p>}<div className="saved-note"><Smartphone size={16} /><p>Shared between your devices. Changes require a connection.</p></div></section>
       
       </aside></div>
       <div className="install-strip"><button type="button" onClick={() => setInstallOpen(!installOpen)} aria-expanded={installOpen}>Add to home screen <ArrowUpRight size={16} /></button>{installOpen && <p className="install-help">On iPhone, open this site in Safari, tap Share, then “Add to Home Screen.” On Android, use Chrome’s menu → “Add to home screen” or “Install app.” Open it online once to save the itinerary for offline use. Maps still need a connection.</p>}</div>
@@ -204,7 +220,7 @@ export default function App() {
     {pickerStop?.meal && pickerIndex !== null && <RestaurantPicker area={pickerStop.meal.area} mealTitle={pickerStop.title} chosenId={chosenRestaurant(pickerStop, pickerIndex)?.id} onClose={() => setPickerIndex(null)} onChoose={restaurant => { setChoices(prev => ({ ...prev, [`${selected}/${pickerStop.time}`]: restaurant.id })); setPickerIndex(null); }} />}
     {switchStop?.kind === 'activity' && switchIndex !== null && <SwitchSheet stop={switchStop} ideas={stopIdeas[stopKey(selected, switchStop.time)] ?? []} choice={choiceOf(stopKey(selected, switchStop.time))} onClose={() => setSwitchIndex(null)} onChoose={value => { chooseActivity(stopKey(selected, switchStop.time), value); setSwitchIndex(null); }} />}
     {summaryOpen && day && <SummarySheet heading={dayLabel(date.date, { weekday: 'long', month: 'long', day: 'numeric' })} rows={summaryRows} onClose={() => setSummaryOpen(false)} onJump={anchor => { setSummaryOpen(false); requestAnimationFrame(() => jumpTo(anchor)); }} />}
-    {searchOpen && <SearchSheet choices={choices} onJump={openHit} onClose={() => setSearchOpen(false)} />}
+    {searchOpen && <SearchSheet choices={choices} hidden={tiedDropped} onJump={openHit} onClose={() => setSearchOpen(false)} />}
     {infoPlace && <PlaceSheet place={infoPlace} onClose={() => setInfoPlace(null)} />}
     {flightStop?.flightBooking && <FlightSheet key={flightStop.flightBooking} title={flightStop.title} value={choices[`flightinfo:${flightStop.flightBooking}`] ?? ''} failed={choiceFailed} onSave={text => setChoices(prev => ({ ...prev, [`flightinfo:${flightStop.flightBooking}`]: text }))} onClose={() => setFlightStop(null)} />}
     <footer className="site-footer shell"><span className="footer-brand">香港 <Heart size={13} /> {trip.travelers}</span><span>HONG KONG · 2027</span></footer>

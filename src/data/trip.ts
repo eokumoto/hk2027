@@ -9,8 +9,16 @@ export interface Stop {
   title: string; transit: string; transitMode: TransitMode; taxiBackup?: string;
   notes: string; mapsQuery: string; optional: boolean;
   meal?: { area: AreaId; presetId?: string };
+  placeId?: string; // a set place from the restaurant list, like a boba stop, shown with its reviews
+  // Tied stops: forStop is the time of the activity this stop serves, on the same day.
+  // If that activity is switched to rest, or to an idea somewhere else, the stop is dropped,
+  // or swapped for ifSkipped when the trip still needs it (getting to dinner another way).
+  forStop?: string;
+  ifIdea?: Record<string, Partial<Pick<Stop, 'title' | 'transit' | 'transitMode' | 'taxiBackup' | 'notes' | 'mapsQuery'>>>;
+  ifSkipped?: { title?: string; transit: string; transitMode: TransitMode; taxiBackup?: string; notes?: string; mapsQuery?: string };
 }
-export interface Booking { id: string; label: string; link?: string }
+// forStop hides a booking when its activity is switched away; onlyIfPlanned hides it for any switch.
+export interface Booking { id: string; label: string; link?: string; forStop?: string; onlyIfPlanned?: boolean }
 export interface Day {
   id: string; date: string; title: string; whatToWear: string; weatherNote: string;
   stops: Stop[]; bookings: Booking[];
@@ -145,6 +153,16 @@ export const days: Day[] = [
         "optional": false
       },
       {
+        "time": "16:45",
+        "title": "Boba",
+        "transit": "Walk down to West Kowloon Station from M+, about 10 minutes.",
+        "transitMode": "walk",
+        "notes": "Order: classic pearl milk tea, half sugar.",
+        "mapsQuery": "Chun Shui Tang West Kowloon Station",
+        "optional": false,
+        "placeId": "chunshuitangwk"
+      },
+      {
         "time": "17:30",
         "title": "Stroll the waterfront at sunset",
         "kind": "activity",
@@ -250,13 +268,24 @@ export const days: Day[] = [
         }
       },
       {
+        "time": "15:45",
+        "title": "Boba",
+        "transit": "Walk down Wyndham Street to Wellington Street, about 5 minutes.",
+        "transitMode": "walk",
+        "notes": "Order: Grape Boom, or brown sugar boba milk tea. Cash or Octopus only.",
+        "mapsQuery": "HEYTEA 18 Wellington Street Central",
+        "optional": false,
+        "placeId": "heyteacentral"
+      },
+      {
         "time": "16:30",
         "title": "Peak Tram up",
         "transit": "Walk downhill about 15 minutes to the lower terminus on Garden Road.",
         "transitMode": "walk",
         "notes": "Weekend lines can be long, so book tickets ahead.",
         "mapsQuery": "Peak Tram Garden Road",
-        "optional": false
+        "optional": false,
+        "forStop": "17:30"
       },
       {
         "time": "17:30",
@@ -276,7 +305,14 @@ export const days: Day[] = [
         "notes": "A taxi from the Peak takes about 20 minutes if you are tired.",
         "mapsQuery": "Hopewell Centre Wan Chai",
         "optional": false,
-        "taxiBackup": "Tired after the Peak? Take a taxi to Hopewell Centre. Check current fares and traffic."
+        "taxiBackup": "Tired after the Peak? Take a taxi to Hopewell Centre. Check current fares and traffic.",
+        "forStop": "17:30",
+        "ifSkipped": {
+          "transit": "MTR Island line from Central to Wan Chai, Exit A3, then a short walk. A taxi takes about 10 minutes.",
+          "transitMode": "mtr",
+          "notes": "",
+          "taxiBackup": "Take a taxi to Hopewell Centre. Check current fares and traffic."
+        }
       },
       {
         "time": "19:30",
@@ -295,7 +331,14 @@ export const days: Day[] = [
       },
       {
         "id": "peak",
-        "label": "Peak Tram and Sky Terrace tickets"
+        "label": "Peak Tram tickets",
+        "forStop": "17:30"
+      },
+      {
+        "id": "sky428",
+        "label": "Sky Terrace 428 tickets",
+        "forStop": "17:30",
+        "onlyIfPlanned": true
       }
     ]
   },
@@ -331,15 +374,25 @@ export const days: Day[] = [
       {
         "time": "12:00",
         "title": "Lunch",
-        "transit": "Walk through Nan Lian Garden to Chi Lin Vegetarian (Long Men Lou).",
+        "transit": "Walk out of Nan Lian Garden to Plaza Hollywood, above Diamond Hill MTR, about 10 minutes.",
         "transitMode": "walk",
         "notes": "",
-        "mapsQuery": "Nan Lian Garden",
+        "mapsQuery": "Plaza Hollywood Diamond Hill",
         "optional": false,
         "meal": {
           "area": "dh",
-          "presetId": "chilinveg"
+          "presetId": "xiamianguan"
         }
+      },
+      {
+        "time": "13:10",
+        "title": "Boba",
+        "transit": "Ground floor of Plaza Hollywood, a minute from lunch.",
+        "transitMode": "walk",
+        "notes": "Order: bubble green milk tea.",
+        "mapsQuery": "TenRen's Tea Plaza Hollywood Diamond Hill",
+        "optional": true,
+        "placeId": "tenrenhollywood"
       },
       {
         "time": "13:30",
@@ -348,7 +401,21 @@ export const days: Day[] = [
         "transitMode": "mtr",
         "notes": "Sit upstairs on the bus for coastal views.",
         "mapsQuery": "Exchange Square Bus Terminus",
-        "optional": false
+        "optional": false,
+        "forStop": "14:15",
+        "ifSkipped": {
+          "title": "Back to the hotel",
+          "transit": "MTR Tuen Ma line from Diamond Hill to East Tsim Sha Tsui, about 15 minutes.",
+          "transitMode": "mtr",
+          "notes": "",
+          "mapsQuery": "East Tsim Sha Tsui Station"
+        },
+        "ifIdea": {
+          "repulsebay": {
+            "title": "To Repulse Bay",
+            "transit": "MTR to Central, then bus 6X or 260 from Exchange Square to Repulse Bay. About 1 hour total."
+          }
+        }
       },
       {
         "time": "14:15",
@@ -367,7 +434,15 @@ export const days: Day[] = [
         "transitMode": "bus",
         "notes": "",
         "mapsQuery": "Stanley Village Bus Terminus",
-        "optional": false
+        "optional": false,
+        "forStop": "14:15",
+        "ifIdea": {
+          "repulsebay": {
+            "title": "Back to Tsim Sha Tsui",
+            "transit": "Bus back to Central from the Repulse Bay stop, then MTR Tsuen Wan line to Tsim Sha Tsui. Check the route on Maps.",
+            "mapsQuery": "Repulse Bay Beach Bus Stop"
+          }
+        }
       },
       {
         "time": "19:30",
@@ -473,6 +548,16 @@ export const days: Day[] = [
         "notes": "Trains are busy right after the show, so there's no rush.",
         "mapsQuery": "The Salisbury YMCA of Hong Kong",
         "optional": false
+      },
+      {
+        "time": "21:40",
+        "title": "Boba",
+        "transit": "Get off the Tsuen Wan line at Mong Kok on the way home, then walk about 3 minutes.",
+        "transitMode": "walk",
+        "notes": "Order: Smooth King, 50% sugar. Open until midnight.",
+        "mapsQuery": "Silk Sai Yeung Choi Street South Mong Kok",
+        "optional": true,
+        "placeId": "silkmongkok"
       }
     ],
     "bookings": [
@@ -551,6 +636,16 @@ export const days: Day[] = [
         "notes": "",
         "mapsQuery": "The Salisbury YMCA of Hong Kong",
         "optional": false
+      },
+      {
+        "time": "17:30",
+        "title": "Boba",
+        "transit": "Walk up Nathan Road from Tsim Sha Tsui MTR, about 3 minutes.",
+        "transitMode": "walk",
+        "notes": "Order: Brown Sugar Deerioca fresh milk, 30% sugar.",
+        "mapsQuery": "The Alley Alpha House Nathan Road Tsim Sha Tsui",
+        "optional": false,
+        "placeId": "thealleytst"
       },
       {
         "time": "19:30",
@@ -646,6 +741,16 @@ export const days: Day[] = [
         }
       },
       {
+        "time": "18:15",
+        "title": "Boba",
+        "transit": "Short MTR ride or walk to Dundas Street in Mong Kok.",
+        "transitMode": "walk",
+        "notes": "Order: golden bubble milk tea, 1/4 sugar. Check the pin on Maps before walking over.",
+        "mapsQuery": "KOI Thé Dundas Street Mong Kok",
+        "optional": false,
+        "placeId": "koitheemongkok"
+      },
+      {
         "time": "19:30",
         "title": "Dinner",
         "transit": "Tsuen Wan line: Sham Shui Po or Mong Kok → Tsim Sha Tsui, then walk to the selected restaurant.",
@@ -706,11 +811,11 @@ export const days: Day[] = [
       },
       {
         "time": "12:45",
-        "title": "Po Lin vegetarian lunch",
-        "transit": "Walk to the mapped location in this area; check the route before setting off.",
+        "title": "Lunch in Ngong Ping Village",
+        "transit": "Walk from the cable car station into Ngong Ping Village.",
         "transitMode": "walk",
-        "notes": "Vegetarian lunch at the monastery, then enjoy the Big Buddha from below. The Buddha has 268 steps.",
-        "mapsQuery": "Po Lin Monastery",
+        "notes": "Pick any of the cafés and restaurants in the village by the cable car. Po Lin Monastery’s own restaurant is vegetarian only, so it’s left off. After lunch, see the Big Buddha from below; it has 268 steps to the top.",
+        "mapsQuery": "Ngong Ping Village",
         "optional": false
       },
       {
@@ -721,6 +826,16 @@ export const days: Day[] = [
         "notes": "",
         "mapsQuery": "Regala Skycity Hotel",
         "optional": false
+      },
+      {
+        "time": "15:45",
+        "title": "Boba",
+        "transit": "Citygate Outlets is next to the cable car station in Tung Chung.",
+        "transitMode": "walk",
+        "notes": "Order: Smooth King. Then bus S1 to the airport and the hotel shuttle.",
+        "mapsQuery": "Silk Citygate Outlets Tung Chung",
+        "optional": false,
+        "placeId": "silkcitygate"
       },
       {
         "time": "16:30",
