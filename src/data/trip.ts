@@ -1,0 +1,688 @@
+import type { AreaId } from './restaurants';
+export type TransitMode = 'mtr' | 'bus' | 'ferry' | 'walk' | 'taxi';
+export interface Stop {
+  kind?: "activity";
+  time: string; // 24-hour Hong Kong local time. 24:30 = 00:30 the following day.
+  title: string; transit: string; transitMode: TransitMode; taxiBackup?: string;
+  notes: string; mapsQuery: string; optional: boolean;
+  meal?: { area: AreaId; presetId?: string };
+}
+export interface Booking { id: string; label: string; link?: string }
+export interface Day {
+  id: string; date: string; title: string; whatToWear: string; weatherNote: string;
+  stops: Stop[]; bookings: Booking[];
+}
+export const trip = {
+  title: 'Hong Kong', travelers: 'Emi & Mom',
+  startDate: '2027-01-07', endDate: '2027-01-14', timeZone: 'Asia/Hong_Kong',
+};
+// Editable itinerary. Verify services, fares, opening times, and reservations before travel.
+export const days: Day[] = [
+  {
+    "id": "jan-7",
+    "date": "2027-01-07",
+    "title": "Arrive",
+    "whatToWear": "Comfy layers for the flight",
+    "weatherNote": "January is usually cool and mild. Bring layers; check the local forecast before heading out.",
+    "stops": [
+      {
+        "time": "22:30",
+        "title": "Land at HKG",
+        "transit": "Follow the arrivals signs to immigration, baggage claim, and the airport taxi stand.",
+        "transitMode": "walk",
+        "notes": "",
+        "mapsQuery": "Hong Kong International Airport",
+        "optional": false
+      },
+      {
+        "time": "23:30",
+        "title": "Taxi to the hotel",
+        "transit": "After customs, leave the Terminal 1 Arrivals Hall and follow the left-hand ramp to the Taxi Station. Join the red (urban) taxi queue for The Salisbury YMCA, ~35 min, ~HK$300–380 (~US$40–50) incl. tolls and luggage fees.",
+        "transitMode": "taxi",
+        "notes": "An easy door-to-door arrival with our bags. Travel time and fare are planning estimates.",
+        "mapsQuery": "The Salisbury YMCA of Hong Kong",
+        "optional": false
+      }
+    ],
+    "bookings": [
+      {
+        "id": "oct",
+        "label": "Get an Octopus card — a reloadable payment card for MTR, buses, ferries and shops"
+      }
+    ]
+  },
+  {
+    "id": "jan-8",
+    "date": "2027-01-08",
+    "title": "Easy Kowloon day",
+    "whatToWear": "Sneakers and layers. The museum is air-conditioned",
+    "weatherNote": "January is usually cool and mild. Bring layers; check the local forecast before heading out.",
+    "stops": [
+      {
+        "time": "09:30",
+        "title": "Breakfast",
+        "transit": "Walk to the mapped location in this area; check the route before setting off.",
+        "transitMode": "walk",
+        "notes": "Take your time. Yum cha in the morning is normal here.",
+        "mapsQuery": "dim sum Tsim Sha Tsui",
+        "optional": false,
+        "meal": {
+          "area": "tst"
+        }
+      },
+      {
+        "time": "11:00",
+        "title": "Hong Kong Palace Museum",
+        "kind": "activity",
+        "transit": "MTR Tuen Ma line from East Tsim Sha Tsui to Austin (1 stop), then about 15 minutes flat walk.",
+        "transitMode": "mtr",
+        "notes": "Lifts and benches inside. Closed Tuesdays.",
+        "mapsQuery": "Hong Kong Palace Museum",
+        "optional": false
+      },
+      {
+        "time": "13:30",
+        "title": "Lunch",
+        "transit": "Walk toward Elements mall at Kowloon Station; use the mapped route and allow time for the West Kowloon walk.",
+        "transitMode": "walk",
+        "notes": "",
+        "mapsQuery": "Elements mall Kowloon",
+        "optional": false,
+        "meal": {
+          "area": "wk"
+        }
+      },
+      {
+        "time": "15:00",
+        "title": "Back to the hotel to rest",
+        "transit": "Tuen Ma line: Austin → East Tsim Sha Tsui, then walk to The Salisbury YMCA.",
+        "transitMode": "mtr",
+        "notes": "If you are up for more, M+ is next to the Palace Museum and open until 10pm on Fridays.",
+        "mapsQuery": "The Salisbury YMCA of Hong Kong",
+        "optional": false
+      },
+      {
+        "time": "17:30",
+        "title": "Stroll the waterfront at sunset",
+        "kind": "activity",
+        "transit": "About 5 minutes flat walk from the YMCA.",
+        "transitMode": "walk",
+        "notes": "",
+        "mapsQuery": "Tsim Sha Tsui Promenade",
+        "optional": false
+      },
+      {
+        "time": "18:30",
+        "title": "Dinner",
+        "transit": "Short walk.",
+        "transitMode": "walk",
+        "notes": "Book ahead.",
+        "mapsQuery": "restaurants near Avenue of Stars",
+        "optional": false,
+        "meal": {
+          "area": "tst"
+        }
+      },
+      {
+        "time": "20:00",
+        "title": "Symphony of Lights",
+        "kind": "activity",
+        "transit": "Watch from the Avenue of Stars. Free 10-minute show.",
+        "transitMode": "walk",
+        "notes": "",
+        "mapsQuery": "Avenue of Stars",
+        "optional": false
+      },
+      {
+        "time": "20:30",
+        "title": "Temple Street Night Market",
+        "kind": "activity",
+        "transit": "MTR Tsuen Wan line to Jordan (1 stop), exit A.",
+        "transitMode": "mtr",
+        "notes": "Busy and narrow, so go only if Mom feels up to it.",
+        "mapsQuery": "Temple Street Night Market",
+        "optional": true
+      }
+    ],
+    "bookings": [
+      {
+        "id": "pm",
+        "label": "Palace Museum tickets (same-day can sell out)"
+      },
+      {
+        "id": "din8",
+        "label": "Dinner reservation for Fri"
+      }
+    ]
+  },
+  {
+    "id": "jan-9",
+    "date": "2027-01-09",
+    "title": "Hong Kong Island and Victoria Peak",
+    "whatToWear": "Comfy shoes, plus a jacket for the Peak at night",
+    "weatherNote": "January is usually cool and mild. Bring layers; check the local forecast before heading out.",
+    "stops": [
+      {
+        "time": "10:00",
+        "title": "Star Ferry to Central",
+        "transit": "From the Tsim Sha Tsui pier, about 10 minutes with flat ramps. Tap Octopus.",
+        "transitMode": "ferry",
+        "notes": "",
+        "mapsQuery": "Star Ferry Pier Tsim Sha Tsui",
+        "optional": false
+      },
+      {
+        "time": "10:30",
+        "title": "Brunch",
+        "transit": "Walk from Central Star Ferry Pier to City Hall Maxim’s Palace.",
+        "transitMode": "walk",
+        "notes": "Old-school pushcarts and harbour views.",
+        "mapsQuery": "City Hall Maxim’s Palace",
+        "optional": false,
+        "meal": {
+          "area": "central",
+          "presetId": "maxims"
+        }
+      },
+      {
+        "time": "12:30",
+        "title": "Tai Kwun",
+        "kind": "activity",
+        "transit": "Ride the Mid-Levels Escalator up from Queen’s Road Central. It does the uphill for you.",
+        "transitMode": "walk",
+        "notes": "Restored historic compound with shops, cafés, lifts and seating.",
+        "mapsQuery": "Tai Kwun",
+        "optional": false
+      },
+      {
+        "time": "14:30",
+        "title": "Cafe break",
+        "transit": "Walk to the mapped location in this area; check the route before setting off.",
+        "transitMode": "walk",
+        "notes": "",
+        "mapsQuery": "cafe Tai Kwun",
+        "optional": false,
+        "meal": {
+          "area": "central"
+        }
+      },
+      {
+        "time": "16:30",
+        "title": "Peak Tram up",
+        "transit": "Walk downhill about 15 minutes to the lower terminus on Garden Road.",
+        "transitMode": "walk",
+        "notes": "Weekend lines can be long, so book tickets ahead.",
+        "mapsQuery": "Peak Tram Garden Road",
+        "optional": false
+      },
+      {
+        "time": "17:30",
+        "title": "Sky Terrace 428 at sunset",
+        "kind": "activity",
+        "transit": "Lift access, mostly flat.",
+        "transitMode": "walk",
+        "notes": "Sunset is around 6pm. Stay for the city lights.",
+        "mapsQuery": "Sky Terrace 428",
+        "optional": false
+      },
+      {
+        "time": "19:00",
+        "title": "To Wan Chai",
+        "transit": "Peak Tram down, then walk to Admiralty MTR. Island line → Wan Chai, Exit A3. Allow time for the tram queue.",
+        "transitMode": "mtr",
+        "notes": "A taxi from the Peak takes about 20 minutes if you are tired.",
+        "mapsQuery": "Hopewell Centre Wan Chai",
+        "optional": false,
+        "taxiBackup": "Tired after the Peak? Take a taxi to Hopewell Centre. Check current fares and traffic."
+      },
+      {
+        "time": "19:30",
+        "title": "The Grand Buffet",
+        "transit": "62nd floor of Hopewell Centre, by lift.",
+        "transitMode": "walk",
+        "notes": "Revolving restaurant. Ask for a window table.",
+        "mapsQuery": "The Grand Buffet Hopewell Centre",
+        "optional": false
+      },
+      {
+        "time": "21:30",
+        "title": "Home",
+        "transit": "MTR from Wan Chai to Tsim Sha Tsui, changing at Admiralty.",
+        "transitMode": "mtr",
+        "notes": "",
+        "mapsQuery": "The Salisbury YMCA of Hong Kong",
+        "optional": false
+      }
+    ],
+    "bookings": [
+      {
+        "id": "gb",
+        "label": "The Grand Buffet dinner, window table"
+      },
+      {
+        "id": "peak",
+        "label": "Peak Tram and Sky Terrace tickets"
+      }
+    ]
+  },
+  {
+    "id": "jan-10",
+    "date": "2027-01-10",
+    "title": "Garden morning, then Stanley",
+    "whatToWear": "Comfy shoes and a light jacket for the seaside",
+    "weatherNote": "January is usually cool and mild. Bring layers; check the local forecast before heading out.",
+    "stops": [
+      {
+        "time": "10:00",
+        "title": "Chi Lin Nunnery and Nan Lian Garden",
+        "kind": "activity",
+        "transit": "MTR Tuen Ma line from East Tsim Sha Tsui to Diamond Hill (about 15 min), exit C2.",
+        "transitMode": "mtr",
+        "notes": "Free. Flat paths and benches.",
+        "mapsQuery": "Chi Lin Nunnery",
+        "optional": false
+      },
+      {
+        "time": "12:00",
+        "title": "Lunch",
+        "transit": "Walk through Nan Lian Garden to Chi Lin Vegetarian (Long Men Lou).",
+        "transitMode": "walk",
+        "notes": "",
+        "mapsQuery": "Nan Lian Garden",
+        "optional": false,
+        "meal": {
+          "area": "dh",
+          "presetId": "chilinveg"
+        }
+      },
+      {
+        "time": "13:30",
+        "title": "To Stanley",
+        "transit": "MTR to Central, then bus 6, 6X or 260 from Exchange Square. About 1 hour 15 minutes total.",
+        "transitMode": "mtr",
+        "notes": "Sit upstairs on the bus for coastal views.",
+        "mapsQuery": "Exchange Square Bus Terminus",
+        "optional": false
+      },
+      {
+        "time": "14:15",
+        "title": "Stanley Market and the waterfront",
+        "kind": "activity",
+        "transit": "Walk to the mapped location in this area; check the route before setting off.",
+        "transitMode": "walk",
+        "notes": "Flat, with cafés to rest in. Many stalls close around 6pm.",
+        "mapsQuery": "Stanley Market",
+        "optional": false
+      },
+      {
+        "time": "17:00",
+        "title": "Bus 973 back, then rest",
+        "transit": "Bus 973 runs straight from Stanley to Tsim Sha Tsui.",
+        "transitMode": "bus",
+        "notes": "",
+        "mapsQuery": "Stanley Village Bus Terminus",
+        "optional": false
+      },
+      {
+        "time": "19:30",
+        "title": "Dinner",
+        "transit": "Walk to the mapped location in this area; check the route before setting off.",
+        "transitMode": "walk",
+        "notes": "",
+        "mapsQuery": "restaurants Tsim Sha Tsui",
+        "optional": false,
+        "meal": {
+          "area": "tst"
+        }
+      }
+    ],
+    "bookings": [
+      {
+        "id": "wts",
+        "label": "Optional: Wong Tai Sin Temple is one stop from Chi Lin (some steps, busy on Sundays)"
+      }
+    ]
+  },
+  {
+    "id": "jan-11",
+    "date": "2027-01-11",
+    "title": "Hong Kong Disneyland",
+    "whatToWear": "Your comfiest shoes and layers. Bring a small backpack",
+    "weatherNote": "January is usually cool and mild. Bring layers; check the local forecast before heading out.",
+    "stops": [
+      {
+        "time": "09:30",
+        "title": "MTR to Disneyland",
+        "transit": "Tsuen Wan line to Lai King, Tung Chung line to Sunny Bay, then the Disneyland Resort line. About 45 minutes.",
+        "transitMode": "mtr",
+        "notes": "",
+        "mapsQuery": "Hong Kong Disneyland",
+        "optional": false
+      },
+      {
+        "time": "10:30",
+        "title": "The park, at an easy pace",
+        "kind": "activity",
+        "transit": "Walk to the mapped location in this area; check the route before setting off.",
+        "transitMode": "walk",
+        "notes": "Shows give you a sit-down break. Use the app for wait times.",
+        "mapsQuery": "Hong Kong Disneyland",
+        "optional": false
+      },
+      {
+        "time": "13:00",
+        "title": "Lunch",
+        "transit": "Walk to the mapped location in this area; check the route before setting off.",
+        "transitMode": "walk",
+        "notes": "",
+        "mapsQuery": "Hong Kong Disneyland",
+        "optional": false,
+        "meal": {
+          "area": "disney"
+        }
+      },
+      {
+        "time": "15:00",
+        "title": "A few more rides and shows",
+        "kind": "activity",
+        "transit": "Walk to the mapped location in this area; check the route before setting off.",
+        "transitMode": "walk",
+        "notes": "Leave whenever Mom is tired. No need to stay for the night show.",
+        "mapsQuery": "Hong Kong Disneyland",
+        "optional": false
+      },
+      {
+        "time": "18:30",
+        "title": "MTR back the same way",
+        "transit": "Disneyland Resort line → Sunny Bay, Tung Chung line → Lai King, Tsuen Wan line → Tsim Sha Tsui.",
+        "transitMode": "mtr",
+        "notes": "",
+        "mapsQuery": "The Salisbury YMCA of Hong Kong",
+        "optional": false
+      }
+    ],
+    "bookings": [
+      {
+        "id": "dis",
+        "label": "Disneyland dated ticket plus park reservation"
+      },
+      {
+        "id": "disapp",
+        "label": "Download the Hong Kong Disneyland app"
+      }
+    ]
+  },
+  {
+    "id": "jan-12",
+    "date": "2027-01-12",
+    "title": "Ocean Park",
+    "whatToWear": "Sneakers and a jacket, since the cable car is breezy",
+    "weatherNote": "January is usually cool and mild. Bring layers; check the local forecast before heading out.",
+    "stops": [
+      {
+        "time": "10:00",
+        "title": "MTR to Ocean Park",
+        "transit": "Tsuen Wan line to Admiralty, then the South Island line to Ocean Park station.",
+        "transitMode": "mtr",
+        "notes": "",
+        "mapsQuery": "Ocean Park Hong Kong",
+        "optional": false
+      },
+      {
+        "time": "10:30",
+        "title": "Pandas and the Grand Aquarium",
+        "kind": "activity",
+        "transit": "The Waterfront zone, mostly flat.",
+        "transitMode": "walk",
+        "notes": "",
+        "mapsQuery": "Ocean Park Hong Kong",
+        "optional": false
+      },
+      {
+        "time": "12:30",
+        "title": "Lunch",
+        "transit": "Walk to the mapped location in this area; check the route before setting off.",
+        "transitMode": "walk",
+        "notes": "",
+        "mapsQuery": "Ocean Park Hong Kong",
+        "optional": false,
+        "meal": {
+          "area": "ocean"
+        }
+      },
+      {
+        "time": "14:00",
+        "title": "The Summit",
+        "kind": "activity",
+        "transit": "Cable car or the Ocean Express train.",
+        "transitMode": "walk",
+        "notes": "Hilly, so skip it if Mom is tired.",
+        "mapsQuery": "Ocean Park Hong Kong",
+        "optional": true
+      },
+      {
+        "time": "16:30",
+        "title": "MTR back and rest",
+        "transit": "South Island line: Ocean Park → Admiralty, then Tsuen Wan line → Tsim Sha Tsui.",
+        "transitMode": "mtr",
+        "notes": "",
+        "mapsQuery": "The Salisbury YMCA of Hong Kong",
+        "optional": false
+      },
+      {
+        "time": "19:30",
+        "title": "Dinner",
+        "transit": "Walk to the mapped location in this area; check the route before setting off.",
+        "transitMode": "walk",
+        "notes": "",
+        "mapsQuery": "restaurants Tsim Sha Tsui",
+        "optional": false,
+        "meal": {
+          "area": "tst"
+        }
+      }
+    ],
+    "bookings": [
+      {
+        "id": "op",
+        "label": "Ocean Park tickets (open-dated)"
+      }
+    ]
+  },
+  {
+    "id": "jan-13",
+    "date": "2027-01-13",
+    "title": "Photoshoot and a slow afternoon",
+    "whatToWear": "A button-up or zip-up top so you keep your hair and makeup",
+    "weatherNote": "January is usually cool and mild. Bring layers; check the local forecast before heading out.",
+    "stops": [
+      {
+        "time": "09:30",
+        "title": "MTR to Sheung Wan",
+        "transit": "Tsuen Wan line to Admiralty, Island line to Sheung Wan, exit E2.",
+        "transitMode": "mtr",
+        "notes": "",
+        "mapsQuery": "20s.hk Kam On Building 176A Queen’s Road Central",
+        "optional": false
+      },
+      {
+        "time": "10:00",
+        "title": "Qipao photoshoot at 20s.hk",
+        "kind": "activity",
+        "transit": "Walk to the mapped location in this area; check the route before setting off.",
+        "transitMode": "walk",
+        "notes": "About 3 hours with fitting, hair and makeup. Mom can rest at a café nearby or come along.",
+        "mapsQuery": "20s.hk Kam On Building 176A Queen’s Road Central",
+        "optional": false
+      },
+      {
+        "time": "13:30",
+        "title": "Lunch",
+        "transit": "Walk to the mapped location in this area; check the route before setting off.",
+        "transitMode": "walk",
+        "notes": "",
+        "mapsQuery": "restaurants Sheung Wan",
+        "optional": false,
+        "meal": {
+          "area": "central"
+        }
+      },
+      {
+        "time": "15:00",
+        "title": "Rest at the hotel",
+        "transit": "Island line: Sheung Wan → Admiralty, then Tsuen Wan line → Tsim Sha Tsui. Walk to The Salisbury YMCA.",
+        "transitMode": "mtr",
+        "notes": "",
+        "mapsQuery": "The Salisbury YMCA of Hong Kong",
+        "optional": false
+      },
+      {
+        "time": "17:00",
+        "title": "Sham Shui Po snacks",
+        "kind": "activity",
+        "transit": "MTR Tsuen Wan line to Sham Shui Po (about 10 min), or Mong Kok for the market.",
+        "transitMode": "mtr",
+        "notes": "Both are crowded. Pick one, or skip both.",
+        "mapsQuery": "Sham Shui Po",
+        "optional": true,
+        "meal": {
+          "area": "ssp"
+        }
+      },
+      {
+        "time": "19:30",
+        "title": "Dinner",
+        "transit": "Tsuen Wan line: Sham Shui Po or Mong Kok → Tsim Sha Tsui, then walk to the selected restaurant.",
+        "transitMode": "mtr",
+        "notes": "",
+        "mapsQuery": "restaurants Tsim Sha Tsui",
+        "optional": false,
+        "meal": {
+          "area": "tst"
+        }
+      }
+    ],
+    "bookings": [
+      {
+        "id": "shoot",
+        "label": "Book the photoshoot"
+      },
+      {
+        "id": "mk",
+        "label": "Ask 20s.hk: is makeup included, and can it be natural?"
+      }
+    ]
+  },
+  {
+    "id": "jan-14",
+    "date": "2027-01-14",
+    "title": "Lantau, then the airport hotel",
+    "whatToWear": "A comfy outfit you can fly in, plus a jacket for Ngong Ping",
+    "weatherNote": "January is usually cool and mild. Bring layers; check the local forecast before heading out.",
+    "stops": [
+      {
+        "time": "09:30",
+        "title": "Breakfast and final packing",
+        "transit": "Walk to the mapped location in this area; check the route before setting off.",
+        "transitMode": "walk",
+        "notes": "",
+        "mapsQuery": "The Salisbury YMCA of Hong Kong",
+        "optional": false
+      },
+      {
+        "time": "11:00",
+        "title": "Check out and drop bags",
+        "transit": "Walk to Tsim Sha Tsui MTR, Tsuen Wan line → Lai King, Tung Chung line → Tsing Yi, then Airport Express → Airport. Take the Regala Skycity hotel shuttle; allow extra time with bags.",
+        "transitMode": "mtr",
+        "notes": "Leave bags at the front desk before exploring Lantau. Check hotel shuttle times before travel.",
+        "mapsQuery": "Regala Skycity Hotel",
+        "optional": false,
+        "taxiBackup": "Lots of bags? Red taxi straight from the YMCA to Regala Skycity, ~US$40–50"
+      },
+      {
+        "time": "12:00",
+        "title": "Ngong Ping 360 cable car",
+        "transit": "Bus S1 from the airport to Tung Chung (about 10 min). The cable car is next to the station.",
+        "transitMode": "bus",
+        "notes": "About 25 minutes each way, sitting down.",
+        "mapsQuery": "Ngong Ping 360 Tung Chung Terminal",
+        "optional": false
+      },
+      {
+        "time": "12:45",
+        "title": "Po Lin vegetarian lunch",
+        "transit": "Walk to the mapped location in this area; check the route before setting off.",
+        "transitMode": "walk",
+        "notes": "Vegetarian lunch at the monastery, then enjoy the Big Buddha from below. The Buddha has 268 steps.",
+        "mapsQuery": "Po Lin Monastery",
+        "optional": false
+      },
+      {
+        "time": "15:30",
+        "title": "Back down",
+        "transit": "Cable car down, bus S1 to the airport, then the hotel shuttle.",
+        "transitMode": "bus",
+        "notes": "",
+        "mapsQuery": "Regala Skycity Hotel",
+        "optional": false
+      },
+      {
+        "time": "16:30",
+        "title": "Check in, laundry, shower, rest",
+        "transit": "Walk to the mapped location in this area; check the route before setting off.",
+        "transitMode": "walk",
+        "notes": "Self-service washers and dryers at the hotel.",
+        "mapsQuery": "Regala Skycity Hotel",
+        "optional": false
+      },
+      {
+        "time": "19:30",
+        "title": "Dinner",
+        "transit": "Walk to the mapped location in this area; check the route before setting off.",
+        "transitMode": "walk",
+        "notes": "",
+        "mapsQuery": "restaurants SkyCity Hong Kong Airport",
+        "optional": false,
+        "meal": {
+          "area": "airport"
+        }
+      },
+      {
+        "time": "21:00",
+        "title": "Shuttle to the terminal",
+        "transit": "Take the hotel shuttle to the airport terminal. Confirm the timetable with reception.",
+        "transitMode": "bus",
+        "notes": "",
+        "mapsQuery": "Hong Kong International Airport",
+        "optional": false
+      },
+      {
+        "time": "24:30",
+        "title": "Flight to Hokkaido",
+        "transit": "From check-in, follow signs through security to the departure gate. This flight departs at 00:30 on January 15.",
+        "transitMode": "walk",
+        "notes": "12:30am, Jan 15.",
+        "mapsQuery": "Hong Kong International Airport",
+        "optional": false
+      }
+    ],
+    "bookings": [
+      {
+        "id": "reg",
+        "label": "Regala Skycity, night of Jan 14"
+      },
+      {
+        "id": "np",
+        "label": "Ngong Ping 360 tickets"
+      },
+      {
+        "id": "ymca",
+        "label": "Confirm YMCA check-out time"
+      },
+      {
+        "id": "term",
+        "label": "Confirm your flight terminal"
+      }
+    ]
+  }
+];

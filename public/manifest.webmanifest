@@ -1,0 +1,15 @@
+{
+  "id": "/",
+  "name": "Hong Kong, together",
+  "short_name": "Hong Kong",
+  "description": "Emi and Mom’s pocket trip companion, January 7–14, 2027.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f8f6f1",
+  "theme_color": "#bd352e",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

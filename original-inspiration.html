@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hong Kong trip</title>
+<meta name="claude:search" content="A phone-friendly trip companion for a week in Hong Kong. Pick a day to see an hour-by-hour plan with transit directions, map links, restaurant picks and what to wear, plus a highlighted now and next stop. Stops can be skipped and bookings ticked off. Like a personal travel itinerary app.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&family=Noto+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121214);--ink:light-dark(#1b1b1f,#f2f0ee);--soft:light-dark(#62626b,#a9a8ad);--line:light-dark(#e6e3e0,#2c2c31);--red:#d7262b;--redk:light-dark(#b71c21,#ff5a5f);--jade:light-dark(#00857c,#3fd0c4);--card:light-dark(#faf8f6,#1b1b1f);--hi:light-dark(#fff1f0,#2a1618)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;line-height:1.05;margin:0}
+a{color:var(--redk)}
+button{font:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--jade);outline-offset:2px}
+header{background:var(--red);color:#fff;padding:22px 16px 0}
+.wrap{max-width:1000px;margin:0 auto}
+header h1{font-size:clamp(32px,7vw,48px);font-weight:900}
+header p{margin:6px 0 16px;opacity:.92}
+.skyline{display:block;width:100%;height:56px}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.days{display:flex;gap:6px;overflow-x:auto;padding:10px 16px;scroll-snap-type:x mandatory;max-width:1000px;margin:0 auto}
+.days button{flex:none;scroll-snap-align:start;min-height:44px;padding:6px 14px;border-radius:22px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-align:center;line-height:1.15}
+.days button small{display:block;font-size:13px;color:var(--soft)}
+.days button[aria-current=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.days button[aria-current=true] small{color:inherit;opacity:.8}
+main{padding:18px 16px 40px}
+.now{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-bottom:18px}
+.now div{border-radius:14px;padding:14px;background:var(--hi);border:1px solid var(--line)}
+.now b{display:block;font-family:Archivo;font-size:13px;color:var(--redk)}
+.now span{font-weight:600}
+.now .nx b{color:var(--jade)}
+.dayhead h2{font-size:clamp(28px,5vw,40px)}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 18px}
+.meta span{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px 10px;font-size:14px}
+ol.stops{list-style:none;margin:0;padding:0;border-left:4px solid var(--red);margin-left:8px}
+.stop{position:relative;padding:4px 0 18px 20px}
+.stop::before{content:"";position:absolute;left:-11px;top:9px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:4px solid var(--red)}
+.stop.cur::before{background:var(--red)}
+.stop.cur .box{border-color:var(--red);background:var(--hi)}
+.stop.skip .box{opacity:.45}
+.stop.skip h3{text-decoration:line-through}
+.box{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--card)}
+.time{font-family:Archivo;font-weight:700;color:var(--redk);font-size:15px}
+.box h3{font-size:19px;margin:2px 0 6px;font-weight:700}
+.tag{display:inline-block;font-size:13px;border-radius:8px;padding:1px 8px;margin-left:6px;background:var(--line);color:var(--soft);font-family:"Noto Sans";font-weight:600;vertical-align:middle}
+.how{font-size:15px;margin:4px 0}
+.how::before{content:"Getting there: ";font-weight:600;color:var(--jade)}
+.note{font-size:15px;color:var(--soft);margin:4px 0}
+.food{margin:8px 0 2px;display:flex;flex-wrap:wrap;gap:6px}
+.food a{font-size:14px;text-decoration:none;border:1px solid var(--line);border-radius:18px;padding:6px 12px;color:var(--ink);background:var(--bg)}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.btns a,.btns button{min-height:44px;display:inline-flex;align-items:center;padding:0 14px;border-radius:12px;font-size:15px;font-weight:600;text-decoration:none;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.btns a.go{background:var(--red);border-color:var(--red);color:#fff}
+section.extra{margin-top:28px;padding-top:20px;border-top:1px solid var(--line)}
+section.extra h2{font-size:24px;margin-bottom:10px}
+.book{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.book label{display:flex;gap:12px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);cursor:pointer;min-height:44px}
+.book input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--red)}
+.book input:checked+span{text-decoration:line-through;color:var(--soft)}
+.tip{font-size:14px;color:var(--soft);margin-top:10px}
+footer{padding:20px 16px 40px;color:var(--soft);font-size:14px;text-align:center}
+@media(max-width:520px){.now{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap">
+  <h1>Hong Kong, Jan 7–14</h1>
+  <p id="sub">Emi and Mom's week. Tap a day, follow the red line.</p>
+ </div>
+ <svg class="skyline" viewBox="0 0 400 56" preserveAspectRatio="none" aria-hidden="true"><path fill="#ffffff" fill-opacity=".18" d="M0 56V40h14V30h10v10h8V18h12v22h6V26h10v14h12V8l6-8 6 8v32h8V22h14v18h10V30h8v10h16V14h10v26h8V34h12v6h10V20h14v20h8V10h8v30h12V28h10v12h14V24h12v16h10V32h16v8h8V16h12v24h10V30h10v10h12V22h14v18h10V36h14v4h10V26h12v14h16V18h8v22h10V32h12v8h10v16z"/><path fill="#ffffff" fill-opacity=".35" d="M0 56V48h400v8z"/></svg>
+</header>
+<nav aria-label="Days"><div class="days" id="days"></div></nav>
+<main class="wrap">
+ <div class="now" id="now"></div>
+ <div class="dayhead"><h2 id="dtitle"></h2></div>
+ <div class="meta" id="meta"></div>
+ <ol class="stops" id="stops"></ol>
+ <section class="extra"><h2>Book or look into</h2><ul class="book" id="book"></ul><p class="tip">Ticks and skips are saved on this phone only, so Mom's phone won't show yours.</p></section>
+</main>
+<footer>Times are a guide. Typical January weather: highs about 66°F, lows about 58°F, mostly dry. Check the Hong Kong Observatory forecast the week before.</footer>
+<script>
+{
+const M=q=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q+', Hong Kong');
+const D=q=>'https://www.google.com/maps/dir/?api=1&travelmode=transit&destination='+encodeURIComponent(q+', Hong Kong');
+const days=[
+{id:'jan-7',d:'Thu',n:7,t:'Arrive',w:'Comfy layers for the flight',stops:[
+ ['22:30','Land at HKG','Immigration and bags. It is a long walk, so take it slow.','','Hong Kong International Airport'],
+ ['23:30','Airport Express, then a taxi to the YMCA','Airport Express to Kowloon Station (about 20 min), then a short taxi. Cheaper: bus A21 to Tsim Sha Tsui, about 1 hour.','Late at night with bags, the short taxi is worth it.','The Salisbury YMCA of Hong Kong']],
+ book:[['oct','Add an Octopus card to your phone wallet']]},
+{id:'jan-8',d:'Fri',n:8,t:'Easy Kowloon day',w:'Sneakers and layers. The museum is air-conditioned',stops:[
+ ['09:30','Dim sum breakfast near the YMCA','','Take your time. Yum cha in the morning is normal here.','dim sum Tsim Sha Tsui',[['Yum Cha','Yum Cha Tsim Sha Tsui'],['Australia Dairy Co','Australia Dairy Company Jordan']]],
+ ['11:00','Hong Kong Palace Museum','MTR Tuen Ma line from East Tsim Sha Tsui to Austin (1 stop), then about 15 minutes flat walk.','Lifts and benches inside. Closed Tuesdays.','Hong Kong Palace Museum'],
+ ['13:30','Lunch in Elements mall','About 10 minutes walk from the museum.','','Elements mall Kowloon',[['Lei Garden','Lei Garden Elements'],['Prince Restaurant','Prince Restaurant Elements'],['Mango Tree','Mango Tree Elements']]],
+ ['15:00','Back to the hotel to rest','Same MTR route back.','If you are up for more, M+ is next to the Palace Museum and open until 10pm on Fridays.','The Salisbury YMCA of Hong Kong'],
+ ['17:30','Stroll the waterfront at sunset','About 5 minutes flat walk from the YMCA.','','Tsim Sha Tsui Promenade'],
+ ['18:30','Dinner in Tsim Sha Tsui','Short walk.','Book ahead.','restaurants near Avenue of Stars',[['Yè Shanghai','Ye Shanghai K11 Musea'],['Shang Palace','Shang Palace Kowloon Shangri-La'],['Chaat','Chaat Rosewood']]],
+ ['20:00','Symphony of Lights','Watch from the Avenue of Stars. Free 10-minute show.','','Avenue of Stars'],
+ ['20:30','Temple Street Night Market','MTR Tsuen Wan line to Jordan (1 stop), exit A.','Busy and narrow, so go only if Mom feels up to it.','Temple Street Night Market',null,1]],
+ book:[['pm','Palace Museum tickets (same-day can sell out)'],['din8','Dinner reservation for Fri']]},
+{id:'jan-9',d:'Sat',n:9,t:'Hong Kong Island and Victoria Peak',w:'Comfy shoes, plus a jacket for the Peak at night',stops:[
+ ['10:00','Star Ferry to Central','From the Tsim Sha Tsui pier, about 10 minutes with flat ramps. Tap Octopus.','','Star Ferry Pier Tsim Sha Tsui'],
+ ['10:30','Dim sum at City Hall Maxim\u2019s Palace','About 5 minutes flat walk from the Central ferry pier.','Old-school pushcarts and harbour views.','City Hall Maxim\u2019s Palace'],
+ ['12:30','Tai Kwun','Ride the Mid-Levels Escalator up from Queen\u2019s Road Central. It does the uphill for you.','Restored historic compound with shops, caf\u00e9s, lifts and seating.','Tai Kwun',[['Tai Cheong egg tarts','Tai Cheong Bakery Lyndhurst Terrace'],['Mak\u2019s Noodle','Mak\u2019s Noodle Wellington Street']]],
+ ['14:30','Caf\u00e9 break','','','cafe Tai Kwun'],
+ ['16:30','Peak Tram up','Walk downhill about 15 minutes to the lower terminus on Garden Road.','Weekend lines can be long, so book tickets ahead.','Peak Tram Garden Road'],
+ ['17:30','Sky Terrace 428 at sunset','Lift access, mostly flat.','Sunset is around 6pm. Stay for the city lights.','Sky Terrace 428'],
+ ['19:00','To Wan Chai','Peak Tram down, then MTR from Admiralty to Wan Chai (1 stop), exit A3. About 40 minutes.','A taxi from the Peak takes about 20 minutes if you are tired.','Hopewell Centre Wan Chai'],
+ ['19:30','The Grand Buffet','62nd floor of Hopewell Centre, by lift.','Revolving restaurant. Ask for a window table.','The Grand Buffet Hopewell Centre'],
+ ['21:30','Home','MTR from Wan Chai to Tsim Sha Tsui, changing at Admiralty.','','The Salisbury YMCA of Hong Kong']],
+ book:[['gb','The Grand Buffet dinner, window table'],['peak','Peak Tram and Sky Terrace tickets']]},
+{id:'jan-10',d:'Sun',n:10,t:'Garden morning, then Stanley',w:'Comfy shoes and a light jacket for the seaside',stops:[
+ ['10:00','Chi Lin Nunnery and Nan Lian Garden','MTR Tuen Ma line from East Tsim Sha Tsui to Diamond Hill (about 15 min), exit C2.','Free. Flat paths and benches.','Chi Lin Nunnery'],
+ ['12:00','Lunch at Nan Lian Garden','','','Nan Lian Garden'],
+ ['13:30','To Stanley','MTR to Central, then bus 6, 6X or 260 from Exchange Square. About 1 hour 15 minutes total.','Sit upstairs on the bus for coastal views.','Exchange Square Bus Terminus'],
+ ['14:15','Stanley Market and the waterfront','','Flat, with caf\u00e9s to rest in. Many stalls close around 6pm.','Stanley Market'],
+ ['17:00','Bus 973 back, then rest','Bus 973 runs straight from Stanley to Tsim Sha Tsui.','','Stanley Village Bus Terminus'],
+ ['19:30','Easy dinner near the YMCA','','','restaurants Tsim Sha Tsui',[['Tsui Wah','Tsui Wah Tsim Sha Tsui']]]],
+ book:[['wts','Optional: Wong Tai Sin Temple is one stop from Chi Lin (some steps, busy on Sundays)']]},
+{id:'jan-11',d:'Mon',n:11,t:'Hong Kong Disneyland',w:'Your comfiest shoes and layers. Bring a small backpack',stops:[
+ ['09:30','MTR to Disneyland','Tsuen Wan line to Lai King, Tung Chung line to Sunny Bay, then the Disneyland Resort line. About 45 minutes.','','Hong Kong Disneyland'],
+ ['10:30','The park, at an easy pace','','Shows give you a sit-down break. Use the app for wait times.','Hong Kong Disneyland'],
+ ['13:00','Lunch','','','Hong Kong Disneyland'],
+ ['15:00','A few more rides and shows','','Leave whenever Mom is tired. No need to stay for the night show.','Hong Kong Disneyland'],
+ ['18:30','MTR back the same way','','','The Salisbury YMCA of Hong Kong']],
+ book:[['dis','Disneyland dated ticket plus park reservation'],['disapp','Download the Hong Kong Disneyland app']]},
+{id:'jan-12',d:'Tue',n:12,t:'Ocean Park',w:'Sneakers and a jacket, since the cable car is breezy',stops:[
+ ['10:00','MTR to Ocean Park','Tsuen Wan line to Admiralty, then the South Island line to Ocean Park station.','','Ocean Park Hong Kong'],
+ ['10:30','Pandas and the Grand Aquarium','The Waterfront zone, mostly flat.','','Ocean Park Hong Kong'],
+ ['12:30','Lunch','','','Ocean Park Hong Kong'],
+ ['14:00','The Summit','Cable car or the Ocean Express train.','Hilly, so skip it if Mom is tired.','Ocean Park Hong Kong',null,1],
+ ['16:30','MTR back and rest','','','The Salisbury YMCA of Hong Kong'],
+ ['19:30','Easy dinner near the YMCA','','','restaurants Tsim Sha Tsui']],
+ book:[['op','Ocean Park tickets (open-dated)']]},
+{id:'jan-13',d:'Wed',n:13,t:'Photoshoot and a slow afternoon',w:'A button-up or zip-up top so you keep your hair and makeup',stops:[
+ ['09:30','MTR to Sheung Wan','Tsuen Wan line to Admiralty, Island line to Sheung Wan, exit E2.','','20s.hk Kam On Building 176A Queen\u2019s Road Central'],
+ ['10:00','Qipao photoshoot at 20s.hk','','About 3 hours with fitting, hair and makeup. Mom can rest at a caf\u00e9 nearby or come along.','20s.hk Kam On Building 176A Queen\u2019s Road Central'],
+ ['13:30','Lunch','','','restaurants Sheung Wan'],
+ ['15:00','Rest at the hotel','','','The Salisbury YMCA of Hong Kong'],
+ ['17:00','Sham Shui Po street food or the Ladies\u2019 Market','MTR Tsuen Wan line to Sham Shui Po (about 10 min), or Mong Kok for the market.','Both are crowded. Pick one, or skip both.','Sham Shui Po',[['Tim Ho Wan','Tim Ho Wan 9-11 Fuk Wing Street Sham Shui Po'],['Lau Sum Kee','Lau Sum Kee Noodle Fuk Wing Street']],1],
+ ['19:30','Dinner, then pack','','','restaurants Tsim Sha Tsui']],
+ book:[['shoot','Book the photoshoot'],['mk','Ask 20s.hk: is makeup included, and can it be natural?']]},
+{id:'jan-14',d:'Thu',n:14,t:'Lantau, then the airport hotel',w:'A comfy outfit you can fly in, plus a jacket for Ngong Ping',stops:[
+ ['09:30','Breakfast and final packing','','','The Salisbury YMCA of Hong Kong'],
+ ['11:00','Check out and drop bags','Short taxi to Kowloon Station, Airport Express to the airport, then the free shuttle to Regala Skycity. About 1 hour.','Leave bags at the front desk. Ask your airline about in-town check-in at Kowloon Station.','Regala Skycity Hotel'],
+ ['12:00','Ngong Ping 360 cable car','Bus S1 from the airport to Tung Chung (about 10 min). The cable car is next to the station.','About 25 minutes each way, sitting down.','Ngong Ping 360 Tung Chung Terminal'],
+ ['12:45','Po Lin Monastery and the Big Buddha','','The Buddha has 268 steps, so enjoy the view from below. Vegetarian lunch at the monastery.','Po Lin Monastery'],
+ ['15:30','Back down','Cable car down, bus S1 to the airport, then the hotel shuttle.','','Regala Skycity Hotel'],
+ ['16:30','Check in, laundry, shower, rest','','Self-service washers and dryers at the hotel.','Regala Skycity Hotel'],
+ ['19:30','Dinner near the hotel','','','restaurants SkyCity Hong Kong Airport'],
+ ['21:00','Shuttle to the terminal','Last hotel shuttle about 11:30pm.','','Hong Kong International Airport'],
+ ['24:30','Flight to Hokkaido','','12:30am, Jan 15.','Hong Kong International Airport']],
+ book:[['reg','Regala Skycity, night of Jan 14'],['np','Ngong Ping 360 tickets'],['ymca','Confirm YMCA check-out time'],['term','Confirm your flight terminal']]}
+];
+const store={get(k,d){try{return JSON.parse(localStorage.getItem('hk27-'+k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem('hk27-'+k,JSON.stringify(v))}catch(e){}}};
+let skips=store.get('skips',{}),ticks=store.get('ticks',{});
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const mins=t=>{const[h,m]=t.split(':').map(Number);return h*60+m};
+const fmt=t=>{let m=mins(t)%1440,h=Math.floor(m/60),mm=m%60,ap=h<12?'am':'pm';h=h%12||12;return h+(mm?':'+String(mm).padStart(2,'0'):'')+ap};
+const hk=()=>{const p=new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Hong_Kong',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric',hourCycle:'h23'}).formatToParts(new Date()),g=k=>+p.find(x=>x.type===k).value;return{y:g('year'),mo:g('month'),d:g('day'),m:g('hour')*60+g('minute')}};
+function liveDay(){const n=hk();if(n.y===2027&&n.mo===1){if(n.d===15&&n.m<60)return{day:days[7],m:n.m+1440};const day=days.find(x=>x.n===n.d);if(day)return{day,m:n.m}}return null}
+function pick(){const h=location.hash.slice(1),f=days.find(x=>x.id===h);if(f)return f;const l=liveDay();return l?l.day:days[0]}
+function render(){
+ const day=pick(),live=liveDay(),isLive=live&&live.day===day;
+ document.getElementById('days').innerHTML=days.map(x=>`<button data-id="${x.id}" aria-current="${x===day}">${x.d}<small>Jan ${x.n}</small></button>`).join('');
+ document.getElementById('dtitle').textContent=`${day.d}, Jan ${day.n}: ${day.t}`;
+ document.getElementById('meta').innerHTML=`<span>Wear: ${esc(day.w)}</span><span>Usually 58–66°F, dry</span>`;
+ const act=day.stops.map((s,i)=>({s,i})).filter(o=>!skips[day.id+o.i]);
+ let cur=-1,nxt=-1;
+ if(isLive){act.forEach(o=>{if(mins(o.s[0])<=live.m)cur=o.i});const n=act.find(o=>mins(o.s[0])>live.m);nxt=n?n.i:-1}
+ else{nxt=act.length?act[0].i:-1}
+ const nowEl=document.getElementById('now');
+ if(isLive){nowEl.innerHTML=`<div><b>Now</b><span>${cur>=0?esc(day.stops[cur][1]):'Starting soon'}</span></div><div class="nx"><b>Next${nxt>=0?' at '+fmt(day.stops[nxt][0]):''}</b><span>${nxt>=0?esc(day.stops[nxt][1]):'That is it for today'}</span></div>`}
+ else{const n=hk(),start=Date.UTC(2027,0,7),today=Date.UTC(n.y,n.mo-1,n.d),dd=Math.round((start-today)/864e5);nowEl.innerHTML=`<div><b>${dd>0?dd+' days to go':'Trip plan'}</b><span>Viewing ${day.d}, Jan ${day.n}</span></div><div class="nx"><b>First stop</b><span>${nxt>=0?fmt(day.stops[nxt][0])+', '+esc(day.stops[nxt][1]):'Everything skipped'}</span></div>`}
+ document.getElementById('stops').innerHTML=day.stops.map((s,i)=>{const[t,ti,how,note,q,food,opt]=s,sk=!!skips[day.id+i];
+  return `<li class="stop${sk?' skip':''}${i===cur?' cur':''}"><div class="box"><div class="time">${fmt(t)}</div><h3>${esc(ti)}${opt?'<span class="tag">Optional</span>':''}</h3>${how?`<p class="how">${esc(how)}</p>`:''}${note?`<p class="note">${esc(note)}</p>`:''}${food?`<div class="food">${food.map(f=>`<a href="${M(f[1])}" target="_blank" rel="noopener">${esc(f[0])} ↗</a>`).join('')}</div>`:''}<div class="btns"><a class="go" href="${D(q)}" target="_blank" rel="noopener">Directions</a><a href="${M(q)}" target="_blank" rel="noopener">Map</a><button data-skip="${i}">${sk?'Bring back':'Skip'}</button></div></div></li>`}).join('');
+ document.getElementById('book').innerHTML=day.book.map(b=>`<li><label><input type="checkbox" id="bk-${b[0]}" data-tick="${b[0]}" ${ticks[b[0]]?'checked':''}><span>${esc(b[1])}</span></label></li>`).join('');
+ const cb=document.querySelector('.days [aria-current=true]');cb&&cb.scrollIntoView({block:'nearest',inline:'center'});
+}
+document.getElementById('days').addEventListener('click',e=>{const b=e.target.closest('button');if(b){location.hash=b.dataset.id}});
+document.getElementById('days').addEventListener('keydown',e=>{if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;const i=days.indexOf(pick()),j=Math.max(0,Math.min(days.length-1,i+(e.key==='ArrowRight'?1:-1)));location.hash=days[j].id;setTimeout(()=>document.querySelector('.days [aria-current=true]')?.focus(),0)});
+document.getElementById('stops').addEventListener('click',e=>{const b=e.target.closest('[data-skip]');if(!b)return;const k=pick().id+b.dataset.skip;if(skips[k])delete skips[k];else skips[k]=1;store.set('skips',skips);render()});
+document.getElementById('book').addEventListener('change',e=>{const k=e.target.dataset.tick;if(!k)return;if(e.target.checked)ticks[k]=1;else delete ticks[k];store.set('ticks',ticks)});
+addEventListener('hashchange',render);
+setInterval(()=>{if(liveDay())render()},60000);
+render();
+}
+</script>
+</body>
+</html>
