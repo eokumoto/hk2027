@@ -14,7 +14,7 @@ export interface Day {
 }
 export const trip = {
   title: 'Hong Kong', travelers: 'Emi & Mom',
-  startDate: '2027-01-07', endDate: '2027-01-14', timeZone: 'Asia/Hong_Kong',
+  startDate: '2027-01-07', endDate: '2027-01-15', timeZone: 'Asia/Hong_Kong',
 };
 // Editable itinerary. Verify services, fares, opening times, and reservations before travel.
 export const days: Day[] = [
@@ -655,15 +655,6 @@ export const days: Day[] = [
         "notes": "",
         "mapsQuery": "Hong Kong International Airport",
         "optional": false
-      },
-      {
-        "time": "24:30",
-        "title": "Flight to Hokkaido",
-        "transit": "From check-in, follow signs through security to the departure gate. This flight departs at 00:30 on January 15.",
-        "transitMode": "walk",
-        "notes": "12:30am, Jan 15.",
-        "mapsQuery": "Hong Kong International Airport",
-        "optional": false
       }
     ],
     "bookings": [
@@ -684,5 +675,24 @@ export const days: Day[] = [
         "label": "Confirm your flight terminal"
       }
     ]
+  },
+  {
+    "id": "jan-15",
+    "date": "2027-01-15",
+    "title": "Flight to Hokkaido",
+    "whatToWear": "Flight layers; keep your warm coat in your carry-on.",
+    "weatherNote": "",
+    "stops": [
+      {
+        "time": "00:30",
+        "title": "Flight to Hokkaido (details pending)",
+        "transit": "From check-in, follow signs through security to the departure gate. This flight departs at 00:30 on January 15.",
+        "transitMode": "walk",
+        "notes": "12:30am, Jan 15.",
+        "mapsQuery": "Hong Kong International Airport",
+        "optional": false
+      }
+    ],
+    "bookings": []
   }
 ];

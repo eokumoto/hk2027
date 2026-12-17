@@ -13,3 +13,8 @@
 .stop-note,.transit,.essential-row p,.bookings label{font-size:16px}.stop-actions>a,.stop-actions>button{font-size:16px}.stop-actions{flex-wrap:wrap}.stop-actions .skip-button{padding-inline:7px}.now-description,.next-block>p,.timeline-intro{font-size:16px}.now-card h2{font-size:25px}.next-time{font-size:14px}.now-card{grid-template-columns:minmax(0,1fr) 260px}.stop-time{font-size:16px}.day-tab>span:first-child{font-size:12px}.day-tab>span:nth-child(3){font-size:11px}.booking-intro{font-size:16px}.section-kicker h2{font-size:16px}.saved-note,.forecast-note{font-size:13px}.now-card .eyebrow{font-size:10px}.skip-button svg{display:none}
 @media(max-width:767px){.stop-actions>a,.stop-actions>button{padding-inline:8px;font-size:16px}.stop-actions{column-gap:5px}.stop-actions svg{width:14px}.now-card h2{font-size:23px}.sheet-content{padding-inline:20px}.next-block{padding-left:0}.hero-bottom{font-size:10px}.stop-card h3{overflow-wrap:anywhere}.stop-count{align-self:flex-start;padding-top:25px}.day-heading h2{font-size:29px}}
 @media(max-width:360px){.stop-actions>a,.stop-actions>button{padding-inline:6px;font-size:16px}.stop-actions .skip-button{margin-left:0}.hero-copy>p{font-size:16px}.restaurant-result{padding:15px}}
+
+.day-list { overflow-y: hidden; touch-action: pan-x; overscroll-behavior: contain; }
+.day-list .day-tab { touch-action: pan-x; }
+
+.login-card { max-width: 420px; margin: 12vh auto; padding: 24px; } .login-card form { display: grid; gap: 16px; margin-top: 24px; } .login-card input { background: var(--surface); border: 1px solid var(--line); padding: 12px; border-radius: 6px; } .login-card button { background: var(--red); color: white; padding: 12px; border-radius: 6px; margin: 4px; } .login-card button:disabled { opacity: .6; }

@@ -32,3 +32,5 @@ export function liveStops(now: Date, skipped: Record<string, boolean>) {
   return { current: active.filter(s => minutes(s.time) <= localMinutes).at(-1), next: active.find(s => minutes(s.time) > localMinutes), hasPlan: !!day, allSkipped: active.length === 0, dayId: day?.id, isCarryOver };
 }
 export function countdown(now: Date) { return Math.max(0, Math.round((Date.parse(`${trip.startDate}T00:00:00Z`) - Date.parse(`${hkDate(now).date}T00:00:00Z`)) / 86400000)); }
+
+export function openingDay(hash: string, now = new Date()) { return tripDates().find(d => d.date === hkDate(now).date)?.id ?? resolveDay(hash, now); }

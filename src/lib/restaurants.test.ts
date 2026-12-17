@@ -15,8 +15,8 @@ describe('restaurant catalog and meal plans', () => {
     expect(restaurantsForArea('wk')[0].id).toBe('leigarden');
     expect(restaurantsForArea('dh').map(r => r.id)).toEqual(['chilinveg']);
   });
-  it('has all eight days and the exact meal presets', () => {
-    expect(days).toHaveLength(8);
+  it('has all nine days and the exact meal presets', () => {
+    expect(days).toHaveLength(9);
     expect(days.flatMap(d => d.stops.filter(s => s.meal)).length).toBe(14);
     const presets = days.flatMap(d => d.stops.flatMap(s => s.meal?.presetId ?? []));
     expect(presets).toEqual(['maxims', 'chilinveg']);
@@ -25,7 +25,7 @@ describe('restaurant catalog and meal plans', () => {
   it('defaults only the arrival taxi to taxi mode', () => {
     const taxis = days.flatMap(d => d.stops.filter(s => s.transitMode === 'taxi').map(() => d.id));
     expect(taxis).toEqual(['jan-7']);
-    expect(days.at(-1)?.stops.find(s => s.time === '11:00')?.taxiBackup).toContain('Regala Skycity');
+    expect(days.find(d => d.id === 'jan-14')?.stops.find(s => s.time === '11:00')?.taxiBackup).toContain('Regala Skycity');
   });
   it('keeps fixed meals out of the picker', () => {
     expect(days[2].stops.find(s => s.title === 'The Grand Buffet')?.meal).toBeUndefined();

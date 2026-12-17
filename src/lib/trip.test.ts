@@ -1,17 +1,17 @@
 import { describe, expect, it } from 'vitest';
-import { countdown, defaultDay, directionsLink, hkDate, liveStops, mapLink, resolveDay, tripDates } from './trip';
+import { countdown, defaultDay, directionsLink, hkDate, liveStops, mapLink, openingDay, resolveDay, tripDates } from './trip';
 
 describe('Hong Kong itinerary time and navigation', () => {
-  it('lists all eight trip days, including days without content', () => {
-    expect(tripDates()).toHaveLength(8);
-    expect(tripDates().at(-1)?.id).toBe('jan-14');
+  it('lists all nine trip days, including days without content', () => {
+    expect(tripDates()).toHaveLength(9);
+    expect(tripDates().at(-1)?.id).toBe('jan-15');
   });
   it('uses Hong Kong midnight rather than the device date', () => {
     const instant = new Date('2027-01-07T16:01:00Z');
     expect(hkDate(instant)).toEqual({ date: '2027-01-08', minutes: 1 });
     expect(defaultDay(instant)).toBe('jan-8');
     expect(defaultDay(new Date('2027-01-14T15:59:00Z'))).toBe('jan-14');
-    expect(defaultDay(new Date('2027-01-14T16:00:00Z'))).toBe('jan-7');
+    expect(defaultDay(new Date('2027-01-14T16:00:00Z'))).toBe('jan-15');
   });
   it('honors valid hashes and falls back for invalid hashes', () => {
     expect(resolveDay('#jan-13')).toBe('jan-13');
@@ -36,8 +36,8 @@ describe('Hong Kong itinerary time and navigation', () => {
   });
   it('keeps the late departure visible after midnight on January 15', () => {
     const live = liveStops(new Date('2027-01-14T16:30:00Z'), {});
-    expect(live.isCarryOver).toBe(true);
-    expect(live.current?.title).toBe('Flight to Hokkaido');
+    expect(live.dayId).toBe('jan-15');
+    expect(live.current?.title).toBe('Flight to Hokkaido (details pending)');
   });
   it('encodes map destinations and requests transit directions', () => {
     expect(new URL(mapLink('Tea & dim sum 香港')).searchParams.get('query')).toBe('Tea & dim sum 香港');
@@ -47,3 +47,5 @@ describe('Hong Kong itinerary time and navigation', () => {
     expect(new URL(directionsLink('Hotel', 'taxi')).searchParams.get('travelmode')).toBe('driving');
   });
 });
+
+it('opens today despite an old hash', () => { expect(openingDay('#jan-7', new Date('2027-01-14T16:10:00Z'))).toBe('jan-15'); });
