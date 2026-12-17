@@ -3,7 +3,7 @@ import { ArrowLeft, ArrowRight, ArrowUpRight, Check, MapPin, Utensils, X } from 
 import { areaNames, nearbyAreas, restaurants } from './data/restaurants';
 import type { AreaId, Restaurant } from './data/restaurants';
 import { mapLink } from './lib/trip';
-import YelpDetails from './YelpDetails';
+import GoogleDetails from './GoogleDetails';
 
 export function restaurantsForArea(area: AreaId) {
   return nearbyAreas[area].flatMap(a => restaurants.filter(r => r.area === a));
@@ -44,7 +44,7 @@ export default function RestaurantPicker({ area, mealTitle, chosenId, onChoose, 
     <div className="sheet-options" key={`${step}-${cuisine}-${type}-${page}`}>
       {step === 'cuisine' && cuisines.map(item => <button type="button" className="picker-option" key={item} onClick={() => { setCuisine(item); setPage(0); const nextTypes = unique(available.filter(r => r.cuisine === item).map(r => r.type)); if (nextTypes.length === 1) { setType(nextTypes[0]); setStep('results'); } else { setType(''); setStep('type'); } }}><Utensils size={19} /><span>{item}</span><ArrowRight size={19} /></button>)}
       {step === 'type' && types.map(item => <button type="button" className="picker-option" key={item} onClick={() => { setType(item); setPage(0); setStep('results'); }}><span>{item}</span><ArrowRight size={19} /></button>)}
-      {step === 'results' && <>{matches.slice(page * 3, page * 3 + 3).map(r => <article className="restaurant-result" key={r.id}><div className="result-top"><span>{areaNames[r.area]}{r.area !== area ? ' · Nearby' : ''}</span><span aria-label={`Price level ${r.price.length} of 4`}>{r.price}</span></div><h3>{r.name}</h3><p>{r.note}</p><YelpDetails id={r.id} /><div className="result-actions"><a href={mapLink(r.mapsQuery)} target="_blank" rel="noreferrer"><MapPin size={17} />Map<ArrowUpRight size={16} /></a><button type="button" onClick={() => onChoose(r)}>{chosenId === r.id ? <Check size={17} /> : null}{chosenId === r.id ? 'Keep this choice' : 'Choose'}<ArrowRight size={17} /></button></div></article>)}{matches.length > 3 && <div className="result-pages"><span>{page * 3 + 1}–{Math.min(page * 3 + 3, matches.length)} of {matches.length}</span><button type="button" onClick={() => setPage((page + 1) % Math.ceil(matches.length / 3))}>More options <ArrowRight size={17} /></button></div>}</>}
+      {step === 'results' && <>{matches.slice(page * 3, page * 3 + 3).map(r => <article className="restaurant-result" key={r.id}><div className="result-top"><span>{areaNames[r.area]}{r.area !== area ? ' · Nearby' : ''}</span><span aria-label={`Price level ${r.price.length} of 4`}>{r.price}</span></div><h3>{r.name}</h3><p>{r.note}</p><GoogleDetails id={r.id} /><div className="result-actions"><a href={mapLink(r.mapsQuery)} target="_blank" rel="noreferrer"><MapPin size={17} />Map<ArrowUpRight size={16} /></a><button type="button" onClick={() => onChoose(r)}>{chosenId === r.id ? <Check size={17} /> : null}{chosenId === r.id ? 'Keep this choice' : 'Choose'}<ArrowRight size={17} /></button></div></article>)}{matches.length > 3 && <div className="result-pages"><span>{page * 3 + 1}–{Math.min(page * 3 + 3, matches.length)} of {matches.length}</span><button type="button" onClick={() => setPage((page + 1) % Math.ceil(matches.length / 3))}>More options <ArrowRight size={17} /></button></div>}</>}
     </div></div>
   </dialog>;
 }
