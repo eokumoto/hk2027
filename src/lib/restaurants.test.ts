@@ -2,12 +2,13 @@ import { describe, expect, it } from 'vitest';
 import { days } from '../data/trip';
 import { nearbyAreas, restaurants } from '../data/restaurants';
 import { restaurantsForArea } from '../RestaurantPicker';
+import { bobaShops, pickedRestaurant } from './boba';
 
 describe('restaurant catalog and meal plans', () => {
   it('has unique IDs and all supplied restaurants', () => {
-    expect(restaurants).toHaveLength(53);
-    expect(new Set(restaurants.map(r => r.id)).size).toBe(53);
-    expect(restaurants.filter(r => r.kind === 'boba')).toHaveLength(7);
+    expect(restaurants).toHaveLength(58);
+    expect(new Set(restaurants.map(r => r.id)).size).toBe(58);
+    expect(restaurants.filter(r => r.kind === 'boba')).toHaveLength(12);
   });
   it('includes only the specified nearby areas, in local-first order', () => {
     expect(nearbyAreas.tst).toEqual(['tst', 'wk']);
@@ -50,13 +51,28 @@ describe('restaurant catalog and meal plans', () => {
     }
     expect(restaurants.some(r => /vegetarian/i.test(`${r.name} ${r.type} ${r.cuisine}`))).toBe(false);
   });
-  it('has one boba stop on each full day and Jan 14, each a saved boba shop', () => {
+  it('has one boba stop on each full day and Jan 14, each a saved boba shop with an order', () => {
     for (const d of days.slice(1, 8)) {
       const boba = d.stops.filter(s => s.placeId);
       expect(boba, d.id).toHaveLength(1);
-      expect(restaurants.find(r => r.id === boba[0].placeId)?.kind, d.id).toBe('boba');
-      expect(boba[0].notes, d.id).toMatch(/^Order: /);
+      const shops = bobaShops(boba[0]);
+      expect(shops.length, d.id).toBe(1 + (boba[0].bobaOptions?.length ?? 0));
+      expect(shops[0].id, d.id).toBe(boba[0].placeId);
+      for (const shop of shops) expect(shop.order, shop.id).toBeTruthy();
     }
     expect([days[0], days[8]].some(d => d.stops.some(s => s.placeId))).toBe(false);
+  });
+  it('leads every boba stop with a fruit or lemon tea shop', () => {
+    for (const d of days.slice(1, 8)) {
+      const stop = d.stops.find(s => s.placeId)!;
+      expect(pickedRestaurant(stop)!.type, d.id).toMatch(/fruit|lemon/i);
+    }
+  });
+  it('uses a saved boba pick only when it is one of the stop’s shops', () => {
+    const stop = days[1].stops.find(s => s.placeId)!;
+    expect(pickedRestaurant(stop)?.id).toBe('heyteak11');
+    expect(pickedRestaurant(stop, 'thealleytst')?.id).toBe('thealleytst');
+    expect(pickedRestaurant(stop, 'silkcitygate')?.id).toBe('heyteak11');
+    expect(pickedRestaurant(stop, 'maxims')?.id).toBe('heyteak11');
   });
 });

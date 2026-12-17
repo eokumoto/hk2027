@@ -10,6 +10,7 @@ export interface Stop {
   notes: string; mapsQuery: string; optional: boolean;
   meal?: { area: AreaId; presetId?: string };
   placeId?: string; // a set place from the restaurant list, like a boba stop, shown with its reviews
+  bobaOptions?: string[]; // other boba shops this stop can switch to; placeId stays the default
   // Tied stops: forStop is the time of the activity this stop serves, on the same day.
   // If that activity is switched to rest, or to an idea somewhere else, the stop is dropped,
   // or swapped for ifSkipped when the trip still needs it (getting to dinner another way).
@@ -155,12 +156,16 @@ export const days: Day[] = [
       {
         "time": "16:45",
         "title": "Boba",
-        "transit": "Walk down to West Kowloon Station from M+, about 10 minutes.",
-        "transitMode": "walk",
-        "notes": "Order: classic pearl milk tea, half sugar.",
-        "mapsQuery": "Chun Shui Tang West Kowloon Station",
+        "transit": "Tuen Ma line from Austin to East Tsim Sha Tsui (1 stop), then walk to the shop. The waterfront is right after.",
+        "transitMode": "mtr",
+        "notes": "",
+        "mapsQuery": "HEYTEA K11 Art Mall 18 Hanoi Road Tsim Sha Tsui",
         "optional": false,
-        "placeId": "chunshuitangwk"
+        "placeId": "heyteak11",
+        "bobaOptions": [
+          "theonetst",
+          "thealleytst"
+        ]
       },
       {
         "time": "17:30",
@@ -270,12 +275,16 @@ export const days: Day[] = [
       {
         "time": "15:45",
         "title": "Boba",
-        "transit": "Walk down Wyndham Street to Wellington Street, about 5 minutes.",
+        "transit": "Walk down to Wellington and Stanley Streets, about 5 minutes.",
         "transitMode": "walk",
-        "notes": "Order: Grape Boom, or brown sugar boba milk tea. Cash or Octopus only.",
-        "mapsQuery": "HEYTEA 18 Wellington Street Central",
+        "notes": "",
+        "mapsQuery": "Lam Heung Ling Lemon Tea 42-44 Stanley Street Central",
         "optional": false,
-        "placeId": "heyteacentral"
+        "placeId": "lamheunglingcentral",
+        "bobaOptions": [
+          "heyteacentral",
+          "theonecentral"
+        ]
       },
       {
         "time": "16:30",
@@ -385,16 +394,6 @@ export const days: Day[] = [
         }
       },
       {
-        "time": "13:10",
-        "title": "Boba",
-        "transit": "Ground floor of Plaza Hollywood, a minute from lunch.",
-        "transitMode": "walk",
-        "notes": "Order: bubble green milk tea.",
-        "mapsQuery": "TenRen's Tea Plaza Hollywood Diamond Hill",
-        "optional": true,
-        "placeId": "tenrenhollywood"
-      },
-      {
         "time": "13:30",
         "title": "To Stanley",
         "transit": "MTR to Central, then bus 6, 6X or 260 from Exchange Square. About 1 hour 15 minutes total.",
@@ -443,6 +442,20 @@ export const days: Day[] = [
             "mapsQuery": "Repulse Bay Beach Bus Stop"
           }
         }
+      },
+      {
+        "time": "18:30",
+        "title": "Boba",
+        "transit": "Walk from Tsim Sha Tsui MTR or the hotel, a few minutes.",
+        "transitMode": "walk",
+        "notes": "",
+        "mapsQuery": "The Alley Alpha House Nathan Road Tsim Sha Tsui",
+        "optional": false,
+        "placeId": "thealleytst",
+        "bobaOptions": [
+          "theonetst",
+          "heyteak11"
+        ]
       },
       {
         "time": "19:30",
@@ -552,12 +565,18 @@ export const days: Day[] = [
       {
         "time": "21:40",
         "title": "Boba",
-        "transit": "Get off the Tsuen Wan line at Mong Kok on the way home, then walk about 3 minutes.",
+        "transit": "Get off the Tsuen Wan line at Mong Kok on the way home, then walk about 5 minutes.",
         "transitMode": "walk",
-        "notes": "Order: Smooth King, 50% sugar. Open until midnight.",
-        "mapsQuery": "Silk Sai Yeung Choi Street South Mong Kok",
+        "notes": "",
+        "mapsQuery": "HEYTEA 28-34 Soy Street Mong Kok",
         "optional": true,
-        "placeId": "silkmongkok"
+        "placeId": "heyteamongkok",
+        "bobaOptions": [
+          "silkmongkok",
+          "lmmmongkok",
+          "lamheunglingmongkok",
+          "koitheemongkok"
+        ]
       }
     ],
     "bookings": [
@@ -640,12 +659,16 @@ export const days: Day[] = [
       {
         "time": "17:30",
         "title": "Boba",
-        "transit": "Walk up Nathan Road from Tsim Sha Tsui MTR, about 3 minutes.",
+        "transit": "Walk to the shop from Tsim Sha Tsui MTR, about 5 minutes.",
         "transitMode": "walk",
-        "notes": "Order: Brown Sugar Deerioca fresh milk, 30% sugar.",
-        "mapsQuery": "The Alley Alpha House Nathan Road Tsim Sha Tsui",
+        "notes": "",
+        "mapsQuery": "The One Lemon Tea 45-47 Carnarvon Road Tsim Sha Tsui",
         "optional": false,
-        "placeId": "thealleytst"
+        "placeId": "theonetst",
+        "bobaOptions": [
+          "heyteak11",
+          "thealleytst"
+        ]
       },
       {
         "time": "19:30",
@@ -744,11 +767,17 @@ export const days: Day[] = [
         "time": "18:15",
         "title": "Boba",
         "transit": "Short MTR ride or walk to Dundas Street in Mong Kok.",
-        "transitMode": "walk",
-        "notes": "Order: golden bubble milk tea, 1/4 sugar. Check the pin on Maps before walking over.",
-        "mapsQuery": "KOI Thé Dundas Street Mong Kok",
+        "transitMode": "mtr",
+        "notes": "",
+        "mapsQuery": "LMM Hand Crashed Lemon Tea 44-46 Dundas Street Mong Kok",
         "optional": false,
-        "placeId": "koitheemongkok"
+        "placeId": "lmmmongkok",
+        "bobaOptions": [
+          "heyteamongkok",
+          "lamheunglingmongkok",
+          "silkmongkok",
+          "koitheemongkok"
+        ]
       },
       {
         "time": "19:30",
@@ -832,7 +861,7 @@ export const days: Day[] = [
         "title": "Boba",
         "transit": "Citygate Outlets is next to the cable car station in Tung Chung.",
         "transitMode": "walk",
-        "notes": "Order: Smooth King. Then bus S1 to the airport and the hotel shuttle.",
+        "notes": "Then bus S1 to the airport and the hotel shuttle.",
         "mapsQuery": "Silk Citygate Outlets Tung Chung",
         "optional": false,
         "placeId": "silkcitygate"

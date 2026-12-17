@@ -67,4 +67,4 @@ Getting to and from an activity follows that activity's Switch. In `src/data/tri
 
 ## Boba
 
-One boba stop a day, Jan 8 to 14. Each is a stop with `placeId` pointing at a shop in `src/data/restaurants.ts` with `kind: 'boba'`, so it shows its saved review in Place info but stays out of the meal picker. The stop's notes say what to order.
+One boba stop a day, Jan 8 to 14, picked for fruit and lemon teas. Each is a stop with `placeId` pointing at its default shop in `src/data/restaurants.ts` (`kind: 'boba'`), and `bobaOptions` listing other shops nearby. The card shows the shop's `order` line and a Change boba shop button, which opens the restaurant picker with just those shops; the pick is saved like a restaurant pick. Boba shops stay out of the meal picker.

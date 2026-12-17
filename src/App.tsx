@@ -3,9 +3,8 @@ import { formatTemp, loadTemps } from './lib/weather';
 import type { DayTemp } from './lib/weather';
 import Weather from './Weather';
 import { useEffect, useRef, useState } from 'react';
-import { ArrowDown, ArrowRight, ListOrdered, LocateFixed, Search, ArrowUpRight, Check, CheckCheck, Clock3, CloudSun, Heart, Moon, Navigation, Plane, Shirt, Shuffle, Smartphone, Sparkles, Sun, TrainFront, Bus, Car, Footprints, Info, Ship, Users, Utensils } from 'lucide-react';
+import { ArrowDown, ArrowRight, ListOrdered, LocateFixed, Search, ArrowUpRight, Check, CheckCheck, Clock3, CloudSun, Heart, Moon, Navigation, Plane, Shirt, Shuffle, Smartphone, Sparkles, Sun, TrainFront, Bus, Car, Footprints, Info, Ship, Users, Utensils, CupSoda } from 'lucide-react';
 import type { Stop } from './data/trip';
-import { restaurants } from './data/restaurants';
 import type { Restaurant } from './data/restaurants';
 import RestaurantPicker from './RestaurantPicker';
 import SwitchSheet from './SwitchSheet';
@@ -18,6 +17,7 @@ import type { SummaryRow } from './SummarySheet';
 import type { Place } from './PlaceSheet';
 import { ideaById, stopIdeas } from './data/ideas';
 import { resolveTied } from './lib/links';
+import { bobaShops, pickedRestaurant } from './lib/boba';
 import { days, trip } from './data/trip';
 import { countdown, dayLabel, directionsLink, stopTime, hkDate, liveStops, mapLink, openingDay, resolveDay, stopKey, tripDates } from './lib/trip';
 
@@ -64,7 +64,9 @@ function StopCard({ stop, index, anchor, choice, restaurant, tiedNote, current, 
       <h3>{skip ? "Rest" : title}</h3>
       {!skip && !unpicked && <div className="transit"><ModeIcon size={18} aria-label={stop.transitMode} /><p>{stop.transit.split(/(East Tsim Sha Tsui|Austin|The Salisbury YMCA|Central|Wan Chai|Tuen Ma line|Taxi Station|Arrivals Hall)/g).map((part, i) => i % 2 ? <strong key={i}>{part}</strong> : part)}</p></div>}
       {idea && <p className="stop-note">{idea.note} Check the route on Maps.</p>}
+      {!skip && stop.placeId && restaurant?.order && <p className="stop-note">Order: {restaurant.order}</p>}
       {!skip && stop.placeId && stop.notes && <p className="stop-note">{stop.notes}</p>}
+      {!skip && bobaShops(stop).length > 1 && <div className="meal-choice"><p className="restaurant-note">{restaurant?.type} <span className="meal-price">{restaurant?.price}</span></p><button type="button" onClick={() => onPick(index)}><CupSoda size={16} />Change boba shop<ArrowRight size={16} /></button></div>}
       {tiedNote && <p className="stop-note tied-note">{tiedNote}</p>}
       {!skip && !unpicked && stop.taxiBackup && <details className="taxi-backup" open={taxiOpen} onToggle={e => setTaxiOpen(e.currentTarget.open)}><summary><Car size={16} />Taxi instead?<span>{taxiOpen ? '−' : '+'}</span></summary><p>{stop.taxiBackup}</p></details>}
       
@@ -122,9 +124,7 @@ export default function App() {
   const active = shownStops.filter((s): s is Stop => !!s && !skipped[stopKey(selected, s.time)]);
   const first = active[0];
   function chosenRestaurant(stop: Stop, _index: number) {
-    const saved = choices[`${selected}/${stop.time}`];
-    if (!stop.meal) return restaurants.find(r => r.id === stop.placeId);
-    return restaurants.find(r => r.id === saved) ?? restaurants.find(r => r.id === stop.meal?.presetId);
+    return pickedRestaurant(stop, choices[`${selected}/${stop.time}`]);
   }
   // Switched ideas are saved with the restaurant picks, since the activity rows only take rest or planned.
   function choiceOf(key: string) {
@@ -217,7 +217,7 @@ export default function App() {
       </aside></div>
       <div className="install-strip"><button type="button" onClick={() => setInstallOpen(!installOpen)} aria-expanded={installOpen}>Add to home screen <ArrowUpRight size={16} /></button>{installOpen && <p className="install-help">On iPhone, open this site in Safari, tap Share, then “Add to Home Screen.” On Android, use Chrome’s menu → “Add to home screen” or “Install app.” Open it online once to save the itinerary for offline use. Maps still need a connection.</p>}</div>
     </main>
-    {pickerStop?.meal && pickerIndex !== null && <RestaurantPicker area={pickerStop.meal.area} mealTitle={pickerStop.title} chosenId={chosenRestaurant(pickerStop, pickerIndex)?.id} onClose={() => setPickerIndex(null)} onChoose={restaurant => { setChoices(prev => ({ ...prev, [`${selected}/${pickerStop.time}`]: restaurant.id })); setPickerIndex(null); }} />}
+    {pickerStop && (pickerStop.meal || pickerStop.placeId) && pickerIndex !== null && <RestaurantPicker area={pickerStop.meal?.area ?? bobaShops(pickerStop)[0]?.area ?? 'tst'} options={pickerStop.meal ? undefined : bobaShops(pickerStop)} mealTitle={pickerStop.title} chosenId={chosenRestaurant(pickerStop, pickerIndex)?.id} onClose={() => setPickerIndex(null)} onChoose={restaurant => { setChoices(prev => ({ ...prev, [`${selected}/${pickerStop.time}`]: restaurant.id })); setPickerIndex(null); }} />}
     {switchStop?.kind === 'activity' && switchIndex !== null && <SwitchSheet stop={switchStop} ideas={stopIdeas[stopKey(selected, switchStop.time)] ?? []} choice={choiceOf(stopKey(selected, switchStop.time))} onClose={() => setSwitchIndex(null)} onChoose={value => { chooseActivity(stopKey(selected, switchStop.time), value); setSwitchIndex(null); }} />}
     {summaryOpen && day && <SummarySheet heading={dayLabel(date.date, { weekday: 'long', month: 'long', day: 'numeric' })} rows={summaryRows} onClose={() => setSummaryOpen(false)} onJump={anchor => { setSummaryOpen(false); requestAnimationFrame(() => jumpTo(anchor)); }} />}
     {searchOpen && <SearchSheet choices={choices} hidden={tiedDropped} onJump={openHit} onClose={() => setSearchOpen(false)} />}
