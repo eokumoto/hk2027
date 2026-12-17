@@ -286,15 +286,6 @@ export const days: Day[] = [
         "notes": "Revolving restaurant. Ask for a window table.",
         "mapsQuery": "The Grand Buffet Hopewell Centre",
         "optional": false
-      },
-      {
-        "time": "21:30",
-        "title": "Home",
-        "transit": "MTR from Wan Chai to Tsim Sha Tsui, changing at Admiralty.",
-        "transitMode": "mtr",
-        "notes": "",
-        "mapsQuery": "The Salisbury YMCA of Hong Kong",
-        "optional": false
       }
     ],
     "bookings": [
@@ -315,6 +306,18 @@ export const days: Day[] = [
     "whatToWear": "Comfy shoes and a light jacket for the seaside",
     "weatherNote": "January is usually cool and mild. Bring layers; check the local forecast before heading out.",
     "stops": [
+      {
+        "time": "09:00",
+        "title": "Breakfast",
+        "transit": "Walk from the hotel; most Tsim Sha Tsui picks are a few minutes away.",
+        "transitMode": "walk",
+        "notes": "",
+        "mapsQuery": "breakfast Tsim Sha Tsui",
+        "optional": false,
+        "meal": {
+          "area": "tst"
+        }
+      },
       {
         "time": "10:00",
         "title": "Chi Lin Nunnery and Nan Lian Garden",
@@ -394,6 +397,18 @@ export const days: Day[] = [
     "weatherNote": "January is usually cool and mild. Bring layers; check the local forecast before heading out.",
     "stops": [
       {
+        "time": "08:45",
+        "title": "Breakfast",
+        "transit": "Walk from the hotel; most Tsim Sha Tsui picks are a few minutes away.",
+        "transitMode": "walk",
+        "notes": "",
+        "mapsQuery": "breakfast Tsim Sha Tsui",
+        "optional": false,
+        "meal": {
+          "area": "tst"
+        }
+      },
+      {
         "time": "09:30",
         "title": "MTR to Disneyland",
         "transit": "Tsuen Wan line to Lai King, Tung Chung line to Sunny Bay, then the Disneyland Resort line. About 45 minutes.",
@@ -414,15 +429,12 @@ export const days: Day[] = [
       },
       {
         "time": "13:00",
-        "title": "Lunch",
-        "transit": "Walk to the mapped location in this area; check the route before setting off.",
+        "title": "Lunch in the park",
+        "transit": "Eat inside the park, wherever is closest.",
         "transitMode": "walk",
-        "notes": "",
+        "notes": "Any of the park's restaurants works. The park app lists menus and opening times.",
         "mapsQuery": "Hong Kong Disneyland",
-        "optional": false,
-        "meal": {
-          "area": "disney"
-        }
+        "optional": false
       },
       {
         "time": "15:00",
@@ -430,16 +442,35 @@ export const days: Day[] = [
         "kind": "activity",
         "transit": "Walk to the mapped location in this area; check the route before setting off.",
         "transitMode": "walk",
-        "notes": "Leave whenever Mom is tired. No need to stay for the night show.",
+        "notes": "The “Friendtastic!” parade starts at 3:30 pm. Sit down at a show whenever Mom needs a break.",
         "mapsQuery": "Hong Kong Disneyland",
         "optional": false
       },
       {
-        "time": "18:30",
+        "time": "18:00",
+        "title": "Dinner in the park",
+        "transit": "Eat inside the park, wherever is closest.",
+        "transitMode": "walk",
+        "notes": "Any of the park's restaurants works. The park app lists menus and opening times.",
+        "mapsQuery": "Hong Kong Disneyland",
+        "optional": false
+      },
+      {
+        "time": "20:30",
+        "title": "“Momentous” night show",
+        "kind": "activity",
+        "transit": "Walk to the castle. Find a spot by about 8 pm.",
+        "transitMode": "walk",
+        "notes": "About 20 minutes at the castle. The park's calendar lists it at 8:30 pm on Jan 11, the same time the park closes.",
+        "mapsQuery": "Castle of Magical Dreams Hong Kong Disneyland",
+        "optional": false
+      },
+      {
+        "time": "21:00",
         "title": "MTR back the same way",
         "transit": "Disneyland Resort line → Sunny Bay, Tung Chung line → Lai King, Tsuen Wan line → Tsim Sha Tsui.",
         "transitMode": "mtr",
-        "notes": "",
+        "notes": "Trains are busy right after the show, so there's no rush.",
         "mapsQuery": "The Salisbury YMCA of Hong Kong",
         "optional": false
       }
@@ -463,6 +494,18 @@ export const days: Day[] = [
     "weatherNote": "January is usually cool and mild. Bring layers; check the local forecast before heading out.",
     "stops": [
       {
+        "time": "09:15",
+        "title": "Breakfast",
+        "transit": "Walk from the hotel; most Tsim Sha Tsui picks are a few minutes away.",
+        "transitMode": "walk",
+        "notes": "",
+        "mapsQuery": "breakfast Tsim Sha Tsui",
+        "optional": false,
+        "meal": {
+          "area": "tst"
+        }
+      },
+      {
         "time": "10:00",
         "title": "MTR to Ocean Park",
         "transit": "Tsuen Wan line to Admiralty, then the South Island line to Ocean Park station.",
@@ -483,15 +526,12 @@ export const days: Day[] = [
       },
       {
         "time": "12:30",
-        "title": "Lunch",
-        "transit": "Walk to the mapped location in this area; check the route before setting off.",
+        "title": "Lunch in the park",
+        "transit": "Eat inside the park, wherever is closest.",
         "transitMode": "walk",
-        "notes": "",
+        "notes": "Any of the park's restaurants works. The park app lists menus and opening times.",
         "mapsQuery": "Ocean Park Hong Kong",
-        "optional": false,
-        "meal": {
-          "area": "ocean"
-        }
+        "optional": false
       },
       {
         "time": "14:00",
@@ -539,6 +579,18 @@ export const days: Day[] = [
     "whatToWear": "A button-up or zip-up top so you keep your hair and makeup",
     "weatherNote": "January is usually cool and mild. Bring layers; check the local forecast before heading out.",
     "stops": [
+      {
+        "time": "08:45",
+        "title": "Breakfast",
+        "transit": "Walk from the hotel; most Tsim Sha Tsui picks are a few minutes away.",
+        "transitMode": "walk",
+        "notes": "",
+        "mapsQuery": "breakfast Tsim Sha Tsui",
+        "optional": false,
+        "meal": {
+          "area": "tst"
+        }
+      },
       {
         "time": "09:30",
         "title": "MTR to Sheung Wan",

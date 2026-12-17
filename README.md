@@ -47,3 +47,11 @@ The service worker caches static app assets, not Supabase responses. Offline sig
 ## Day page
 
 On the day that's happening now in Hong Kong time, stops before the current one are greyed out and marked Done. Jump to now scrolls to the current stop, or the next one before the day starts. Summary opens a one-line-per-stop list of the day, with the picked restaurant's name on meals; tapping a line jumps to that stop.
+
+## Search
+
+The search bar at the top searches every day's stops and notes, the switch ideas on activity stops, and the restaurants each meal stop offers (by name, cuisine or type, so "dim sum" works too). Each match shows its date and time and why it matched; tapping it opens that day and scrolls to the stop. The search code is in `src/lib/search.ts`.
+
+## Fixed meals
+
+Meal stops with a `meal` field get the restaurant picker. Meals without one are fixed, like The Grand Buffet, the Po Lin lunch, and the lunch and dinner inside Disneyland and Ocean Park.

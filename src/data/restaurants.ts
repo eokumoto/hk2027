@@ -397,26 +397,6 @@ export const restaurants: Restaurant[] = [
     "mapsQuery": "Kam Wah Cafe Mong Kok"
   },
   {
-    "id": "disney-food",
-    "name": "Park restaurants: check the park app",
-    "area": "disney",
-    "cuisine": "Park dining",
-    "type": "Park restaurants",
-    "price": "$$",
-    "note": "Check the park app for menus and opening times",
-    "mapsQuery": "Hong Kong Disneyland restaurants"
-  },
-  {
-    "id": "ocean-food",
-    "name": "Park restaurants: check the park app",
-    "area": "ocean",
-    "cuisine": "Park dining",
-    "type": "Park restaurants",
-    "price": "$$",
-    "note": "Check the park app for menus and opening times",
-    "mapsQuery": "Ocean Park Hong Kong restaurants"
-  },
-  {
     "id": "airport-food",
     "name": "SkyCity and terminal restaurants",
     "area": "airport",

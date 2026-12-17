@@ -3,7 +3,7 @@ import { formatTemp, loadTemps } from './lib/weather';
 import type { DayTemp } from './lib/weather';
 import Weather from './Weather';
 import { useEffect, useRef, useState } from 'react';
-import { ArrowDown, ArrowRight, ListOrdered, LocateFixed, ArrowUpRight, Check, CheckCheck, Clock3, CloudSun, Heart, Moon, Navigation, Plane, Shirt, Shuffle, Smartphone, Sparkles, Sun, TrainFront, Bus, Car, Footprints, Info, Ship, Users, Utensils } from 'lucide-react';
+import { ArrowDown, ArrowRight, ListOrdered, LocateFixed, Search, ArrowUpRight, Check, CheckCheck, Clock3, CloudSun, Heart, Moon, Navigation, Plane, Shirt, Shuffle, Smartphone, Sparkles, Sun, TrainFront, Bus, Car, Footprints, Info, Ship, Users, Utensils } from 'lucide-react';
 import type { Stop } from './data/trip';
 import { restaurants } from './data/restaurants';
 import type { Restaurant } from './data/restaurants';
@@ -12,6 +12,8 @@ import SwitchSheet from './SwitchSheet';
 import PlaceSheet from './PlaceSheet';
 import FlightSheet from './FlightSheet';
 import SummarySheet from './SummarySheet';
+import SearchSheet from './SearchSheet';
+import type { SearchHit } from './lib/search';
 import type { SummaryRow } from './SummarySheet';
 import type { Place } from './PlaceSheet';
 import { ideaById, stopIdeas } from './data/ideas';
@@ -136,14 +138,30 @@ export default function App() {
   const liveTitle = (stop?: Stop) => { if (!stop || !live.dayId) return stop?.title; const v = choiceOf(stopKey(live.dayId, stop.time)); return v?.startsWith('idea:') ? ideaById(v.slice(5))?.title ?? stop.title : stop.title; };
   const [installOpen, setInstallOpen] = useState(false);
   const [summaryOpen, setSummaryOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [pendingJump, setPendingJump] = useState<string | null>(null);
   // On the day that's happening now (Hong Kong time), stops before the current one are done.
   const liveDay = !!day && live.dayId === day.id;
   const currentIndex = day && liveDay && live.current ? day.stops.indexOf(live.current) : -1;
   const nextIndex = day && liveDay && live.next ? day.stops.indexOf(live.next) : -1;
   const doneBefore = currentIndex >= 0 ? currentIndex : nextIndex >= 0 ? nextIndex : 0;
   const nowIndex = currentIndex >= 0 ? currentIndex : nextIndex;
-  const anchorOf = (stop: Stop) => `stop-${selected}-${stop.time.replace(':', '')}`;
+  const anchorFor = (dayId: string, stop: Stop) => `stop-${dayId}-${stop.time.replace(':', '')}`;
+  const anchorOf = (stop: Stop) => anchorFor(selected, stop);
   const jumpTo = (anchor: string) => document.getElementById(anchor)?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+  // After a search result opens its day, scroll to the stop and flash it so it's easy to spot.
+  useEffect(() => {
+    if (!pendingJump) return;
+    const frame = requestAnimationFrame(() => {
+      jumpTo(pendingJump);
+      const el = document.getElementById(pendingJump);
+      el?.classList.add('is-found');
+      window.setTimeout(() => el?.classList.remove('is-found'), 2400);
+      setPendingJump(null);
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [pendingJump, selected]);
+  const openHit = (hit: SearchHit) => { setSearchOpen(false); if (hit.dayId !== selected) selectDay(hit.dayId); setPendingJump(anchorFor(hit.dayId, hit.stop)); };
   function summaryTitle(stop: Stop) {
     const choice = choiceOf(stopKey(selected, stop.time));
     if (stop.kind === 'activity' && choice === 'rest') return 'Rest';
@@ -160,7 +178,7 @@ export default function App() {
   return <>
     <a className="skip-content" href="#day-content">Skip to itinerary</a>
     <header className="hero"><div className="shell">
-      <div className="topbar"><a className="wordmark" href={`#${tripDates()[0].id}`}><span className="brand-mark">港</span> ITINERARY</a><button className="theme-button" type="button" aria-label={dark ? 'Use light mode' : 'Use dark mode'} onClick={() => setTheme(dark ? 'light' : 'dark')}>{dark ? <Sun size={19} /> : <Moon size={19} />}</button></div>
+      <div className="topbar"><a className="wordmark" href={`#${tripDates()[0].id}`}><span className="brand-mark">港</span> ITINERARY</a><button type="button" className="search-bar" onClick={() => setSearchOpen(true)}><Search size={17} aria-hidden="true" /><span>Search the trip</span></button><button className="theme-button" type="button" aria-label={dark ? 'Use light mode' : 'Use dark mode'} onClick={() => setTheme(dark ? 'light' : 'dark')}>{dark ? <Sun size={19} /> : <Moon size={19} />}</button></div>
       <div className="hero-main"><div className="hero-copy"><div className="eyebrow"><span className="tiny-line" /> JANUARY 7—15, 2027</div><h1>{trip.title}</h1><div className="traveler-pill"><Users size={15} /><span>{trip.travelers}</span><span className="pill-dot">·</span><span>9 days</span></div></div><div className="hero-art"><Skyline /></div></div>
       <div className="hero-bottom"><span><span className="live-dot" />{clock} in Hong Kong</span></div>
     </div></header>
@@ -186,6 +204,7 @@ export default function App() {
     {pickerStop?.meal && pickerIndex !== null && <RestaurantPicker area={pickerStop.meal.area} mealTitle={pickerStop.title} chosenId={chosenRestaurant(pickerStop, pickerIndex)?.id} onClose={() => setPickerIndex(null)} onChoose={restaurant => { setChoices(prev => ({ ...prev, [`${selected}/${pickerStop.time}`]: restaurant.id })); setPickerIndex(null); }} />}
     {switchStop?.kind === 'activity' && switchIndex !== null && <SwitchSheet stop={switchStop} ideas={stopIdeas[stopKey(selected, switchStop.time)] ?? []} choice={choiceOf(stopKey(selected, switchStop.time))} onClose={() => setSwitchIndex(null)} onChoose={value => { chooseActivity(stopKey(selected, switchStop.time), value); setSwitchIndex(null); }} />}
     {summaryOpen && day && <SummarySheet heading={dayLabel(date.date, { weekday: 'long', month: 'long', day: 'numeric' })} rows={summaryRows} onClose={() => setSummaryOpen(false)} onJump={anchor => { setSummaryOpen(false); requestAnimationFrame(() => jumpTo(anchor)); }} />}
+    {searchOpen && <SearchSheet choices={choices} onJump={openHit} onClose={() => setSearchOpen(false)} />}
     {infoPlace && <PlaceSheet place={infoPlace} onClose={() => setInfoPlace(null)} />}
     {flightStop?.flightBooking && <FlightSheet key={flightStop.flightBooking} title={flightStop.title} value={choices[`flightinfo:${flightStop.flightBooking}`] ?? ''} failed={choiceFailed} onSave={text => setChoices(prev => ({ ...prev, [`flightinfo:${flightStop.flightBooking}`]: text }))} onClose={() => setFlightStop(null)} />}
     <footer className="site-footer shell"><span className="footer-brand">香港 <Heart size={13} /> {trip.travelers}</span><span>HONG KONG · 2027</span></footer>
