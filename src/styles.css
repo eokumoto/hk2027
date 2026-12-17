@@ -25,3 +25,4 @@
 button.map-button{background:transparent;color:inherit}.place-body{display:grid;gap:12px}.place-photos img,.place-photos span{width:220px;height:150px}.place-kicker{font-size:13px;letter-spacing:.4px;text-transform:uppercase;color:var(--green);font-weight:650}.place-text{font-size:16px;line-height:1.7;color:var(--muted)}
 /* Daily high and low under the day title. */
 .day-temp{margin:6px 0 0;font-size:16px;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums}
+.flight-label{font-size:14px;font-weight:650;color:var(--ink)}.flight-notes{width:100%;min-height:150px;padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--ink);font:inherit;font-size:16px;line-height:1.5;resize:vertical}.flight-save{justify-self:start;padding:10px 22px;border-radius:999px;background:var(--red);color:#fff;font-weight:650}.flight-save:disabled{opacity:.45}

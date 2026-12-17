@@ -16,7 +16,7 @@ In the restaurant picker, Google data loads only when someone taps Reviews and p
 
 ## Switching activities and place info
 
-Activity stops never default to rest. Switch offers nearby ideas from src/data/ideas.ts, then rest. Choices are saved in trip_choices under kind activity as planned, rest or idea:<id>. Place info opens a sheet: restaurants show catalog details and Google Maps data, other stops show a Wikipedia description and photos found by searching the stop's Maps query.
+Activity stops never default to rest. Switch offers nearby ideas from src/data/ideas.ts, then rest. Choices are saved in trip_choices under kind activity as planned, rest or idea:<id>. Place info opens a sheet: restaurants show catalog details and Google Maps data, other stops show a Wikipedia description and photos found by searching the stop's Maps query. Flight stops have no Place info. Departures show Flight info instead, a note typed on the site and saved in trip_choices under kind restaurant as flightinfo:<booking>, so booking details never go in this public repo.
 
 ## Run
 

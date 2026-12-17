@@ -10,6 +10,7 @@ import type { Restaurant } from './data/restaurants';
 import RestaurantPicker from './RestaurantPicker';
 import SwitchSheet from './SwitchSheet';
 import PlaceSheet from './PlaceSheet';
+import FlightSheet from './FlightSheet';
 import type { Place } from './PlaceSheet';
 import { ideaById, stopIdeas } from './data/ideas';
 import { days, trip } from './data/trip';
@@ -36,17 +37,18 @@ function Skyline() {
   </svg>;
 }
 
-function StopCard({ stop, index, choice, restaurant, current, onPick, onSwitch, onInfo }: {
+function StopCard({ stop, index, choice, restaurant, current, onPick, onSwitch, onInfo, onFlight }: {
   stop: Stop; index: number; choice: string; restaurant?: Restaurant;
-  current: boolean; onPick: (index: number) => void; onSwitch: (index: number) => void; onInfo: (place: Place) => void;
+  current: boolean; onPick: (index: number) => void; onSwitch: (index: number) => void; onInfo: (place: Place) => void; onFlight: (stop: Stop) => void;
 }) {
   const canSwitch = stop.kind === "activity";
   const skip = canSwitch && choice === 'rest';
   const idea = canSwitch && choice.startsWith('idea:') ? ideaById(choice.slice(5)) : undefined;
   const query = idea?.mapsQuery ?? restaurant?.mapsQuery ?? stop.mapsQuery;
+  const unpicked = !!stop.meal && !restaurant; // meal with no restaurant yet: no route to show
   const ModeIcon = { mtr: TrainFront, bus: Bus, ferry: Ship, walk: Footprints, taxi: Car }[stop.transitMode];
   const [taxiOpen, setTaxiOpen] = useState(false);
-  const place: Place | undefined = restaurant ? { kind: 'restaurant', restaurant } : stop.meal ? undefined
+  const place: Place | undefined = restaurant ? { kind: 'restaurant', restaurant } : stop.meal || stop.flight ? undefined
     : idea ? { kind: 'place', title: idea.title, query: idea.mapsQuery, note: idea.note }
     : { kind: 'place', title: stop.title, query: stop.mapsQuery, note: stop.notes || undefined };
   const title = idea ? idea.title : restaurant ? `${stop.title}: ${restaurant.name}` : stop.title;
@@ -55,12 +57,12 @@ function StopCard({ stop, index, choice, restaurant, current, onPick, onSwitch, 
     <article className="stop-card">
       <div className="flex flex-wrap items-center gap-2"><span className="stop-time">{stopTime(stop)}</span>{stop.optional && <span className="tag">Optional</span>}{current && <span className="tag live-tag">Now</span>}{idea && <span className="tag">Switched</span>}</div>
       <h3>{skip ? "Rest" : title}</h3>
-      {!skip && <div className="transit"><ModeIcon size={18} aria-label={stop.transitMode} /><p>{stop.transit.split(/(East Tsim Sha Tsui|Austin|The Salisbury YMCA|Central|Wan Chai|Tuen Ma line|Taxi Station|Arrivals Hall)/g).map((part, i) => i % 2 ? <strong key={i}>{part}</strong> : part)}</p></div>}
+      {!skip && !unpicked && <div className="transit"><ModeIcon size={18} aria-label={stop.transitMode} /><p>{stop.transit.split(/(East Tsim Sha Tsui|Austin|The Salisbury YMCA|Central|Wan Chai|Tuen Ma line|Taxi Station|Arrivals Hall)/g).map((part, i) => i % 2 ? <strong key={i}>{part}</strong> : part)}</p></div>}
       {idea && <p className="stop-note">{idea.note} Check the route on Maps.</p>}
-      {!skip && stop.taxiBackup && <details className="taxi-backup" open={taxiOpen} onToggle={e => setTaxiOpen(e.currentTarget.open)}><summary><Car size={16} />Taxi instead?<span>{taxiOpen ? '−' : '+'}</span></summary><p>{stop.taxiBackup}</p></details>}
+      {!skip && !unpicked && stop.taxiBackup && <details className="taxi-backup" open={taxiOpen} onToggle={e => setTaxiOpen(e.currentTarget.open)}><summary><Car size={16} />Taxi instead?<span>{taxiOpen ? '−' : '+'}</span></summary><p>{stop.taxiBackup}</p></details>}
       
       {!skip && stop.meal && <div className="meal-choice">{restaurant && <><a className="restaurant-chip" href={mapLink(restaurant.mapsQuery)} target="_blank" rel="noreferrer"><Utensils size={16} />{restaurant.name}<ArrowUpRight size={15} /></a><p className="restaurant-note">{restaurant.note} <span className="meal-price">{restaurant.price}</span></p></>}<button type="button" onClick={() => onPick(index)}><Utensils size={16} />{restaurant ? 'Change restaurant' : 'Pick restaurant'}<ArrowRight size={16} /></button></div>}
-      <div className="stop-actions">{!skip && <><a className="direction-button" href={directionsLink(query, stop.transitMode)} target="_blank" rel="noreferrer" aria-label={`Directions to ${idea?.title ?? restaurant?.name ?? stop.title}`}><Navigation size={16} />Directions</a>{place && <button type="button" className="map-button" onClick={() => onInfo(place)} aria-label={`About ${idea?.title ?? restaurant?.name ?? stop.title}`}><Info size={16} />Place info</button>}</>}{canSwitch && <button type="button" className="skip-button" aria-label={`Switch ${stop.title}`} onClick={() => onSwitch(index)}><Shuffle size={15} />Switch</button>}</div>
+      {!unpicked && <div className="stop-actions">{!skip && <><a className="direction-button" href={directionsLink(query, stop.transitMode)} target="_blank" rel="noreferrer" aria-label={`Directions to ${idea?.title ?? restaurant?.name ?? stop.title}`}><Navigation size={16} />Directions</a>{place && <button type="button" className="map-button" onClick={() => onInfo(place)} aria-label={`About ${idea?.title ?? restaurant?.name ?? stop.title}`}><Info size={16} />Place info</button>}{stop.flightBooking && <button type="button" className="map-button" onClick={() => onFlight(stop)} aria-label={`Flight info for ${stop.title}`}><Info size={16} />Flight info</button>}</>}{canSwitch && <button type="button" className="skip-button" aria-label={`Switch ${stop.title}`} onClick={() => onSwitch(index)}><Shuffle size={15} />Switch</button>}</div>}
     </article>
   </li>;
 }
@@ -74,6 +76,7 @@ export default function App() {
   const [activity, setActivity, skipFailed] = useShared<string>('activity');
   const [switchIndex, setSwitchIndex] = useState<number | null>(null);
   const [infoPlace, setInfoPlace] = useState<Place | null>(null);
+  const [flightStop, setFlightStop] = useState<Stop | null>(null);
   const skipped: Record<string, boolean> = Object.fromEntries(Object.entries(activity).filter(([, v]) => v === 'rest').map(([k]) => [k, true]));
   const [checked, setChecked, checkFailed] = useShared<boolean>('booking');
   const [choices, setChoices, choiceFailed] = useShared<string>('restaurant');
@@ -149,7 +152,7 @@ export default function App() {
       <div className="content-grid"><section className="itinerary" aria-labelledby="day-title">
         <div className="day-heading"><div><p className="eyebrow">DAY {String(dayNumber).padStart(2, '0')} <span className="heading-slash">/</span> {dayLabel(date.date, { weekday: 'long', month: 'long', day: 'numeric' })}</p><h2 id="day-title">{day?.title ?? 'Itinerary'}</h2>{temps[date.date] && <p className="day-temp" aria-label={`High ${temps[date.date].high} degrees, low ${temps[date.date].low} degrees Fahrenheit`}>{formatTemp(temps[date.date])}</p>}</div><span className="stop-count">{active.length} stops <ArrowDown size={14} /></span></div>
         
-        {day?.stops.length ? <ol className="timeline">{day.stops.map((stop, index) => <StopCard key={`${selected}/${stop.time}`} stop={stop} index={index} choice={choiceOf(stopKey(selected, stop.time))} restaurant={chosenRestaurant(stop, index)} current={live.dayId === day.id && live.current === stop && !skipped[stopKey(selected, stop.time)]} onPick={setPickerIndex} onSwitch={setSwitchIndex} onInfo={setInfoPlace} />)}</ol> : <div className="empty-state"><Sparkles size={30} /><h3>No plans.</h3><p>This day is waiting for your plans. Add its stops in <code>src/data/trip.ts</code> when you’re ready.</p><button onClick={() => selectDay('jan-8')}>Explore a sample day <ArrowRight size={16} /></button></div>}
+        {day?.stops.length ? <ol className="timeline">{day.stops.map((stop, index) => <StopCard key={`${selected}/${stop.time}`} stop={stop} index={index} choice={choiceOf(stopKey(selected, stop.time))} restaurant={chosenRestaurant(stop, index)} current={live.dayId === day.id && live.current === stop && !skipped[stopKey(selected, stop.time)]} onPick={setPickerIndex} onSwitch={setSwitchIndex} onInfo={setInfoPlace} onFlight={setFlightStop} />)}</ol> : <div className="empty-state"><Sparkles size={30} /><h3>No plans.</h3><p>This day is waiting for your plans. Add its stops in <code>src/data/trip.ts</code> when you’re ready.</p><button onClick={() => selectDay('jan-8')}>Explore a sample day <ArrowRight size={16} /></button></div>}
       </section>
       <aside className="day-sidebar"><section className="essentials"><div className="section-kicker"><Sun size={18} /><h2>Essentials</h2></div><div className="essential-row"><Shirt size={20} /><div><h3>What to wear</h3><p>{day?.whatToWear ?? 'Add your packing notes for this day.'}</p></div></div><div className="essential-row"><CloudSun size={21} /><div><h3>Temperature</h3><Weather date={date.date} /></div></div></section>
       <section className="bookings"><div className="section-kicker"><CheckCheck size={19} /><h2>Bookings</h2><span className="booking-count">{done}/{day?.bookings.length ?? 0}</span></div>{day?.bookings.length ? <ul>{day.bookings.map(booking => { const key = `${selected}/${booking.id}`; return <li key={booking.id} className={checked[key] ? 'completed' : ''}><label><input type="checkbox" checked={!!checked[key]} onChange={e => { const checked = e.currentTarget.checked; setChecked(prev => ({ ...prev, [key]: checked })); }} /><span>{booking.label}</span></label>{booking.link && <a href={booking.link} target="_blank" rel="noreferrer" aria-label={`Open ${booking.label}`}><ArrowUpRight size={19} /></a>}</li>; })}</ul> : <p className="muted">Nothing to book here yet.</p>}<div className="saved-note"><Smartphone size={16} /><p>Shared between your devices. Changes require a connection.</p></div></section>
@@ -160,6 +163,7 @@ export default function App() {
     {pickerStop?.meal && pickerIndex !== null && <RestaurantPicker area={pickerStop.meal.area} mealTitle={pickerStop.title} chosenId={chosenRestaurant(pickerStop, pickerIndex)?.id} onClose={() => setPickerIndex(null)} onChoose={restaurant => { setChoices(prev => ({ ...prev, [`${selected}/${pickerStop.time}`]: restaurant.id })); setPickerIndex(null); }} />}
     {switchStop?.kind === 'activity' && switchIndex !== null && <SwitchSheet stop={switchStop} ideas={stopIdeas[stopKey(selected, switchStop.time)] ?? []} choice={choiceOf(stopKey(selected, switchStop.time))} onClose={() => setSwitchIndex(null)} onChoose={value => { chooseActivity(stopKey(selected, switchStop.time), value); setSwitchIndex(null); }} />}
     {infoPlace && <PlaceSheet place={infoPlace} onClose={() => setInfoPlace(null)} />}
+    {flightStop?.flightBooking && <FlightSheet key={flightStop.flightBooking} title={flightStop.title} value={choices[`flightinfo:${flightStop.flightBooking}`] ?? ''} failed={choiceFailed} onSave={text => setChoices(prev => ({ ...prev, [`flightinfo:${flightStop.flightBooking}`]: text }))} onClose={() => setFlightStop(null)} />}
     <footer className="site-footer shell"><span className="footer-brand">香港 <Heart size={13} /> {trip.travelers}</span><span>HONG KONG · 2027</span></footer>
   </>;
 }
