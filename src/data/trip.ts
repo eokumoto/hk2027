@@ -3,6 +3,7 @@ export type TransitMode = 'mtr' | 'bus' | 'ferry' | 'walk' | 'taxi';
 export interface Stop {
   kind?: "activity";
   flight?: boolean; // flights and landings: no Place info button
+  flightBooking?: string; // departures: shows Flight info, notes saved per booking behind the trip login
   time: string; // 24-hour Hong Kong local time. 24:30 = 00:30 the following day.
   localTime?: string; localZone?: string; // shown instead of time for stops outside Hong Kong, e.g. 16:55 + "Japan time"
   title: string; transit: string; transitMode: TransitMode; taxiBackup?: string;
@@ -31,6 +32,7 @@ export const days: Day[] = [
         "time": "06:30",
         "title": "ANA 181 to Tokyo Narita",
         "flight": true,
+        "flightBooking": "ana",
         "localTime": "12:30",
         "localZone": "Honolulu time, Jan 6",
         "transit": "Check in at Honolulu airport. ANA flights leave from the international check-in area.",
@@ -55,6 +57,7 @@ export const days: Day[] = [
         "time": "17:35",
         "title": "ANA 811 to Hong Kong",
         "flight": true,
+        "flightBooking": "ana",
         "localTime": "18:35",
         "localZone": "Japan time",
         "transit": "Board at the gate shown on your boarding pass.",
@@ -724,6 +727,7 @@ export const days: Day[] = [
         "time": "01:10",
         "title": "Jetstar GK28 to Tokyo Narita",
         "flight": true,
+        "flightBooking": "jetstar",
         "transit": "Check in at Terminal 1, then follow the signs through security to your gate.",
         "transitMode": "walk",
         "notes": "Lands at Narita Terminal 3 at 6:20 am Japan time. Online check-in opens 48 hours before the flight.",
@@ -746,6 +750,7 @@ export const days: Day[] = [
         "time": "07:35",
         "title": "Jetstar GK105 to Sapporo",
         "flight": true,
+        "flightBooking": "jetstar",
         "localTime": "08:35",
         "localZone": "Japan time",
         "transit": "Domestic departures in Terminal 3. Board at the gate shown on your boarding pass.",
