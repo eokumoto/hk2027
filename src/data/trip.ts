@@ -3,6 +3,7 @@ export type TransitMode = 'mtr' | 'bus' | 'ferry' | 'walk' | 'taxi';
 export interface Stop {
   kind?: "activity";
   time: string; // 24-hour Hong Kong local time. 24:30 = 00:30 the following day.
+  localTime?: string; localZone?: string; // shown instead of time for stops outside Hong Kong, e.g. 16:55 + "Japan time"
   title: string; transit: string; transitMode: TransitMode; taxiBackup?: string;
   notes: string; mapsQuery: string; optional: boolean;
   meal?: { area: AreaId; presetId?: string };
@@ -21,12 +22,45 @@ export const days: Day[] = [
   {
     "id": "jan-7",
     "date": "2027-01-07",
-    "title": "Arrive",
+    "title": "Fly to Hong Kong",
     "whatToWear": "Comfy layers for the flight",
     "weatherNote": "January is usually cool and mild. Bring layers; check the local forecast before heading out.",
     "stops": [
       {
-        "time": "22:30",
+        "time": "06:30",
+        "title": "ANA 181 to Tokyo Narita",
+        "localTime": "12:30",
+        "localZone": "Honolulu time, Jan 6",
+        "transit": "Check in at Honolulu airport. ANA flights leave from the international check-in area.",
+        "transitMode": "walk",
+        "notes": "Premium Economy. Lands at Narita at 4:55 pm Japan time on January 7.",
+        "mapsQuery": "Daniel K. Inouye International Airport",
+        "optional": false
+      },
+      {
+        "time": "15:55",
+        "title": "Land at Tokyo Narita",
+        "localTime": "16:55",
+        "localZone": "Japan time",
+        "transit": "Follow the transfer signs for connecting international flights.",
+        "transitMode": "walk",
+        "notes": "Layover of 1 hr 40 min. Your next flight is ANA 811.",
+        "mapsQuery": "Narita International Airport",
+        "optional": false
+      },
+      {
+        "time": "17:35",
+        "title": "ANA 811 to Hong Kong",
+        "localTime": "18:35",
+        "localZone": "Japan time",
+        "transit": "Board at the gate shown on your boarding pass.",
+        "transitMode": "walk",
+        "notes": "Economy. Lands in Hong Kong at 10:50 pm.",
+        "mapsQuery": "Narita International Airport",
+        "optional": false
+      },
+      {
+        "time": "22:50",
         "title": "Land at HKG",
         "transit": "Follow the arrivals signs to immigration, baggage claim, and the airport taxi stand.",
         "transitMode": "walk",
@@ -35,7 +69,7 @@ export const days: Day[] = [
         "optional": false
       },
       {
-        "time": "23:30",
+        "time": "23:45",
         "title": "Taxi to the hotel",
         "transit": "After customs, leave the Terminal 1 Arrivals Hall and follow the left-hand ramp to the Taxi Station. Join the red (urban) taxi queue for The Salisbury YMCA, ~35 min, ~HK$300–380 (~US$40–50) incl. tolls and luggage fees.",
         "transitMode": "taxi",
@@ -651,8 +685,8 @@ export const days: Day[] = [
       },
       {
         "time": "21:00",
-        "title": "Shuttle to the terminal",
-        "transit": "Take the hotel shuttle to the airport terminal. Confirm the timetable with reception.",
+        "title": "Shuttle to Terminal 1",
+        "transit": "Take the hotel shuttle to Terminal 1 for the Jetstar flight. Confirm the timetable with reception.",
         "transitMode": "bus",
         "notes": "",
         "mapsQuery": "Hong Kong International Airport",
@@ -671,10 +705,6 @@ export const days: Day[] = [
       {
         "id": "ymca",
         "label": "Confirm YMCA check-out time"
-      },
-      {
-        "id": "term",
-        "label": "Confirm your flight terminal"
       }
     ]
   },
@@ -686,15 +716,53 @@ export const days: Day[] = [
     "weatherNote": "",
     "stops": [
       {
-        "time": "00:30",
-        "title": "Flight to Hokkaido (details pending)",
-        "transit": "From check-in, follow signs through security to the departure gate. This flight departs at 00:30 on January 15.",
+        "time": "01:10",
+        "title": "Jetstar GK28 to Tokyo Narita",
+        "transit": "Check in at Terminal 1, then follow the signs through security to your gate.",
         "transitMode": "walk",
-        "notes": "12:30am, Jan 15.",
-        "mapsQuery": "Hong Kong International Airport",
+        "notes": "Lands at Narita Terminal 3 at 6:20 am Japan time. Online check-in opens 48 hours before the flight.",
+        "mapsQuery": "Hong Kong International Airport Terminal 1",
+        "optional": false
+      },
+      {
+        "time": "05:20",
+        "title": "Land at Tokyo Narita",
+        "localTime": "06:20",
+        "localZone": "Japan time",
+        "transit": "Stay in Terminal 3 for the connecting Jetstar flight.",
+        "transitMode": "walk",
+        "notes": "Layover of 2 hr 15 min. You enter Japan here, so expect immigration and customs first. Ask at check-in in Hong Kong whether your bags go through to Sapporo or need collecting at Narita.",
+        "mapsQuery": "Narita International Airport Terminal 3",
+        "optional": false
+      },
+      {
+        "time": "07:35",
+        "title": "Jetstar GK105 to Sapporo",
+        "localTime": "08:35",
+        "localZone": "Japan time",
+        "transit": "Domestic departures in Terminal 3. Board at the gate shown on your boarding pass.",
+        "transitMode": "walk",
+        "notes": "Lands at New Chitose at 10:15 am Japan time.",
+        "mapsQuery": "Narita International Airport Terminal 3",
+        "optional": false
+      },
+      {
+        "time": "09:15",
+        "title": "Land in Sapporo",
+        "localTime": "10:15",
+        "localZone": "Japan time",
+        "transit": "Arrive at the New Chitose domestic terminal.",
+        "transitMode": "walk",
+        "notes": "End of the Hong Kong plan. Welcome to Hokkaido!",
+        "mapsQuery": "New Chitose Airport",
         "optional": false
       }
     ],
-    "bookings": []
+    "bookings": [
+      {
+        "id": "checkin",
+        "label": "Check in online for both Jetstar flights (opens 48 hours before)"
+      }
+    ]
   }
 ];

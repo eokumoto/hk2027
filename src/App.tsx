@@ -13,7 +13,7 @@ import PlaceSheet from './PlaceSheet';
 import type { Place } from './PlaceSheet';
 import { ideaById, stopIdeas } from './data/ideas';
 import { days, trip } from './data/trip';
-import { countdown, dayLabel, directionsLink, formatTime, hkDate, liveStops, mapLink, openingDay, resolveDay, stopKey, tripDates } from './lib/trip';
+import { countdown, dayLabel, directionsLink, stopTime, hkDate, liveStops, mapLink, openingDay, resolveDay, stopKey, tripDates } from './lib/trip';
 
 function useSaved<T>(key: string, initial: T, validate: (value: unknown) => boolean) {
   const [value, setValue] = useState<T>(() => {
@@ -53,7 +53,7 @@ function StopCard({ stop, index, choice, restaurant, current, onPick, onSwitch, 
   return <li className={`timeline-item ${skip ? 'is-skipped' : ''} ${current ? 'is-current' : ''}`}>
     <span className="timeline-dot">{skip ? <Check size={11} /> : null}</span>
     <article className="stop-card">
-      <div className="flex flex-wrap items-center gap-2"><span className="stop-time">{formatTime(stop.time)}</span>{stop.optional && <span className="tag">Optional</span>}{current && <span className="tag live-tag">Now</span>}{idea && <span className="tag">Switched</span>}</div>
+      <div className="flex flex-wrap items-center gap-2"><span className="stop-time">{stopTime(stop)}</span>{stop.optional && <span className="tag">Optional</span>}{current && <span className="tag live-tag">Now</span>}{idea && <span className="tag">Switched</span>}</div>
       <h3>{skip ? "Rest" : title}</h3>
       {!skip && <div className="transit"><ModeIcon size={18} aria-label={stop.transitMode} /><p>{stop.transit.split(/(East Tsim Sha Tsui|Austin|The Salisbury YMCA|Central|Wan Chai|Tuen Ma line|Taxi Station|Arrivals Hall)/g).map((part, i) => i % 2 ? <strong key={i}>{part}</strong> : part)}</p></div>}
       {idea && <p className="stop-note">{idea.note} Check the route on Maps.</p>}
@@ -143,7 +143,7 @@ export default function App() {
     <main className="shell main-content" id="day-content">
       <section className="now-card" aria-label={before ? 'Trip countdown' : 'Now and next'}>
         <div className="now-primary"><div className="now-icon">{before ? <Plane size={22} /> : <Clock3 size={22} />}</div><div><p className="eyebrow">{before ? 'COUNTDOWN' : after ? 'TRIP COMPLETE' : `RIGHT NOW · ${clock} HKT`}</p><h2>{before ? `${countdown(now)} ${countdown(now) === 1 ? 'day' : 'days'} until Hong Kong` : after ? 'Trip complete' : liveTitle(live.current) ?? (!live.hasPlan ? 'No plans' : live.allSkipped ? 'No remaining stops' : 'No current stop')}</h2></div></div>
-        <div className="next-block"><span className="eyebrow">{before || after ? 'FIRST ON THIS DAY' : 'UP NEXT TODAY'}<ArrowRight size={14} /></span><p>{before || after ? first?.title ?? 'An open day' : liveTitle(live.next) ?? (live.hasPlan ? 'Nothing else planned today' : 'Today’s plan is still open')}</p><span className="next-time">{before || after ? first ? `${formatTime(first.time)} · ${dayLabel(date.date, { month: 'short', day: 'numeric' })}` : '' : live.next ? formatTime(live.next.time) : ''}</span></div>
+        <div className="next-block"><span className="eyebrow">{before || after ? 'FIRST ON THIS DAY' : 'UP NEXT TODAY'}<ArrowRight size={14} /></span><p>{before || after ? first?.title ?? 'An open day' : liveTitle(live.next) ?? (live.hasPlan ? 'Nothing else planned today' : 'Today’s plan is still open')}</p><span className="next-time">{before || after ? first ? `${stopTime(first)} · ${dayLabel(date.date, { month: 'short', day: 'numeric' })}` : '' : live.next ? stopTime(live.next) : ''}</span></div>
       </section>
       {(skipFailed || checkFailed || choiceFailed) && <p role="status" className="storage-warning">Could not load or save shared choices. Check your connection and try again.</p>}
       <div className="content-grid"><section className="itinerary" aria-labelledby="day-title">

@@ -30,14 +30,15 @@ describe('Hong Kong itinerary time and navigation', () => {
     expect(result.next?.time).toBe('15:00');
   });
   it('handles before first stop, after last stop, and empty days', () => {
-    expect(liveStops(new Date('2027-01-07T01:00:00Z'), {}).current).toBeUndefined();
+    expect(liveStops(new Date('2027-01-06T20:00:00Z'), {}).current).toBeUndefined();
     expect(liveStops(new Date('2027-01-08T15:00:00Z'), {}).next).toBeUndefined();
     expect(liveStops(new Date('2027-01-16T04:00:00Z'), {}).hasPlan).toBe(false);
   });
   it('keeps the late departure visible after midnight on January 15', () => {
-    const live = liveStops(new Date('2027-01-14T16:30:00Z'), {});
+    const live = liveStops(new Date('2027-01-14T17:30:00Z'), {});
     expect(live.dayId).toBe('jan-15');
-    expect(live.current?.title).toBe('Flight to Hokkaido (details pending)');
+    expect(live.current?.title).toBe('Jetstar GK28 to Tokyo Narita');
+    expect(live.next?.title).toBe('Land at Tokyo Narita');
   });
   it('encodes map destinations and requests transit directions', () => {
     expect(new URL(mapLink('Tea & dim sum 香港')).searchParams.get('query')).toBe('Tea & dim sum 香港');

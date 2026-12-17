@@ -18,6 +18,7 @@ export function resolveDay(hash: string, now = new Date()) { return tripDates().
 export const stopKey = (dayId: string, time: string) => `${dayId}/${time}`;
 export const minutes = (time: string) => { const [h, m] = time.split(':').map(Number); return h * 60 + m; };
 export function formatTime(time: string) { const [h, m] = time.split(':').map(Number); return `${h % 12 || 12}:${String(m).padStart(2, '0')} ${h % 24 < 12 ? 'am' : 'pm'}`; }
+export const stopTime = (stop: { time: string; localTime?: string; localZone?: string }) => stop.localTime ? `${formatTime(stop.localTime)} ${stop.localZone ?? ''}`.trim() : formatTime(stop.time);
 export const dayLabel = (date: string, options: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat('en-US', { ...options, timeZone: 'UTC' }).format(new Date(`${date}T12:00:00Z`));
 export const mapLink = (query: string) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
 export const directionsLink = (query: string, mode: TransitMode = 'mtr') => `https://www.google.com/maps/dir/?api=1&travelmode=${mode === 'taxi' ? 'driving' : 'transit'}&destination=${encodeURIComponent(query)}`;
