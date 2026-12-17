@@ -173,7 +173,7 @@ export const restaurants: Restaurant[] = [
     "cuisine": "Cantonese",
     "type": "Roast meats & claypot",
     "price": "$$",
-    "note": "Claypot rice",
+    "note": "Dim sum and claypot dishes",
     "mapsQuery": "Prince Restaurant Elements"
   },
   {
@@ -223,8 +223,8 @@ export const restaurants: Restaurant[] = [
     "cuisine": "Cantonese",
     "type": "Dim sum",
     "price": "$",
-    "note": "Old-school pushcarts",
-    "mapsQuery": "Lin Heung Lau 160 Wellington Street"
+    "note": "Old-school pushcarts, now in Sheung Wan",
+    "mapsQuery": "Lin Heung Lau Tung Ning Building 249 Des Voeux Road Central Sheung Wan"
   },
   {
     "id": "dimsumsq",

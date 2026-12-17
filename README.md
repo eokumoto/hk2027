@@ -8,15 +8,15 @@ Choices require an online connection. Existing local-only choices are not automa
 
 Run npm run test:backend for simulated two-device backend checks. These do not verify your live Supabase credentials, policies, or Realtime configuration.
 
-## Google Maps reviews and photos
+## Restaurant reviews, menus and photos
 
-Restaurant pop-ups show Google Maps photos, rating and reviews from the serverless function in api/places.ts, which uses the Places API (New). Add GOOGLE_MAPS_API_KEY (server-only, never prefixed with VITE_) in Vercel and redeploy. Without it the pop-ups show only the catalog details. The function answers only signed-in users and looks up only restaurants in the catalog. It remembers Google place IDs, which Google allows, and stores no other Google content. Photos and reviews show their authors and link back to Google Maps, as Google's policies require. The service worker never caches /api/ responses.
+Restaurant details live in two files. src/data/restaurants.ts holds each restaurant's name, area, cuisine, type, price level, short note and Maps search. The card shows the type as its tagline, and the note shows in Place info. src/data/reviews.ts holds the saved review notes, keyed by the same id: a rating and review count from the named site, a short summary in our own words, signature dishes, what people paid where a source said, any Michelin listing, a menu link and any warning such as a closure or a move. These were looked up by hand on the date in reviewsChecked, so they are a snapshot. Update them in that file.
 
-In the restaurant picker, Google data loads only when someone taps Reviews and photos. Place info loads it straight away. Each load is one Place Details call (Enterprise + Atmosphere) and up to 3 photo calls. Google gives 1,000 free calls a month for each of those, so set daily limits on the Places API (New) quotas page to stay inside them.
+Photos are Wikimedia Commons file names. The Place info pop-up loads each photo with its author and licence from the Commons API in the browser, with no key, and shows nothing if the file can't be found. Only use freely licensed Commons files, never photos from Google, Yelp or a restaurant's own site.
 
 ## Switching activities and place info
 
-Activity stops never default to rest. Switch offers nearby ideas from src/data/ideas.ts, then rest. Choices are saved in trip_choices under kind activity as planned, rest or idea:<id>. Place info opens a sheet: restaurants show catalog details and Google Maps data, other stops show a Wikipedia description and photos found by searching the stop's Maps query. Flight stops have no Place info. Departures show Flight info instead, a note typed on the site and saved in trip_choices under kind restaurant as flightinfo:<booking>, so booking details never go in this public repo.
+Activity stops never default to rest. Switch offers nearby ideas from src/data/ideas.ts, then rest. Choices are saved in trip_choices under kind activity as planned, rest or idea:<id>. Place info opens a sheet: restaurants show catalog details and the saved reviews, other stops show a Wikipedia description and photos found by searching the stop's Maps query. Flight stops have no Place info. Departures show Flight info instead, a note typed on the site and saved in trip_choices under kind restaurant as flightinfo:<booking>, so booking details never go in this public repo.
 
 ## Run
 
@@ -43,3 +43,7 @@ Only activities can be switched. Restaurant hours are not verified or filtered y
 Import the GitHub repository into Vercel, use the Vite preset, build with npm run build and publish dist. Add all four environment variables before building.
 
 The service worker caches static app assets, not Supabase responses. Offline sign-in and shared-choice edits are not supported.
+
+## Day page
+
+On the day that's happening now in Hong Kong time, stops before the current one are greyed out and marked Done. Jump to now scrolls to the current stop, or the next one before the day starts. Summary opens a one-line-per-stop list of the day, with the picked restaurant's name on meals; tapping a line jumps to that stop.
