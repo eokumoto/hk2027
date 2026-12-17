@@ -63,6 +63,9 @@ try {
   await expect(b.page.getByRole('checkbox').first()).toBeChecked();
   const activity = a.page.locator('.stop-card').filter({has:a.page.getByRole('heading',{name:'Hong Kong Palace Museum',exact:true})});
   await activity.getByRole('button',{name:'Switch Hong Kong Palace Museum',exact:true}).click();
+  await a.page.getByRole('button',{name:'Switch to this'}).first().click();
+  await expect.poll(()=>rows.get('restaurant/jan-8/11:00')?.value).toBe('idea:hkmoa');
+  await a.page.getByRole('button',{name:'Switch Hong Kong Palace Museum',exact:true}).click();
   await a.page.getByRole('button',{name:'Rest instead'}).click();
   await expect.poll(()=>rows.get('activity/jan-8/11:00')?.value).toBe('rest');
   await expect(activity).toHaveCount(0);
@@ -70,5 +73,5 @@ try {
   await a.page.getByRole('checkbox').first().click();
   await expect(a.page.getByRole('status')).toContainText('Could not load or save');
   assert.equal([...rows.values()].find(r=>r.kind==='booking').value,true);
-  console.log('PASS: mocked backend login rejection/success, saved session, shared reads/writes across two devices, rest encoding, and denied-write handling. Not a live Supabase test.');
+  console.log('PASS: mocked backend login rejection/success, saved session, shared reads/writes across two devices, switch and rest encoding, and denied-write handling. Not a live Supabase test.');
 } finally { await browser?.close(); server.kill(); }
