@@ -5,7 +5,7 @@ import { reviews } from '../data/reviews';
 describe('saved reviews', () => {
   const real = restaurants.filter(r => !r.id.endsWith('-food'));
   it('covers every real restaurant, and only those', () => {
-    expect(real).toHaveLength(58);
+    expect(real).toHaveLength(60);
     expect(Object.keys(reviews).sort()).toEqual(real.map(r => r.id).sort());
   });
   it('has a summary, dishes and a source link for each', () => {

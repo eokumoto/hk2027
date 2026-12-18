@@ -381,4 +381,17 @@ export const reviews: Record<string, Review> = {
     dishes: ['Wampi golden egg lemon tea', 'Signature perfume lemon tea', 'Jasmine lemon tea'],
     warning: 'No online rating found for this branch.',
   },
+  // Macau boba.
+  heyteagalaxy: {
+    source: 'Galaxy Macau', url: 'https://www.galaxymacau.com/dining/restaurants/heytea/',
+    summary: 'The HEYTEA chain’s Galaxy branch, with teas made from fresh fruit, real milk and tea leaves. Handy before the casinos.',
+    dishes: ['Grape Boom', 'Seasonal fresh fruit teas'],
+    warning: 'No online rating found for this branch.',
+  },
+  heyteavenetian: {
+    source: 'The Venetian Macao', url: 'https://www.venetianmacao.com/restaurants/heytea.html',
+    summary: 'HEYTEA’s Venetian branch, the brand known for cheese-foam teas and fresh fruit teas.',
+    dishes: ['Grape Boom', 'Cheese-foam teas'],
+    warning: 'No online rating found for this branch.',
+  },
 };
