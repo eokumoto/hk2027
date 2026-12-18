@@ -14,8 +14,6 @@ const manMo = idea('manmo', 'Man Mo Temple', 'Small incense-filled temple on Hol
 const pmq = idea('pmq', 'PMQ design shops', 'Local design studios in a former police quarters, with lifts.', 'PMQ Hong Kong');
 const lionsPavilion = idea('lionspavilion', 'Lions Pavilion lookout', 'Free harbour view a short walk from the Peak Tower.', 'Lions Pavilion The Peak', true);
 const peakGalleria = idea('peakgalleria', 'The Peak Galleria', 'Indoor shops and cafés at the Peak if it’s cold or windy.', 'The Peak Galleria', true);
-const wongTaiSin = idea('wongtaisin', 'Wong Tai Sin Temple', 'One MTR stop from Diamond Hill. Some steps, and busy on Sundays.', 'Wong Tai Sin Temple');
-const walledCity = idea('walledcity', 'Kowloon Walled City Park', 'Quiet, flat garden with a little history. Short taxi from Diamond Hill.', 'Kowloon Walled City Park');
 const repulseBay = idea('repulsebay', 'Repulse Bay beach', 'Wide sandy beach on the bus route between Central and Stanley.', 'Repulse Bay Beach', true);
 
 export const stopIdeas: Record<string, Idea[]> = {
@@ -26,10 +24,7 @@ export const stopIdeas: Record<string, Idea[]> = {
   'jan-8/20:30': [ladies, starFerry],
   'jan-9/12:30': [pmq, manMo],
   'jan-9/17:30': [lionsPavilion, peakGalleria],
-  'jan-10/10:00': [wongTaiSin, walledCity],
-  'jan-10/14:15': [repulseBay],
-  'jan-13/15:00': [manMo, harbourCity],
-  'jan-13/17:00': [ladies, harbourCity],
+  'jan-13/16:00': [repulseBay],
 };
 
 export const ideaById = (id: string) => Object.values(stopIdeas).flat().find(i => i.id === id);

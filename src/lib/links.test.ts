@@ -28,12 +28,12 @@ describe('tied stops follow their activity', () => {
     expect(r.bookings.map(b => b.id)).toEqual(['gb', 'peak']);
   });
   it('goes back to the hotel instead of Stanley on rest, and drops bus 973', () => {
-    const r = resolveTied(day('jan-10'), pick({ 'jan-10/14:15': 'rest' }));
+    const r = resolveTied(day('jan-13'), pick({ 'jan-13/16:00': 'rest' }));
     expect(titles(r)).toContain('Back to the hotel');
     expect(titles(r)).not.toContain('Bus 973 back to Tsim Sha Tsui');
   });
   it('heads to Repulse Bay and back when that idea is picked', () => {
-    const r = resolveTied(day('jan-10'), pick({ 'jan-10/14:15': 'idea:repulsebay' }));
+    const r = resolveTied(day('jan-13'), pick({ 'jan-13/16:00': 'idea:repulsebay' }));
     expect(titles(r)).toEqual(expect.arrayContaining(['To Repulse Bay', 'Back to Tsim Sha Tsui']));
     expect(r.dropped).toEqual([]);
   });
