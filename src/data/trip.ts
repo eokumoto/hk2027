@@ -261,21 +261,9 @@ export const days: Day[] = [
         "optional": false
       },
       {
-        "time": "14:30",
-        "title": "Cafe break",
-        "transit": "Walk to the mapped location in this area; check the route before setting off.",
-        "transitMode": "walk",
-        "notes": "",
-        "mapsQuery": "cafe Tai Kwun",
-        "optional": false,
-        "meal": {
-          "area": "central"
-        }
-      },
-      {
-        "time": "15:45",
+        "time": "13:45",
         "title": "Boba",
-        "transit": "Walk down to Wellington and Stanley Streets, about 5 minutes.",
+        "transit": "Walk down from Tai Kwun to Wellington and Stanley Streets, about 5 minutes.",
         "transitMode": "walk",
         "notes": "",
         "mapsQuery": "Lam Heung Ling Lemon Tea 42-44 Stanley Street Central",
@@ -287,27 +275,27 @@ export const days: Day[] = [
         ]
       },
       {
-        "time": "16:30",
+        "time": "14:30",
         "title": "Peak Tram up",
         "transit": "Walk downhill about 15 minutes to the lower terminus on Garden Road.",
         "transitMode": "walk",
         "notes": "Weekend lines can be long, so book tickets ahead.",
         "mapsQuery": "Peak Tram Garden Road",
         "optional": false,
-        "forStop": "17:30"
+        "forStop": "15:15"
       },
       {
-        "time": "17:30",
+        "time": "15:15",
         "title": "Sky Terrace 428",
         "kind": "activity",
         "transit": "Lift access, mostly flat.",
         "transitMode": "walk",
-        "notes": "Sunset is around 6pm. Stay for the city lights.",
+        "notes": "Daytime views over the harbour. You'll watch the sunset (about 5:56 pm) and the city lights from the buffet.",
         "mapsQuery": "Sky Terrace 428",
         "optional": false
       },
       {
-        "time": "19:00",
+        "time": "16:30",
         "title": "To Wan Chai",
         "transit": "Peak Tram down, then walk to Admiralty MTR. Island line → Wan Chai, Exit A3. Allow time for the tram queue.",
         "transitMode": "mtr",
@@ -315,7 +303,7 @@ export const days: Day[] = [
         "mapsQuery": "Hopewell Centre Wan Chai",
         "optional": false,
         "taxiBackup": "Tired after the Peak? Take a taxi to Hopewell Centre. Check current fares and traffic.",
-        "forStop": "17:30",
+        "forStop": "15:15",
         "ifSkipped": {
           "transit": "MTR Island line from Central to Wan Chai, Exit A3, then a short walk. A taxi takes about 10 minutes.",
           "transitMode": "mtr",
@@ -324,11 +312,11 @@ export const days: Day[] = [
         }
       },
       {
-        "time": "19:30",
+        "time": "17:30",
         "title": "The Grand Buffet",
         "transit": "62nd floor of Hopewell Centre, by lift.",
         "transitMode": "walk",
-        "notes": "Revolving restaurant. Ask for a window table.",
+        "notes": "Book the 5:30 pm session (5:30 to 9 pm). Revolving restaurant, so ask for a window table: daylight when you sit down, the sunset at about 5:56 pm, then the city lights.",
         "mapsQuery": "The Grand Buffet Hopewell Centre",
         "optional": false
       }
@@ -336,17 +324,17 @@ export const days: Day[] = [
     "bookings": [
       {
         "id": "gb",
-        "label": "The Grand Buffet dinner, window table"
+        "label": "The Grand Buffet dinner, 5:30 pm session, window table"
       },
       {
         "id": "peak",
         "label": "Peak Tram tickets",
-        "forStop": "17:30"
+        "forStop": "15:15"
       },
       {
         "id": "sky428",
         "label": "Sky Terrace 428 tickets",
-        "forStop": "17:30",
+        "forStop": "15:15",
         "onlyIfPlanned": true
       }
     ]

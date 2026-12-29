@@ -23,7 +23,7 @@ export const stopIdeas: Record<string, Idea[]> = {
   'jan-8/20:00': [starFerry, harbourCity],
   'jan-8/20:30': [ladies, starFerry],
   'jan-9/12:30': [pmq, manMo],
-  'jan-9/17:30': [lionsPavilion, peakGalleria],
+  'jan-9/15:15': [lionsPavilion, peakGalleria],
   'jan-13/16:00': [repulseBay],
 };
 

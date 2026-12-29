@@ -14,16 +14,16 @@ describe('tied stops follow their activity', () => {
     expect(r.tiedNotes).toEqual({});
   });
   it('drops the Peak Tram and reroutes to Wan Chai when Sky Terrace is rest', () => {
-    const r = resolveTied(day('jan-9'), pick({ 'jan-9/17:30': 'rest' }));
-    expect(r.dropped).toEqual(['jan-9/16:30']);
+    const r = resolveTied(day('jan-9'), pick({ 'jan-9/15:15': 'rest' }));
+    expect(r.dropped).toEqual(['jan-9/14:30']);
     expect(titles(r)).not.toContain('Peak Tram up');
-    expect(r.stops.find(s => s?.time === '19:00')?.transit).toContain('Central to Wan Chai');
+    expect(r.stops.find(s => s?.time === '16:30')?.transit).toContain('Central to Wan Chai');
     expect(r.bookings.map(b => b.id)).toEqual(['gb']);
-    expect(r.tiedNotes['17:30']).toContain('Peak Tram up is off the plan');
-    expect(r.stops.findIndex(s => s?.time === '19:30')).toBe(day('jan-9').stops.findIndex(s => s.time === '19:30'));
+    expect(r.tiedNotes['15:15']).toContain('Peak Tram up is off the plan');
+    expect(r.stops.findIndex(s => s?.time === '17:30')).toBe(day('jan-9').stops.findIndex(s => s.time === '17:30'));
   });
   it('keeps the tram for ideas at the Peak, but not the Sky Terrace ticket', () => {
-    const r = resolveTied(day('jan-9'), pick({ 'jan-9/17:30': 'idea:lionspavilion' }));
+    const r = resolveTied(day('jan-9'), pick({ 'jan-9/15:15': 'idea:lionspavilion' }));
     expect(r.dropped).toEqual([]);
     expect(r.bookings.map(b => b.id)).toEqual(['gb', 'peak']);
   });

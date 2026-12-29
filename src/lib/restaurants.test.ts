@@ -21,7 +21,7 @@ describe('restaurant catalog and meal plans', () => {
   });
   it('has all nine days and the exact meal presets', () => {
     expect(days).toHaveLength(9);
-    expect(days.flatMap(d => d.stops.filter(s => s.meal)).length).toBe(12);
+    expect(days.flatMap(d => d.stops.filter(s => s.meal)).length).toBe(11);
     const presets = days.flatMap(d => d.stops.flatMap(s => s.meal?.presetId ?? []));
     expect(presets).toEqual(['maxims']);
     expect(presets.every(id => restaurants.some(r => r.id === id))).toBe(true);
