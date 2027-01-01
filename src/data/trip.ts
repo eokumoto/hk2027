@@ -9,6 +9,8 @@ export interface Stop {
   title: string; transit: string; transitMode: TransitMode; taxiBackup?: string;
   /** Printed itinerary: leave a blank line after the title to write the place in. */
   printBlank?: boolean;
+  /** Printed itinerary: print as "title - place" instead of the stop title. */
+  printAs?: { title: string; place: string };
   notes: string; mapsQuery: string; optional: boolean;
   meal?: { area: AreaId; presetId?: string };
   placeId?: string; // a set place from the restaurant list, like a boba stop, shown with its reviews
@@ -316,6 +318,7 @@ export const days: Day[] = [
       {
         "time": "17:30",
         "title": "The Grand Buffet",
+        "printAs": { "title": "Dinner", "place": "The Grand Buffet" },
         "transit": "62nd floor of Hopewell Centre, by lift.",
         "transitMode": "walk",
         "notes": "Book the 5:30 pm session (5:30 to 9 pm). Revolving restaurant, so ask for a window table: daylight when you sit down, the sunset at about 5:56 pm, then the city lights.",

@@ -20,6 +20,7 @@ export function printRow(dayId: string, stop: Stop, choices: Record<string, stri
     if (choice === 'rest') return { time, local, title: 'Rest' };
     if (choice.startsWith('idea:')) return { time, local, title: ideaById(choice.slice(5))?.title ?? stop.title };
   }
+  if (stop.printAs) return { time, local, ...stop.printAs };
   if (stop.meal || stop.placeId) return { time, local, title: stop.title, place: pickedRestaurant(stop, choices[key])?.name ?? '' };
   return { time, local, title: stop.title, place: stop.printBlank ? '' : undefined };
 }

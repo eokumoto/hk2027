@@ -17,6 +17,10 @@ describe('printed itinerary', () => {
     expect(jan8.rows.find(r => r.title === 'Breakfast')?.place).toBe(out.find(d => d.id === 'jan-9')!.rows.find(r => r.title === 'Brunch')?.place);
     expect(jan8.rows.find(r => r.title === 'Boba')?.place).toBeTruthy();
   });
+  it('prints the Grand Buffet as a dinner with its place', () => {
+    const jan9 = printDays({}, planned).find(d => d.id === 'jan-9')!;
+    expect(jan9.rows.find(r => r.time === '5:30 pm')).toMatchObject({ title: 'Dinner', place: 'The Grand Buffet' });
+  });
   it('follows rest and tied stops', () => {
     const rest = (key: string) => key === 'jan-9/15:15' ? 'rest' : 'planned';
     const jan9 = printDays({}, rest).find(d => d.id === 'jan-9')!;
