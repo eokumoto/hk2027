@@ -3,7 +3,7 @@ import { formatTemp, loadTemps } from './lib/weather';
 import type { DayTemp } from './lib/weather';
 import Weather from './Weather';
 import { useEffect, useRef, useState } from 'react';
-import { ArrowDown, ArrowRight, ListOrdered, LocateFixed, Search, ArrowUpRight, Check, CheckCheck, Clock3, CloudSun, Heart, Moon, Navigation, Plane, Shirt, Shuffle, Smartphone, Sparkles, Sun, TrainFront, Bus, Car, Footprints, Info, Ship, Users, Utensils, CupSoda } from 'lucide-react';
+import { ArrowDown, ArrowRight, ListOrdered, Printer, LocateFixed, Search, ArrowUpRight, Check, CheckCheck, Clock3, CloudSun, Heart, Moon, Navigation, Plane, Shirt, Shuffle, Smartphone, Sparkles, Sun, TrainFront, Bus, Car, Footprints, Info, Ship, Users, Utensils, CupSoda } from 'lucide-react';
 import type { Stop } from './data/trip';
 import type { Restaurant } from './data/restaurants';
 import RestaurantPicker from './RestaurantPicker';
@@ -12,6 +12,8 @@ import PlaceSheet from './PlaceSheet';
 import FlightSheet from './FlightSheet';
 import SummarySheet from './SummarySheet';
 import SearchSheet from './SearchSheet';
+import PrintItinerary from './PrintItinerary';
+import { printDays } from './lib/print';
 import type { SearchHit } from './lib/search';
 import type { SummaryRow } from './SummarySheet';
 import type { Place } from './PlaceSheet';
@@ -194,7 +196,7 @@ export default function App() {
   return <>
     <a className="skip-content" href="#day-content">Skip to itinerary</a>
     <header className="hero"><div className="shell">
-      <div className="topbar"><a className="wordmark" href={`#${tripDates()[0].id}`}><span className="brand-mark">港</span> ITINERARY</a><button type="button" className="search-bar" onClick={() => setSearchOpen(true)}><Search size={17} aria-hidden="true" /><span>Search the trip</span></button><button className="theme-button" type="button" aria-label={dark ? 'Use light mode' : 'Use dark mode'} onClick={() => setTheme(dark ? 'light' : 'dark')}>{dark ? <Sun size={19} /> : <Moon size={19} />}</button></div>
+      <div className="topbar"><a className="wordmark" href={`#${tripDates()[0].id}`}><span className="brand-mark">港</span> ITINERARY</a><button type="button" className="search-bar" onClick={() => setSearchOpen(true)}><Search size={17} aria-hidden="true" /><span>Search the trip</span></button><button className="theme-button" type="button" aria-label="Print itinerary" title="Print itinerary" onClick={() => window.print()}><Printer size={19} /></button><button className="theme-button" type="button" aria-label={dark ? 'Use light mode' : 'Use dark mode'} onClick={() => setTheme(dark ? 'light' : 'dark')}>{dark ? <Sun size={19} /> : <Moon size={19} />}</button></div>
       <div className="hero-main"><div className="hero-copy"><div className="eyebrow"><span className="tiny-line" /> JANUARY 7—15, 2027</div><h1>{trip.title}</h1><div className="traveler-pill"><Users size={15} /><span>{trip.travelers}</span><span className="pill-dot">·</span><span>9 days</span></div></div><div className="hero-art"><Skyline /></div></div>
       <div className="hero-bottom"><span><span className="live-dot" />{clock} in Hong Kong</span></div>
     </div></header>
@@ -223,6 +225,7 @@ export default function App() {
     {searchOpen && <SearchSheet choices={choices} hidden={tiedDropped} onJump={openHit} onClose={() => setSearchOpen(false)} />}
     {infoPlace && <PlaceSheet place={infoPlace} onClose={() => setInfoPlace(null)} />}
     {flightStop?.flightBooking && <FlightSheet key={flightStop.flightBooking} title={flightStop.title} value={choices[`flightinfo:${flightStop.flightBooking}`] ?? ''} failed={choiceFailed} onSave={text => setChoices(prev => ({ ...prev, [`flightinfo:${flightStop.flightBooking}`]: text }))} onClose={() => setFlightStop(null)} />}
+    <PrintItinerary days={printDays(choices, choiceOf)} />
     <footer className="site-footer shell"><span className="footer-brand">香港 <Heart size={13} /> {trip.travelers}</span><span>HONG KONG · 2027</span></footer>
   </>;
 }

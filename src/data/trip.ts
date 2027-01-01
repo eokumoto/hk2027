@@ -7,6 +7,8 @@ export interface Stop {
   time: string; // 24-hour Hong Kong local time. 24:30 = 00:30 the following day.
   localTime?: string; localZone?: string; // shown instead of time for stops outside Hong Kong, e.g. 16:55 + "Japan time"
   title: string; transit: string; transitMode: TransitMode; taxiBackup?: string;
+  /** Printed itinerary: leave a blank line after the title to write the place in. */
+  printBlank?: boolean;
   notes: string; mapsQuery: string; optional: boolean;
   meal?: { area: AreaId; presetId?: string };
   placeId?: string; // a set place from the restaurant list, like a boba stop, shown with its reviews
@@ -380,6 +382,7 @@ export const days: Day[] = [
       {
         "time": "13:00",
         "title": "Lunch",
+        "printBlank": true,
         "transit": "Walk from the old town.",
         "transitMode": "walk",
         "notes": "Try minchi, a Macanese minced meat and potato dish. Time Out suggests La Famiglia or Riquexó; check where they are on Maps.",
@@ -422,6 +425,7 @@ export const days: Day[] = [
       {
         "time": "19:00",
         "title": "Dinner in Cotai",
+        "printBlank": true,
         "transit": "Eat inside the resorts.",
         "transitMode": "walk",
         "notes": "The resorts have restaurants at every price.",
@@ -743,6 +747,7 @@ export const days: Day[] = [
       {
         "time": "09:30",
         "title": "Breakfast",
+        "printBlank": true,
         "transit": "Walk to the mapped location in this area; check the route before setting off.",
         "transitMode": "walk",
         "notes": "Finish packing after, then check out and ask the front desk to hold your bags while you're at lunch.",
@@ -752,6 +757,7 @@ export const days: Day[] = [
       {
         "time": "12:00",
         "title": "Dim sum lunch with relatives",
+        "printBlank": true,
         "transit": "Walk from the YMCA, about 5 to 10 minutes.",
         "transitMode": "walk",
         "notes": "A dim sum place in Kowloon near the hotel. The relatives know which one, and the time isn't set yet, so noon is a placeholder.",
