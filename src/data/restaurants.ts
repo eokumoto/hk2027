@@ -1,4 +1,4 @@
-export type AreaId = 'tst' | 'wk' | 'central' | 'wanchai' | 'dh' | 'ssp' | 'disney' | 'ocean' | 'airport';
+export type AreaId = 'tst' | 'wk' | 'central' | 'wanchai' | 'dh' | 'ssp' | 'disney' | 'ocean' | 'airport' | 'macau';
 export interface Restaurant {
   id: string; name: string; area: AreaId; cuisine: string; type: string;
   price: '$' | '$$' | '$$$' | '$$$$'; note: string; mapsQuery: string;
@@ -8,12 +8,12 @@ export interface Restaurant {
 export const areaNames: Record<AreaId, string> = {
   tst: 'Tsim Sha Tsui', wk: 'West Kowloon / Elements', central: 'Central & Sheung Wan',
   wanchai: 'Wan Chai', dh: 'Diamond Hill', ssp: 'Sham Shui Po / Mong Kok',
-  disney: 'Disneyland', ocean: 'Ocean Park', airport: 'Airport / SkyCity',
+  disney: 'Disneyland', ocean: 'Ocean Park', airport: 'Airport / SkyCity', macau: 'Macau',
 };
 export const nearbyAreas: Record<AreaId, AreaId[]> = {
   tst: ['tst', 'wk'], wk: ['wk', 'tst'], central: ['central', 'wanchai'],
   wanchai: ['wanchai', 'central'], dh: ['dh'], ssp: ['ssp', 'tst'],
-  disney: ['disney'], ocean: ['ocean'], airport: ['airport'],
+  disney: ['disney'], ocean: ['ocean'], airport: ['airport'], macau: ['macau'],
 };
 export const restaurantHoursNote = 'Check hours on Maps before you go.';
 // Notes and price levels are editable planning suggestions, not live venue information.
@@ -622,5 +622,29 @@ export const restaurants: Restaurant[] = [
     "mapsQuery": "HEYTEA 28-34 Soy Street Mong Kok",
     "kind": "boba",
     "order": "Grape Boom or Coconut Mango Boom"
+  },
+  {
+    "id": "heyteagalaxy",
+    "name": "HEYTEA Galaxy Macau",
+    "area": "macau",
+    "cuisine": "Boba",
+    "type": "Fruit tea",
+    "price": "$",
+    "note": "In the Promenade East food court at Galaxy Macau, where the free Diamond Show is. Open 11 am to 10 pm.",
+    "mapsQuery": "HEYTEA Galaxy Macau Promenade East",
+    "kind": "boba",
+    "order": "Grape Boom, or whatever fresh fruit tea is in season"
+  },
+  {
+    "id": "heyteavenetian",
+    "name": "HEYTEA The Venetian",
+    "area": "macau",
+    "cuisine": "Boba",
+    "type": "Fruit tea",
+    "price": "$",
+    "note": "Level 3 of The Venetian Macao, shop 809. Open 10 am to 10 pm.",
+    "mapsQuery": "HEYTEA The Venetian Macao Shop 809",
+    "kind": "boba",
+    "order": "Grape Boom, or whatever fresh fruit tea is in season"
   }
 ];

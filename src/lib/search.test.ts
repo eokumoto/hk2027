@@ -6,7 +6,7 @@ describe('trip search', () => {
     const hits = searchTrip('grand buffet');
     expect(hits).toHaveLength(1);
     expect(hits[0]).toMatchObject({ dayId: 'jan-9', reasons: [] });
-    expect(hits[0].stop.time).toBe('19:30');
+    expect(hits[0].stop.time).toBe('17:30');
   });
   it('ignores case, accents and curly quotes', () => {
     expect(searchTrip('MAXIMS').some(h => h.dayId === 'jan-9' && h.stop.time === '10:30')).toBe(true);

@@ -169,7 +169,7 @@ export const days: Day[] = [
       },
       {
         "time": "17:30",
-        "title": "Stroll the waterfront at sunset",
+        "title": "Tsim Sha Tsui waterfront",
         "kind": "activity",
         "transit": "About 5 minutes flat walk from the YMCA.",
         "transitMode": "walk",
@@ -261,21 +261,9 @@ export const days: Day[] = [
         "optional": false
       },
       {
-        "time": "14:30",
-        "title": "Cafe break",
-        "transit": "Walk to the mapped location in this area; check the route before setting off.",
-        "transitMode": "walk",
-        "notes": "",
-        "mapsQuery": "cafe Tai Kwun",
-        "optional": false,
-        "meal": {
-          "area": "central"
-        }
-      },
-      {
-        "time": "15:45",
+        "time": "13:45",
         "title": "Boba",
-        "transit": "Walk down to Wellington and Stanley Streets, about 5 minutes.",
+        "transit": "Walk down from Tai Kwun to Wellington and Stanley Streets, about 5 minutes.",
         "transitMode": "walk",
         "notes": "",
         "mapsQuery": "Lam Heung Ling Lemon Tea 42-44 Stanley Street Central",
@@ -287,27 +275,27 @@ export const days: Day[] = [
         ]
       },
       {
-        "time": "16:30",
+        "time": "14:30",
         "title": "Peak Tram up",
         "transit": "Walk downhill about 15 minutes to the lower terminus on Garden Road.",
         "transitMode": "walk",
         "notes": "Weekend lines can be long, so book tickets ahead.",
         "mapsQuery": "Peak Tram Garden Road",
         "optional": false,
-        "forStop": "17:30"
+        "forStop": "15:15"
       },
       {
-        "time": "17:30",
-        "title": "Sky Terrace 428 at sunset",
+        "time": "15:15",
+        "title": "Sky Terrace 428",
         "kind": "activity",
         "transit": "Lift access, mostly flat.",
         "transitMode": "walk",
-        "notes": "Sunset is around 6pm. Stay for the city lights.",
+        "notes": "Daytime views over the harbour. You'll watch the sunset (about 5:56 pm) and the city lights from the buffet.",
         "mapsQuery": "Sky Terrace 428",
         "optional": false
       },
       {
-        "time": "19:00",
+        "time": "16:30",
         "title": "To Wan Chai",
         "transit": "Peak Tram down, then walk to Admiralty MTR. Island line → Wan Chai, Exit A3. Allow time for the tram queue.",
         "transitMode": "mtr",
@@ -315,7 +303,7 @@ export const days: Day[] = [
         "mapsQuery": "Hopewell Centre Wan Chai",
         "optional": false,
         "taxiBackup": "Tired after the Peak? Take a taxi to Hopewell Centre. Check current fares and traffic.",
-        "forStop": "17:30",
+        "forStop": "15:15",
         "ifSkipped": {
           "transit": "MTR Island line from Central to Wan Chai, Exit A3, then a short walk. A taxi takes about 10 minutes.",
           "transitMode": "mtr",
@@ -324,11 +312,11 @@ export const days: Day[] = [
         }
       },
       {
-        "time": "19:30",
+        "time": "17:30",
         "title": "The Grand Buffet",
         "transit": "62nd floor of Hopewell Centre, by lift.",
         "transitMode": "walk",
-        "notes": "Revolving restaurant. Ask for a window table.",
+        "notes": "Book the 5:30 pm session (5:30 to 9 pm). Revolving restaurant, so ask for a window table: daylight when you sit down, the sunset at about 5:56 pm, then the city lights.",
         "mapsQuery": "The Grand Buffet Hopewell Centre",
         "optional": false
       }
@@ -336,17 +324,17 @@ export const days: Day[] = [
     "bookings": [
       {
         "id": "gb",
-        "label": "The Grand Buffet dinner, window table"
+        "label": "The Grand Buffet dinner, 5:30 pm session, window table"
       },
       {
         "id": "peak",
         "label": "Peak Tram tickets",
-        "forStop": "17:30"
+        "forStop": "15:15"
       },
       {
         "id": "sky428",
         "label": "Sky Terrace 428 tickets",
-        "forStop": "17:30",
+        "forStop": "15:15",
         "onlyIfPlanned": true
       }
     ]
@@ -354,138 +342,12 @@ export const days: Day[] = [
   {
     "id": "jan-10",
     "date": "2027-01-10",
-    "title": "Garden morning, then Stanley",
-    "whatToWear": "Comfy shoes and a light jacket for the seaside",
+    "title": "Macau day trip",
+    "whatToWear": "Comfy walking shoes and layers. The old town has some steps",
     "weatherNote": "January is usually cool and mild. Bring layers; check the local forecast before heading out.",
     "stops": [
       {
-        "time": "09:00",
-        "title": "Breakfast",
-        "transit": "Walk from the hotel; most Tsim Sha Tsui picks are a few minutes away.",
-        "transitMode": "walk",
-        "notes": "",
-        "mapsQuery": "breakfast Tsim Sha Tsui",
-        "optional": false,
-        "meal": {
-          "area": "tst"
-        }
-      },
-      {
-        "time": "10:00",
-        "title": "Chi Lin Nunnery and Nan Lian Garden",
-        "kind": "activity",
-        "transit": "MTR Tuen Ma line from East Tsim Sha Tsui to Diamond Hill (about 15 min), exit C2.",
-        "transitMode": "mtr",
-        "notes": "Free. Flat paths and benches.",
-        "mapsQuery": "Chi Lin Nunnery",
-        "optional": false
-      },
-      {
-        "time": "12:00",
-        "title": "Lunch",
-        "transit": "Walk out of Nan Lian Garden to Plaza Hollywood, above Diamond Hill MTR, about 10 minutes.",
-        "transitMode": "walk",
-        "notes": "",
-        "mapsQuery": "Plaza Hollywood Diamond Hill",
-        "optional": false,
-        "meal": {
-          "area": "dh",
-          "presetId": "xiamianguan"
-        }
-      },
-      {
-        "time": "13:30",
-        "title": "To Stanley",
-        "transit": "MTR to Central, then bus 6, 6X or 260 from Exchange Square. About 1 hour 15 minutes total.",
-        "transitMode": "mtr",
-        "notes": "Sit upstairs on the bus for coastal views.",
-        "mapsQuery": "Exchange Square Bus Terminus",
-        "optional": false,
-        "forStop": "14:15",
-        "ifSkipped": {
-          "title": "Back to the hotel",
-          "transit": "MTR Tuen Ma line from Diamond Hill to East Tsim Sha Tsui, about 15 minutes.",
-          "transitMode": "mtr",
-          "notes": "",
-          "mapsQuery": "East Tsim Sha Tsui Station"
-        },
-        "ifIdea": {
-          "repulsebay": {
-            "title": "To Repulse Bay",
-            "transit": "MTR to Central, then bus 6X or 260 from Exchange Square to Repulse Bay. About 1 hour total."
-          }
-        }
-      },
-      {
-        "time": "14:15",
-        "title": "Stanley Market and the waterfront",
-        "kind": "activity",
-        "transit": "Walk to the mapped location in this area; check the route before setting off.",
-        "transitMode": "walk",
-        "notes": "Flat, with cafés to rest in. Many stalls close around 6pm.",
-        "mapsQuery": "Stanley Market",
-        "optional": false
-      },
-      {
-        "time": "17:00",
-        "title": "Bus 973 back to Tsim Sha Tsui",
-        "transit": "Bus 973 runs straight from Stanley to Tsim Sha Tsui.",
-        "transitMode": "bus",
-        "notes": "",
-        "mapsQuery": "Stanley Village Bus Terminus",
-        "optional": false,
-        "forStop": "14:15",
-        "ifIdea": {
-          "repulsebay": {
-            "title": "Back to Tsim Sha Tsui",
-            "transit": "Bus back to Central from the Repulse Bay stop, then MTR Tsuen Wan line to Tsim Sha Tsui. Check the route on Maps.",
-            "mapsQuery": "Repulse Bay Beach Bus Stop"
-          }
-        }
-      },
-      {
-        "time": "18:30",
-        "title": "Boba",
-        "transit": "Walk from Tsim Sha Tsui MTR or the hotel, a few minutes.",
-        "transitMode": "walk",
-        "notes": "",
-        "mapsQuery": "The Alley Alpha House Nathan Road Tsim Sha Tsui",
-        "optional": false,
-        "placeId": "thealleytst",
-        "bobaOptions": [
-          "theonetst",
-          "heyteak11"
-        ]
-      },
-      {
-        "time": "19:30",
-        "title": "Dinner",
-        "transit": "Walk to the mapped location in this area; check the route before setting off.",
-        "transitMode": "walk",
-        "notes": "",
-        "mapsQuery": "restaurants Tsim Sha Tsui",
-        "optional": false,
-        "meal": {
-          "area": "tst"
-        }
-      }
-    ],
-    "bookings": [
-      {
-        "id": "wts",
-        "label": "Optional: Wong Tai Sin Temple is one stop from Chi Lin (some steps, busy on Sundays)"
-      }
-    ]
-  },
-  {
-    "id": "jan-11",
-    "date": "2027-01-11",
-    "title": "Hong Kong Disneyland",
-    "whatToWear": "Your comfiest shoes and layers. Bring a small backpack",
-    "weatherNote": "January is usually cool and mild. Bring layers; check the local forecast before heading out.",
-    "stops": [
-      {
-        "time": "08:45",
+        "time": "08:30",
         "title": "Breakfast",
         "transit": "Walk from the hotel; most Tsim Sha Tsui picks are a few minutes away.",
         "transitMode": "walk",
@@ -498,85 +360,128 @@ export const days: Day[] = [
       },
       {
         "time": "09:30",
-        "title": "MTR to Disneyland",
-        "transit": "Tsuen Wan line to Lai King, Tung Chung line to Sunny Bay, then the Disneyland Resort line. About 45 minutes.",
-        "transitMode": "mtr",
-        "notes": "",
-        "mapsQuery": "Hong Kong Disneyland",
+        "title": "Ferry to Macau",
+        "transit": "MTR Tsuen Wan line to Central, then Island line one stop to Sheung Wan, exit D to the Macau Ferry Terminal at Shun Tak Centre. The TurboJET ferry takes about 55 minutes.",
+        "transitMode": "ferry",
+        "notes": "Bring both passports for the border.",
+        "mapsQuery": "Hong Kong Macau Ferry Terminal Shun Tak Centre",
         "optional": false
       },
       {
-        "time": "10:30",
-        "title": "The park, at an easy pace",
-        "kind": "activity",
-        "transit": "Walk to the mapped location in this area; check the route before setting off.",
-        "transitMode": "walk",
-        "notes": "Shows give you a sit-down break. Use the app for wait times.",
-        "mapsQuery": "Hong Kong Disneyland",
-        "optional": false
+        "time": "11:00",
+        "title": "Senado Square and the Ruins of St Paul's",
+        "transit": "Taxi from the Outer Harbour Ferry Terminal, about 10 minutes.",
+        "transitMode": "taxi",
+        "notes": "Walk up from the square to the Ruins of St Paul's. The pastel houses of Travessa da Paixão are right beside it. Flat to the square, then some steps up to the ruins.",
+        "mapsQuery": "Senado Square Macau",
+        "optional": false,
+        "kind": "activity"
       },
       {
         "time": "13:00",
-        "title": "Lunch in the park",
-        "transit": "Eat inside the park, wherever is closest.",
+        "title": "Lunch",
+        "transit": "Walk from the old town.",
         "transitMode": "walk",
-        "notes": "Any of the park's restaurants works. The park app lists menus and opening times.",
-        "mapsQuery": "Hong Kong Disneyland",
+        "notes": "Try minchi, a Macanese minced meat and potato dish. Time Out suggests La Famiglia or Riquexó; check where they are on Maps.",
+        "mapsQuery": "Macanese restaurant near Senado Square Macau",
         "optional": false
       },
       {
-        "time": "15:00",
-        "title": "A few more rides and shows",
-        "kind": "activity",
-        "transit": "Walk to the mapped location in this area; check the route before setting off.",
-        "transitMode": "walk",
-        "notes": "The “Friendtastic!” parade starts at 3:30 pm. Sit down at a show whenever Mom needs a break.",
-        "mapsQuery": "Hong Kong Disneyland",
-        "optional": false
+        "time": "14:30",
+        "title": "Taipa Village",
+        "transit": "Taxi across the bridge to Taipa, about 20 minutes.",
+        "transitMode": "taxi",
+        "notes": "Snack along Rua do Cunha. Tai Lei Loi Kei is known for its pork chop bun.",
+        "mapsQuery": "Rua do Cunha Taipa Macau",
+        "optional": false,
+        "kind": "activity"
       },
       {
-        "time": "18:00",
-        "title": "Dinner in the park",
-        "transit": "Eat inside the park, wherever is closest.",
+        "time": "16:00",
+        "title": "Boba",
+        "transit": "Short taxi to Galaxy Macau in Cotai, about 5 minutes.",
+        "transitMode": "taxi",
+        "notes": "",
+        "mapsQuery": "HEYTEA Galaxy Macau",
+        "optional": false,
+        "placeId": "heyteagalaxy",
+        "bobaOptions": [
+          "heyteavenetian"
+        ]
+      },
+      {
+        "time": "16:30",
+        "title": "Casinos in Cotai",
+        "transit": "Galaxy Macau, The Venetian and The Londoner are close together in Cotai.",
         "transitMode": "walk",
-        "notes": "Any of the park's restaurants works. The park app lists menus and opening times.",
-        "mapsQuery": "Hong Kong Disneyland",
+        "notes": "Casinos only let in people 21 and over and can check ID, so keep your passports on you. Galaxy's free Diamond Show runs in the lobby every 30 minutes. The House of Dancing Water show is at City of Dreams nearby; check its show times.",
+        "mapsQuery": "Galaxy Macau",
+        "optional": false,
+        "kind": "activity"
+      },
+      {
+        "time": "19:00",
+        "title": "Dinner in Cotai",
+        "transit": "Eat inside the resorts.",
+        "transitMode": "walk",
+        "notes": "The resorts have restaurants at every price.",
+        "mapsQuery": "restaurants Cotai Macau",
         "optional": false
       },
       {
         "time": "20:30",
-        "title": "“Momentous” night show",
-        "kind": "activity",
-        "transit": "Walk to the castle. Find a spot by about 8 pm.",
+        "title": "Ferry back to Hong Kong",
+        "transit": "TurboJET from Taipa Ferry Terminal or the Outer Harbour to Sheung Wan, about 1 hour, then MTR to Tsim Sha Tsui.",
+        "transitMode": "ferry",
+        "notes": "Check the last sailing before you go.",
+        "mapsQuery": "Taipa Ferry Terminal Macau",
+        "optional": false
+      }
+    ],
+    "bookings": [
+      {
+        "id": "turbojet",
+        "label": "TurboJET ferry tickets to Macau and back (weekend sailings fill up)"
+      },
+      {
+        "id": "passports",
+        "label": "Bring both passports for Macau"
+      }
+    ]
+  },
+  {
+    "id": "jan-11",
+    "date": "2027-01-11",
+    "title": "Hong Kong Disneyland",
+    "whatToWear": "Your comfiest shoes and layers. Bring a small backpack",
+    "weatherNote": "January is usually cool and mild. Bring layers; check the local forecast before heading out.",
+    "stops": [
+      {
+        "time": "09:30",
+        "title": "Train to Disneyland",
+        "transit": "Tsuen Wan line to Lai King, Tung Chung line to Sunny Bay, then the Disneyland Resort line. About 45 minutes.",
+        "transitMode": "mtr",
+        "notes": "",
+        "mapsQuery": "Disneyland Resort Station",
+        "optional": false
+      },
+      {
+        "time": "10:30",
+        "title": "Disneyland",
+        "transit": "Walk from Disneyland Resort station.",
         "transitMode": "walk",
-        "notes": "About 20 minutes at the castle. The park's calendar lists it at 8:30 pm on Jan 11, the same time the park closes.",
-        "mapsQuery": "Castle of Magical Dreams Hong Kong Disneyland",
+        "notes": "Eat in the park whenever you're hungry. The app has wait times, menus and show times. The “Momentous” night show is at 8:30 pm at the castle.",
+        "mapsQuery": "Hong Kong Disneyland",
         "optional": false
       },
       {
         "time": "21:00",
-        "title": "MTR back the same way",
+        "title": "Train back to the hotel",
         "transit": "Disneyland Resort line → Sunny Bay, Tung Chung line → Lai King, Tsuen Wan line → Tsim Sha Tsui.",
         "transitMode": "mtr",
-        "notes": "Trains are busy right after the show, so there's no rush.",
+        "notes": "",
         "mapsQuery": "The Salisbury YMCA of Hong Kong",
         "optional": false
-      },
-      {
-        "time": "21:40",
-        "title": "Boba",
-        "transit": "Get off the Tsuen Wan line at Mong Kok on the way home, then walk about 5 minutes.",
-        "transitMode": "walk",
-        "notes": "",
-        "mapsQuery": "HEYTEA 28-34 Soy Street Mong Kok",
-        "optional": true,
-        "placeId": "heyteamongkok",
-        "bobaOptions": [
-          "silkmongkok",
-          "lmmmongkok",
-          "lamheunglingmongkok",
-          "koitheemongkok"
-        ]
       }
     ],
     "bookings": [
@@ -620,11 +525,11 @@ export const days: Day[] = [
       },
       {
         "time": "10:30",
-        "title": "Pandas and the Grand Aquarium",
+        "title": "Ocean Park Waterfront",
         "kind": "activity",
         "transit": "The Waterfront zone, mostly flat.",
         "transitMode": "walk",
-        "notes": "",
+        "notes": "Pandas and the Grand Aquarium, mostly flat.",
         "mapsQuery": "Ocean Park Hong Kong",
         "optional": false
       },
@@ -693,8 +598,8 @@ export const days: Day[] = [
   {
     "id": "jan-13",
     "date": "2027-01-13",
-    "title": "Photoshoot and a slow afternoon",
-    "whatToWear": "A button-up or zip-up top so you keep your hair and makeup",
+    "title": "Photoshoot and Stanley Market",
+    "whatToWear": "A button-up or zip-up top so you keep your hair and makeup, and comfy shoes for Stanley",
     "weatherNote": "January is usually cool and mild. Bring layers; check the local forecast before heading out.",
     "stops": [
       {
@@ -741,49 +646,74 @@ export const days: Day[] = [
         }
       },
       {
-        "time": "15:00",
-        "title": "Western Market and Sheung Wan",
-        "kind": "activity",
-        "transit": "Short, flat walk from lunch to Western Market near Sheung Wan MTR.",
+        "time": "14:45",
+        "title": "Boba",
+        "transit": "Walk toward Central, about 10 minutes.",
         "transitMode": "walk",
-        "notes": "Restored market hall with fabric and craft shops, next to the dried seafood streets.",
-        "mapsQuery": "Western Market Sheung Wan",
-        "optional": false
+        "notes": "",
+        "mapsQuery": "The One Lemon Tea 28 Pottinger Street Central",
+        "optional": false,
+        "placeId": "theonecentral",
+        "bobaOptions": [
+          "lamheunglingcentral",
+          "heyteacentral"
+        ]
       },
       {
-        "time": "17:00",
-        "title": "Sham Shui Po snacks",
-        "kind": "activity",
-        "transit": "MTR Tsuen Wan line to Sham Shui Po (about 10 min), or Mong Kok for the market.",
-        "transitMode": "mtr",
-        "notes": "Both are crowded. Pick one, or skip both.",
-        "mapsQuery": "Sham Shui Po",
-        "optional": true,
-        "meal": {
-          "area": "ssp"
+        "time": "15:15",
+        "title": "To Stanley",
+        "transit": "Bus 6, 6X or 260 from Exchange Square in Central, about 45 minutes.",
+        "transitMode": "bus",
+        "notes": "Sit upstairs for the coastal views.",
+        "mapsQuery": "Exchange Square Bus Terminus",
+        "optional": false,
+        "forStop": "16:00",
+        "ifSkipped": {
+          "title": "Back to the hotel",
+          "transit": "MTR Tsuen Wan line from Central to Tsim Sha Tsui.",
+          "transitMode": "mtr",
+          "notes": "",
+          "mapsQuery": "Tsim Sha Tsui Station"
+        },
+        "ifIdea": {
+          "repulsebay": {
+            "title": "To Repulse Bay",
+            "transit": "Bus 6X or 260 from Exchange Square to Repulse Bay, about 30 minutes."
+          }
         }
       },
       {
-        "time": "18:15",
-        "title": "Boba",
-        "transit": "Short MTR ride or walk to Dundas Street in Mong Kok.",
-        "transitMode": "mtr",
-        "notes": "",
-        "mapsQuery": "LMM Hand Crashed Lemon Tea 44-46 Dundas Street Mong Kok",
+        "time": "16:00",
+        "title": "Stanley Market",
+        "transit": "Walk from the bus terminus.",
+        "transitMode": "walk",
+        "notes": "Flat, with cafés to rest in. Many stalls close around 6 pm, so shop first.",
+        "mapsQuery": "Stanley Market",
         "optional": false,
-        "placeId": "lmmmongkok",
-        "bobaOptions": [
-          "heyteamongkok",
-          "lamheunglingmongkok",
-          "silkmongkok",
-          "koitheemongkok"
-        ]
+        "kind": "activity"
+      },
+      {
+        "time": "18:00",
+        "title": "Bus 973 back to Tsim Sha Tsui",
+        "transit": "Bus 973 runs straight from Stanley to Tsim Sha Tsui.",
+        "transitMode": "bus",
+        "notes": "",
+        "mapsQuery": "Stanley Village Bus Terminus",
+        "optional": false,
+        "forStop": "16:00",
+        "ifIdea": {
+          "repulsebay": {
+            "title": "Back to Tsim Sha Tsui",
+            "transit": "Bus back to Central from the Repulse Bay stop, then MTR Tsuen Wan line to Tsim Sha Tsui. Check the route on Maps.",
+            "mapsQuery": "Repulse Bay Beach Bus Stop"
+          }
+        }
       },
       {
         "time": "19:30",
         "title": "Dinner",
-        "transit": "Tsuen Wan line: Sham Shui Po or Mong Kok → Tsim Sha Tsui, then walk to the selected restaurant.",
-        "transitMode": "mtr",
+        "transit": "Walk from where bus 973 drops you in Tsim Sha Tsui, then to the selected restaurant.",
+        "transitMode": "walk",
         "notes": "",
         "mapsQuery": "restaurants Tsim Sha Tsui",
         "optional": false,
@@ -806,72 +736,53 @@ export const days: Day[] = [
   {
     "id": "jan-14",
     "date": "2027-01-14",
-    "title": "Lantau, then the airport hotel",
-    "whatToWear": "A comfy outfit you can fly in, plus a jacket for Ngong Ping",
+    "title": "Family lunch, then the airport hotel",
+    "whatToWear": "A comfy outfit you can fly in",
     "weatherNote": "January is usually cool and mild. Bring layers; check the local forecast before heading out.",
     "stops": [
       {
         "time": "09:30",
-        "title": "Breakfast and final packing",
+        "title": "Breakfast",
         "transit": "Walk to the mapped location in this area; check the route before setting off.",
         "transitMode": "walk",
-        "notes": "",
+        "notes": "Finish packing after, then check out and ask the front desk to hold your bags while you're at lunch.",
         "mapsQuery": "The Salisbury YMCA of Hong Kong",
         "optional": false
       },
       {
-        "time": "11:00",
-        "title": "Check out and drop bags",
-        "transit": "Walk to Tsim Sha Tsui MTR, Tsuen Wan line → Lai King, Tung Chung line → Tsing Yi, then Airport Express → Airport. Take the Regala Skycity hotel shuttle; allow extra time with bags.",
-        "transitMode": "mtr",
-        "notes": "Leave bags at the front desk before exploring Lantau. Check hotel shuttle times before travel.",
-        "mapsQuery": "Regala Skycity Hotel",
-        "optional": false,
-        "taxiBackup": "Lots of bags? Red taxi straight from the YMCA to Regala Skycity, ~US$40–50"
-      },
-      {
         "time": "12:00",
-        "title": "Ngong Ping 360 cable car",
-        "transit": "Bus S1 from the airport to Tung Chung (about 10 min). The cable car is next to the station.",
-        "transitMode": "bus",
-        "notes": "About 25 minutes each way, sitting down.",
-        "mapsQuery": "Ngong Ping 360 Tung Chung Terminal",
-        "optional": false
-      },
-      {
-        "time": "12:45",
-        "title": "Lunch in Ngong Ping Village",
-        "transit": "Walk from the cable car station into Ngong Ping Village.",
+        "title": "Dim sum lunch with relatives",
+        "transit": "Walk from the YMCA, about 5 to 10 minutes.",
         "transitMode": "walk",
-        "notes": "Pick any of the cafés and restaurants in the village by the cable car. Po Lin Monastery’s own restaurant is vegetarian only, so it’s left off. After lunch, see the Big Buddha from below; it has 268 steps to the top.",
-        "mapsQuery": "Ngong Ping Village",
+        "notes": "A dim sum place in Kowloon near the hotel. The relatives know which one, and the time isn't set yet, so noon is a placeholder.",
+        "mapsQuery": "dim sum Tsim Sha Tsui",
         "optional": false
       },
       {
-        "time": "15:30",
-        "title": "Back down",
-        "transit": "Cable car down, bus S1 to the airport, then the hotel shuttle.",
-        "transitMode": "bus",
-        "notes": "",
+        "time": "14:00",
+        "title": "Free time with family",
+        "kind": "activity",
+        "transit": "Stay in Tsim Sha Tsui; your bags are at the YMCA front desk.",
+        "transitMode": "walk",
+        "notes": "Nothing planned this afternoon, so you can spend it with the relatives.",
+        "mapsQuery": "Tsim Sha Tsui",
+        "optional": false
+      },
+      {
+        "time": "17:30",
+        "title": "Taxi to the airport hotel",
+        "transit": "Pick up your bags at the YMCA, then a taxi straight to the Regala Skycity hotel, about 30 to 45 minutes.",
+        "transitMode": "taxi",
+        "notes": "A red taxi from Tsim Sha Tsui is about HK$290, plus HK$6 for each bag in the trunk. The train route needs 3 changes, so the taxi is easier with bags. Leave whenever you're done with family; dinner and the shuttle are at the airport hotel.",
         "mapsQuery": "Regala Skycity Hotel",
         "optional": false
       },
       {
-        "time": "15:45",
-        "title": "Boba",
-        "transit": "Citygate Outlets is next to the cable car station in Tung Chung.",
+        "time": "18:15",
+        "title": "Hotel check-in",
+        "transit": "The taxi drops you at the hotel entrance.",
         "transitMode": "walk",
-        "notes": "Then bus S1 to the airport and the hotel shuttle.",
-        "mapsQuery": "Silk Citygate Outlets Tung Chung",
-        "optional": false,
-        "placeId": "silkcitygate"
-      },
-      {
-        "time": "16:30",
-        "title": "Check in, laundry and shower",
-        "transit": "Walk to the mapped location in this area; check the route before setting off.",
-        "transitMode": "walk",
-        "notes": "Self-service washers and dryers at the hotel.",
+        "notes": "Self-service washers and dryers at the hotel. Shower and do laundry before dinner.",
         "mapsQuery": "Regala Skycity Hotel",
         "optional": false
       },
@@ -901,10 +812,6 @@ export const days: Day[] = [
       {
         "id": "reg",
         "label": "Regala Skycity, night of Jan 14"
-      },
-      {
-        "id": "np",
-        "label": "Ngong Ping 360 tickets"
       },
       {
         "id": "ymca",
