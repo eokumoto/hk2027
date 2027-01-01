@@ -29,7 +29,7 @@ describe('restaurant catalog and meal plans', () => {
   it('uses taxis only for arrival, getting around Macau and the airport hotel', () => {
     const taxis = days.flatMap(d => d.stops.filter(s => s.transitMode === 'taxi').map(() => d.id));
     expect(taxis).toEqual(['jan-7', 'jan-10', 'jan-10', 'jan-10', 'jan-14']);
-    expect(days.find(d => d.id === 'jan-14')?.stops.find(s => s.time === '14:15')?.transit).toContain('Regala Skycity');
+    expect(days.find(d => d.id === 'jan-14')?.stops.find(s => s.time === '17:30')?.transit).toContain('Regala Skycity');
   });
   it('keeps the Disneyland day to the train there, the park and the train back', () => {
     expect(days.find(d => d.id === 'jan-11')?.stops.map(s => s.title)).toEqual(['Train to Disneyland', 'Disneyland', 'Train back to the hotel']);
@@ -45,7 +45,7 @@ describe('restaurant catalog and meal plans', () => {
   });
   it('keeps fixed meals out of the picker', () => {
     expect(days[2].stops.find(s => s.title === 'The Grand Buffet')?.meal).toBeUndefined();
-    expect(days[7].stops.find(s => s.title === 'Lunch with relatives')?.meal).toBeUndefined();
+    expect(days[7].stops.find(s => s.title === 'Dim sum lunch with relatives')?.meal).toBeUndefined();
   });
   it('offers at least 4 restaurants at every meal, none vegetarian-only', () => {
     for (const stop of days.flatMap(d => d.stops)) {
@@ -54,9 +54,9 @@ describe('restaurant catalog and meal plans', () => {
     }
     expect(restaurants.some(r => /vegetarian/i.test(`${r.name} ${r.type} ${r.cuisine}`))).toBe(false);
   });
-  it('has one daytime boba stop on each full day but Disneyland, each a saved boba shop with an order', () => {
+  it('has one daytime boba stop on each full day but Disneyland and the Jan 14 family day, each a saved boba shop with an order', () => {
     expect(days.find(d => d.id === 'jan-11')?.stops.some(s => s.placeId)).toBe(false);
-    for (const d of days.slice(1, 8).filter(d => d.id !== 'jan-11')) {
+    for (const d of days.slice(1, 8).filter(d => d.id !== 'jan-11' && d.id !== 'jan-14')) {
       const boba = d.stops.filter(s => s.placeId);
       expect(boba, d.id).toHaveLength(1);
       const shops = bobaShops(boba[0]);
@@ -68,7 +68,7 @@ describe('restaurant catalog and meal plans', () => {
     expect([days[0], days[8]].some(d => d.stops.some(s => s.placeId))).toBe(false);
   });
   it('leads every boba stop with a fruit or lemon tea shop', () => {
-    for (const d of days.slice(1, 8).filter(d => d.id !== 'jan-11')) {
+    for (const d of days.slice(1, 8).filter(d => d.id !== 'jan-11' && d.id !== 'jan-14')) {
       const stop = d.stops.find(s => s.placeId)!;
       expect(pickedRestaurant(stop)!.type, d.id).toMatch(/fruit|lemon/i);
     }

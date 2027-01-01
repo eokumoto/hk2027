@@ -736,8 +736,8 @@ export const days: Day[] = [
   {
     "id": "jan-14",
     "date": "2027-01-14",
-    "title": "Lunch with family, then Lantau",
-    "whatToWear": "A comfy outfit you can fly in, plus a jacket for Ngong Ping",
+    "title": "Family lunch, then the airport hotel",
+    "whatToWear": "A comfy outfit you can fly in",
     "weatherNote": "January is usually cool and mild. Bring layers; check the local forecast before heading out.",
     "stops": [
       {
@@ -751,55 +751,37 @@ export const days: Day[] = [
       },
       {
         "time": "12:00",
-        "title": "Lunch with relatives",
-        "transit": "Walk from the YMCA; it's in Tsim Sha Tsui too.",
+        "title": "Dim sum lunch with relatives",
+        "transit": "Walk from the YMCA, about 5 to 10 minutes.",
         "transitMode": "walk",
-        "notes": "In Tsim Sha Tsui. The time and the restaurant aren't set yet, so noon is a placeholder until your mom hears from the relatives.",
+        "notes": "A dim sum place in Kowloon near the hotel. The relatives know which one, and the time isn't set yet, so noon is a placeholder.",
+        "mapsQuery": "dim sum Tsim Sha Tsui",
+        "optional": false
+      },
+      {
+        "time": "14:00",
+        "title": "Free time with family",
+        "kind": "activity",
+        "transit": "Stay in Tsim Sha Tsui; your bags are at the YMCA front desk.",
+        "transitMode": "walk",
+        "notes": "Nothing planned this afternoon, so you can spend it with the relatives.",
         "mapsQuery": "Tsim Sha Tsui",
         "optional": false
       },
       {
-        "time": "14:15",
+        "time": "17:30",
         "title": "Taxi to the airport hotel",
         "transit": "Pick up your bags at the YMCA, then a taxi straight to the Regala Skycity hotel, about 30 to 45 minutes.",
         "transitMode": "taxi",
-        "notes": "Leave bags at the front desk before heading to the cable car. A red taxi from Tsim Sha Tsui is about HK$290, plus HK$6 for each bag in the trunk. The train route needs 3 changes, so the taxi is easier with bags.",
+        "notes": "A red taxi from Tsim Sha Tsui is about HK$290, plus HK$6 for each bag in the trunk. The train route needs 3 changes, so the taxi is easier with bags. Leave whenever you're done with family; dinner and the shuttle are at the airport hotel.",
         "mapsQuery": "Regala Skycity Hotel",
         "optional": false
       },
       {
-        "time": "15:15",
-        "title": "Ngong Ping 360 cable car",
-        "transit": "Bus S1 from the airport to Tung Chung (about 10 min). The cable car is next to the station.",
-        "transitMode": "bus",
-        "notes": "About 25 minutes each way, sitting down. The cable car runs 10 am to 6 pm, so this is a shorter visit: see the Big Buddha from below (268 steps to the top) and the village, then head down.",
-        "mapsQuery": "Ngong Ping 360 Tung Chung Terminal",
-        "optional": false
-      },
-      {
-        "time": "17:00",
-        "title": "Cable car down",
-        "transit": "Cable car down to Tung Chung before it stops at 6 pm.",
-        "transitMode": "walk",
-        "notes": "",
-        "mapsQuery": "Ngong Ping 360 Tung Chung Terminal",
-        "optional": false
-      },
-      {
-        "time": "17:30",
-        "title": "Boba",
-        "transit": "Citygate Outlets is next to the cable car station in Tung Chung.",
-        "transitMode": "walk",
-        "notes": "Then bus S1 to the airport and the hotel shuttle.",
-        "mapsQuery": "Silk Citygate Outlets Tung Chung",
-        "optional": false,
-        "placeId": "silkcitygate"
-      },
-      {
         "time": "18:15",
         "title": "Hotel check-in",
-        "transit": "Bus S1 from Tung Chung to the airport, then the hotel shuttle.",
-        "transitMode": "bus",
+        "transit": "The taxi drops you at the hotel entrance.",
+        "transitMode": "walk",
         "notes": "Self-service washers and dryers at the hotel. Shower and do laundry before dinner.",
         "mapsQuery": "Regala Skycity Hotel",
         "optional": false
@@ -830,10 +812,6 @@ export const days: Day[] = [
       {
         "id": "reg",
         "label": "Regala Skycity, night of Jan 14"
-      },
-      {
-        "id": "np",
-        "label": "Ngong Ping 360 tickets"
       },
       {
         "id": "ymca",
